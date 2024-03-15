@@ -2,7 +2,7 @@ package com.king.minio.utils;
 
 import com.king.minio.domain.entity.MinioObject;
 import com.king.minio.domain.mapper.MinioObjectMapper;
-import com.king.minio.dto.MinioObjectDTO;
+import com.king.minio.vo.MinioObjectVO;
 import io.minio.*;
 import io.minio.messages.DeleteError;
 import io.minio.messages.DeleteObject;
@@ -300,27 +300,27 @@ public class MinioUtil {
      * @param prefix     存储目录
      * @return 存储bucket内文件对象信息
      */
-    public List<MinioObjectDTO> listObjects(String bucketName, String prefix) {
+    public List<MinioObjectVO> listObjects(String bucketName, String prefix) {
         Iterable<Result<Item>> results = this.minioClient.listObjects(
                 ListObjectsArgs.builder().prefix(prefix).bucket(bucketName).build());
-        List<MinioObjectDTO> minioObjectDTOS = new ArrayList<>();
+        List<MinioObjectVO> minioObjectVOS = new ArrayList<>();
         try {
             for (Result<Item> result : results) {
                 Item item = result.get();
                 if (item.isDir()) {
-                    minioObjectDTOS.addAll(this.listObjects(bucketName, item.objectName()));
+                    minioObjectVOS.addAll(this.listObjects(bucketName, item.objectName()));
                 } else {
-                    MinioObjectDTO minioObjectDTO = new MinioObjectDTO();
-                    minioObjectDTO.setObjectName(item.objectName());
-                    minioObjectDTO.setSize(item.size());
-                    minioObjectDTOS.add(minioObjectDTO);
+                    MinioObjectVO vo = new MinioObjectVO();
+                    vo.setObjectName(item.objectName());
+                    vo.setSize(item.size());
+                    minioObjectVOS.add(vo);
                 }
             }
         } catch (Exception e) {
             e.printStackTrace();
             return null;
         }
-        return minioObjectDTOS;
+        return minioObjectVOS;
     }
 
 

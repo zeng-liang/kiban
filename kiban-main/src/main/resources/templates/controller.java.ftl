@@ -98,7 +98,7 @@ public class ${table.controllerName} {
     <#if swagger>
     @ApiOperation("${table.comment!}根据id查询单个数据")
     </#if>
-    public Result findOne(@PathVariable Long id){
+    public Result<${entity}VO> findOne(@PathVariable Long id){
         return Result.build(this.${table.entityPath}Service.getById(id));
     }
 
@@ -106,7 +106,7 @@ public class ${table.controllerName} {
     <#if swagger>
     @ApiOperation("${table.comment!}查询所有")
     </#if>
-    public Result findAll(){
+    public Result<List<${entity}VO>> findAll(){
         List<${entity}> models = this.${table.entityPath}Service.list();
         return Result.build(this.${table.entityPath}Converter.toListVO(models));
     }

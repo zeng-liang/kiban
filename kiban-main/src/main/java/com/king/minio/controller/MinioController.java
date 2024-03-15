@@ -5,7 +5,6 @@ import com.king.common.response.Result;
 import com.king.minio.converter.MinioObjectConverter;
 import com.king.minio.domain.entity.MinioObject;
 import com.king.minio.domain.service.IMinioObjectService;
-import com.king.minio.dto.MinioObjectDTO;
 import com.king.minio.dto.MinioObjectPageCondition;
 import com.king.minio.utils.MinioUtil;
 import com.king.minio.vo.MinioObjectVO;
@@ -50,8 +49,8 @@ public class MinioController {
 
     @ApiOperation("Minio检索")
     @GetMapping("list")
-    public Result<List<MinioObjectDTO>> list() {
-        List<MinioObjectDTO> dtoList = this.minioUtil.listObjects(this.bucketName, null);
+    public Result<List<MinioObjectVO>> list() {
+        List<MinioObjectVO> dtoList = this.minioUtil.listObjects(this.bucketName, null);
         return Result.build(dtoList);
     }
 
