@@ -1,0 +1,29 @@
+server:
+  port: 8088
+
+############## mysql ###################
+mysql:
+  host: localhost
+  port: 3306
+  data-base: kiban
+  username: root
+  password: root
+
+############## minio ###################
+MINIO_ENDPOINT: http://192.168.113.137:9030
+CONSOLE: http://192.168.149.76:9001
+MINIO_ACCESSKEY: admin
+MINIO_SECRETKEY: admin123
+MINIO_BUCKETNAME: classification-file-path
+LOGIN_URL: /api/v1/login
+METRICS_URL: /api/v1/admin/info
+
+############## xxl_job ###################
+XXL_JOB_ADDRESS: http://127.0.0.1:8080/xxl-job-admin
+
+############## auth ###################
+AUTH_SHOWCAPTCHA: false
+AUTH_ACCESS_TOKEN_EXPIRE_TIME: 1800 # 30*60 30分钟
+AUTH_REFRESH_TOKEN_EXPIRE_TIME: 604800 #7*24*60*60 7天
+
+SWAGGER: true

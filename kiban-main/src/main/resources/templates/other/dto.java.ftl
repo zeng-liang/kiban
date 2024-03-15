@@ -1,0 +1,33 @@
+
+<#list table.importPackages as pkg>
+import ${pkg};
+</#list>
+import lombok.Data;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import com.king.common.model.BaseDTO;
+import lombok.EqualsAndHashCode;
+
+/**
+* <p>
+    * ${table.comment!} 前端传入DTO
+    * </p>
+*
+* @author ${author}
+* @since ${date}
+*/
+@EqualsAndHashCode(callSuper = true)
+@Data
+@ApiModel("${table.comment!}DTO")
+public class ${entity}DTO  extends BaseDTO {
+
+    private static final long serialVersionUID = -1L;
+<#-- ----------  BEGIN 字段循环遍历  ---------->
+<#list table.fields as field>
+    <#if field.propertyName != "id" && field.propertyName != "createUser" && field.propertyName != "createTime" && field.propertyName != "updateUser" && field.propertyName != "updateTime" && field.propertyName != "remark" && field.propertyName != "delFlag" >
+        @ApiModelProperty("${field.comment}")
+        private ${field.propertyType} ${field.propertyName};
+    </#if>
+</#list>
+<#------------  END 字段循环遍历  ---------->
+}

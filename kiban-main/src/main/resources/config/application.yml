@@ -1,0 +1,87 @@
+spring:
+  application:
+    name: king-kiban
+  profiles:
+    active: dev
+  datasource:
+    initialization-mode: always
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${mysql.host}:${mysql.port}/${mysql.data-base}?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=Asia/Shanghai
+    username: ${mysql.username}
+    password: ${mysql.password}
+    continue-on-error: true
+    schema: classpath:sql/king-kiban-schema.sql
+  #    data: classpath:sql/king-kiban-data.sql
+  # 配置文件上传大小限制（minio文件上传）
+  servlet:
+    multipart:
+      max-file-size: -1
+      max-request-size: -1
+
+logging:
+  level:
+    com.edu: debug
+
+minio:
+  endpoint: ${MINIO_ENDPOINT}
+  console: ${CONSOLE}
+  accessKey: ${MINIO_ACCESSKEY}
+  secretKey: ${MINIO_SECRETKEY}
+  bucketName: ${MINIO_BUCKETNAME}
+  #  登录认证 url
+  loginUrl: ${LOGIN_URL}
+  #  minio 基础监控信息 url
+  metricsUrl: ${METRICS_URL}
+
+############## xxl_job ###################
+### xxl-job admin address list, such as "http://address" or "http://address01,http://address02"
+#xxl:
+#  job:
+#    admin:
+#      addresses: ${XXL_JOB_ADDRESS}
+#    accessToken: default_token
+#    executor:
+#      appname: ${spring.application.name}
+#      address:
+#      ip:
+#      port: 9999
+#      logpath: .//logs/xxl-job/
+#      logretentiondays: 30
+
+#Auth configs
+auth:
+  showCaptcha: ${AUTH_SHOWCAPTCHA}
+  # JWT
+  jwt:
+    # jwt自定义请求头key
+    header: Authorization
+    # 秘钥
+    encryptJWTKey: S0lCQU5Aemxtcmtpbmc=
+    # JWT过期时间（单位s）
+    accessTokenExpireTime: ${AUTH_ACCESS_TOKEN_EXPIRE_TIME}
+    # JWT续期时间（单位s），即token过期后，此时间内操作会自动续期。
+    refreshTokenExpireTime: ${AUTH_REFRESH_TOKEN_EXPIRE_TIME}
+  # 不需要鉴权的路径
+  ignores:
+    # 接口
+    - /error*/**
+    - /druid/**
+    - /csrf/**
+    - /configuration/**
+    - /v2/**
+    - /swagger-resources/**
+    - /webjars/**
+    - /api/pub/**
+    - /oauth/token
+    - /**/auth/clients
+    - /**/t/**
+    - /**/w/auth/**
+    - /attach/**
+    - /poc/**
+    - /auth/**
+    # 资源
+    - /favicon.ico
+    - /**/doc.html
+    - /swagger-ui.html/**
+
+swagger: ${SWAGGER}
