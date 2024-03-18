@@ -1,29 +1,77 @@
 server:
-  port: 8088
+  port: 8080
+spring:
+  application:
+    # 服务名称
+    name: king-kiban
+  datasource:
+    initialization-mode: always
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/kiban?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+    continue-on-error: true
+    schema: classpath:sql/king-kiban-schema.sql
+  #    data: classpath:sql/king-kiban-data.sql
+  # 配置文件上传大小限制（minio文件上传）
+  servlet:
+    multipart:
+      max-file-size: -1
+      max-request-size: -1
 
-############## mysql ###################
-mysql:
-  host: 39.99.32.246
-  port: 3306
-  data-base: kiban
-  username: root
-  password: root
+logging:
+  level:
+    com.king: error
 
-############## minio ###################
-MINIO_ENDPOINT: http://192.168.148.159:9000
-CONSOLE: http://192.168.149.76:9001
-MINIO_ACCESSKEY: admin
-MINIO_SECRETKEY: admin123
-MINIO_BUCKETNAME: classification-file-path
-LOGIN_URL: /api/v1/login
-METRICS_URL: /api/v1/admin/info
+minio:
+  endpoint: http://192.168.148.159:9000
+  console: http://192.168.148.159:9001
+  accessKey: admin
+  secretKey: admin123
+  bucketName: classification-kiban
+  #  登录认证 url
+  loginUrl: /api/v1/login
+  #  minio 基础监控信息 url
+  metricsUrl: /api/v1/admin/info
 
 ############## xxl_job ###################
-XXL_JOB_ADDRESS: http://127.0.0.1:8080/xxl-job-admin
+### xxl-job admin address list, such as "http://address" or "http://address01,http://address02"
+#xxl:
+#  job:
+#    admin:
+#      addresses: http://127.0.0.1:8080/xxl-job-admin
+#    accessToken: default_token
+#    executor:
+#      appname: ${spring.application.name}
+#      address:
+#      ip:
+#      port: 9999
+#      logpath: .//logs/xxl-job/
+#      logretentiondays: 30
 
-############## auth ###################
-AUTH_SHOWCAPTCHA: true
-AUTH_ACCESS_TOKEN_EXPIRE_TIME: 300 # 5*60 五分钟
-AUTH_REFRESH_TOKEN_EXPIRE_TIME: 18000 # 30*60 30分钟
+#Auth configs
+auth:
+  showCaptcha: true
+  # JWT
+  jwt:
+    # jwt自定义请求头key
+    header: Authorization
+    # 秘钥
+    encryptJWTKey: S0lCQU4temxtcmtpbmdAMTYzLmNvbQ==
+    # JWT过期时间（单位s）
+    accessTokenExpireTime: 300 # 5*60 五分钟
+    # JWT续期时间（单位s），即token过期后，此时间内操作会自动续期。
+    refreshTokenExpireTime: 18000 # 30*60 30分钟
+  # 不需要鉴权的路径
+  ignores:
+    # 接口
+    - /auth/**
 
-SWAGGER: false
+#是否启用swagger
+swagger: false
+
+flowable:
+  #关闭定时任务JOB
+  async-executor-activate: false
+  #  将databaseSchemaUpdate设置为true。当Flowable发现库与数据库表结构不一致时，会自动将数据库表结构升级至新版本。
+  database-schema-update: true
