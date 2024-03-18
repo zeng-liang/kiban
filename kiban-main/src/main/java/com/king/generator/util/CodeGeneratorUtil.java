@@ -68,10 +68,10 @@ public class CodeGeneratorUtil {
                 })
 
                 .strategyConfig(builder -> {
-                    // 表前缀
-                    builder.addTablePrefix(dto.getTablePrefix());
-                    // 需要被解析的表名
+                    // 设置需要生成的表名
                     builder.addInclude(dto.getTables());
+                    // 设置过滤表前缀
+                    builder.addTablePrefix(dto.getTablePrefix());
                     // 实体类配置
                     builder.entityBuilder().enableLombok().enableTableFieldAnnotation();
                     // controller配置

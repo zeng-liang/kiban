@@ -8,6 +8,7 @@ import org.apache.commons.lang3.StringUtils;
 
 import javax.validation.constraints.NotBlank;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import static com.king.common.constants.CommonConstant.COMMA;
@@ -22,29 +23,29 @@ import static com.king.common.constants.CommonConstant.SLASH;
 @AllArgsConstructor
 public class CodeGeneratorDTO {
 
-    private static final String URL = "localhost";
-    private static final String PORT = "3306";
-    private static final String NAME = "kiban";
-    private static final String USER = "root";
-    private static final String PASSWORD = "root";
-    private static final List<String> TABLES = new ArrayList<>();
-    private static final String TABLE_PREFIX = "t_";
-    private static final String AUTHOR = "ZengL";
-    private static final boolean FILE_OVERRIDE = true;
-    private static final boolean ENABLE_SWAGGER = true;
-    private static final boolean OPEN_DIR = true;
-    private static final String OUTPUT_DIR = "D:\\kiban";
-    private static final String PARENT_PACKAGE = "com.king";
-    private static final String ENTITY_PATH = "domain.entity";
-    private static final String DOMAIN_PATH = "domain.mapper";
-    private static final String SERVICE_PATH = "domain.service";
-    private static final String SERVICE_IMPL_PATH = "domain.service.impl";
-    private static final String JAVA_SUB_PATH = "/src/main/java";
-    private static final String MAPPER_XML_SUB_PATH = "/src/main/resources/mapper";
-    private static final String DTO_PATH = "/dto/DTO.java";
-    private static final String VO_PATH = "/vo/VO.java";
-    private static final String PAGE_CONDITION_PATH = "/dto/page/PageCondition.java";
-    private static final String CONVERTER_PATH = "/converter/Converter.java";
+    private static final String DEFAULT_URL = "localhost";
+    private static final String DEFAULT_PORT = "3306";
+    private static final String DEFAULT_NAME = "kiban";
+    private static final String DEFAULT_USER = "root";
+    private static final String DEFAULT_PASSWORD = "root";
+    private static final List<String> DEFAULT_TABLES = new ArrayList<>();
+    private static final List<String> DEFAULT_TABLE_PREFIX = new ArrayList<>(Collections.singletonList("t_"));
+    private static final String DEFAULT_AUTHOR = "ZengL";
+    private static final boolean DEFAULT_FILE_OVERRIDE = true;
+    private static final boolean DEFAULT_ENABLE_SWAGGER = true;
+    private static final boolean DEFAULT_OPEN_DIR = true;
+    private static final String DEFAULT_OUTPUT_DIR = "D:\\kiban";
+    private static final String DEFAULT_PARENT_PACKAGE = "com.king";
+    private static final String DEFAULT_ENTITY_PATH = "domain.entity";
+    private static final String DEFAULT_DOMAIN_PATH = "domain.mapper";
+    private static final String DEFAULT_SERVICE_PATH = "domain.service";
+    private static final String DEFAULT_SERVICE_IMPL_PATH = "domain.service.impl";
+    private static final String DEFAULT_JAVA_SUB_PATH = "/src/main/java";
+    private static final String DEFAULT_MAPPER_XML_SUB_PATH = "/src/main/resources/mapper";
+    private static final String DEFAULT_DTO_PATH = "/dto/DTO.java";
+    private static final String DEFAULT_VO_PATH = "/vo/VO.java";
+    private static final String DEFAULT_PAGE_CONDITION_PATH = "/dto/page/PageCondition.java";
+    private static final String DEFAULT_CONVERTER_PATH = "/converter/Converter.java";
 
     @ApiModelProperty(value = "数据库地址IP eg:127.0.0.1", required = true)
     @NotBlank(message = "数据库地址IP不能为空")
@@ -69,8 +70,8 @@ public class CodeGeneratorDTO {
     @ApiModelProperty("选择数据库表名称 为空创建所有的表，不为空则固定表生成")
     private List<String> tables;
 
-    @ApiModelProperty("数据库表前缀 eg:t_")
-    private String tablePrefix;
+    @ApiModelProperty("数据库表前缀 eg:t_ 多个 [\"t_\", \"c_\"]")
+    private List<String> tablePrefix;
 
     @ApiModelProperty("作者 eg:ZengL")
     private String author;
@@ -122,122 +123,122 @@ public class CodeGeneratorDTO {
     private String converterPath;
 
     public CodeGeneratorDTO() {
-        this.url = URL;
-        this.port = PORT;
-        this.name = NAME;
-        this.user = USER;
-        this.password = PASSWORD;
-        this.tables = TABLES;
-        this.tablePrefix = TABLE_PREFIX;
-        this.author = AUTHOR;
-        this.fileOverride = FILE_OVERRIDE;
-        this.enableSwagger = ENABLE_SWAGGER;
-        this.openDir = OPEN_DIR;
-        this.outputDir = OUTPUT_DIR;
-        this.parentPackage = PARENT_PACKAGE;
-        this.entityPath = ENTITY_PATH;
-        this.mapperPath = DOMAIN_PATH;
-        this.servicePath = SERVICE_PATH;
-        this.serviceImplPath = SERVICE_IMPL_PATH;
-        this.javaSubPath = JAVA_SUB_PATH;
-        this.mapperXmlSubPath = MAPPER_XML_SUB_PATH;
-        this.dtoPath = DTO_PATH;
-        this.voPath = VO_PATH;
-        this.pageConditionPath = PAGE_CONDITION_PATH;
-        this.converterPath = CONVERTER_PATH;
+        this.url = DEFAULT_URL;
+        this.port = DEFAULT_PORT;
+        this.name = DEFAULT_NAME;
+        this.user = DEFAULT_USER;
+        this.password = DEFAULT_PASSWORD;
+        this.tables = DEFAULT_TABLES;
+        this.tablePrefix = DEFAULT_TABLE_PREFIX;
+        this.author = DEFAULT_AUTHOR;
+        this.fileOverride = DEFAULT_FILE_OVERRIDE;
+        this.enableSwagger = DEFAULT_ENABLE_SWAGGER;
+        this.openDir = DEFAULT_OPEN_DIR;
+        this.outputDir = DEFAULT_OUTPUT_DIR;
+        this.parentPackage = DEFAULT_PARENT_PACKAGE;
+        this.entityPath = DEFAULT_ENTITY_PATH;
+        this.mapperPath = DEFAULT_DOMAIN_PATH;
+        this.servicePath = DEFAULT_SERVICE_PATH;
+        this.serviceImplPath = DEFAULT_SERVICE_IMPL_PATH;
+        this.javaSubPath = DEFAULT_JAVA_SUB_PATH;
+        this.mapperXmlSubPath = DEFAULT_MAPPER_XML_SUB_PATH;
+        this.dtoPath = DEFAULT_DTO_PATH;
+        this.voPath = DEFAULT_VO_PATH;
+        this.pageConditionPath = DEFAULT_PAGE_CONDITION_PATH;
+        this.converterPath = DEFAULT_CONVERTER_PATH;
     }
 
     public String getDtoPath() {
-        return this.getOutputDir() + this.getJavaSubPath() + converterDot(this.getParentPackage()) + (StringUtils.isNotBlank(this.dtoPath) ? this.dtoPath : DTO_PATH);
+        return this.getOutputDir() + this.getJavaSubPath() + converterDot(this.getParentPackage()) + (StringUtils.isNotBlank(this.dtoPath) ? this.dtoPath : DEFAULT_DTO_PATH);
     }
 
     public String getVoPath() {
-        return this.getOutputDir() + this.getJavaSubPath() + converterDot(this.getParentPackage()) + (StringUtils.isNotBlank(this.voPath) ? this.voPath : VO_PATH);
+        return this.getOutputDir() + this.getJavaSubPath() + converterDot(this.getParentPackage()) + (StringUtils.isNotBlank(this.voPath) ? this.voPath : DEFAULT_VO_PATH);
     }
 
     public String getPageConditionPath() {
-        return this.getOutputDir() + this.getJavaSubPath() + converterDot(this.getParentPackage()) + (StringUtils.isNotBlank(this.pageConditionPath) ? this.pageConditionPath : PAGE_CONDITION_PATH);
+        return this.getOutputDir() + this.getJavaSubPath() + converterDot(this.getParentPackage()) + (StringUtils.isNotBlank(this.pageConditionPath) ? this.pageConditionPath : DEFAULT_PAGE_CONDITION_PATH);
     }
 
     public String getConverterPath() {
-        return this.getOutputDir() + this.getJavaSubPath() + converterDot(this.getParentPackage()) + (StringUtils.isNotBlank(this.converterPath) ? this.converterPath : CONVERTER_PATH);
+        return this.getOutputDir() + this.getJavaSubPath() + converterDot(this.getParentPackage()) + (StringUtils.isNotBlank(this.converterPath) ? this.converterPath : DEFAULT_CONVERTER_PATH);
     }
 
     public String getEntityPath() {
         if (StringUtils.isNotBlank(this.entityPath)) {
             return this.entityPath;
         }
-        return ENTITY_PATH;
+        return DEFAULT_ENTITY_PATH;
     }
 
     public String getMapperPath() {
         if (StringUtils.isNotBlank(this.mapperPath)) {
             return this.mapperPath;
         }
-        return DOMAIN_PATH;
+        return DEFAULT_DOMAIN_PATH;
     }
 
     public String getServicePath() {
         if (StringUtils.isNotBlank(this.servicePath)) {
             return this.servicePath;
         }
-        return SERVICE_PATH;
+        return DEFAULT_SERVICE_PATH;
     }
 
     public String getServiceImplPath() {
         if (StringUtils.isNotBlank(this.serviceImplPath)) {
             return this.serviceImplPath;
         }
-        return SERVICE_IMPL_PATH;
+        return DEFAULT_SERVICE_IMPL_PATH;
     }
 
     public String getJavaSubPath() {
         if (StringUtils.isNotBlank(this.javaSubPath)) {
             return this.javaSubPath;
         }
-        return JAVA_SUB_PATH;
+        return DEFAULT_JAVA_SUB_PATH;
     }
 
     public String getMapperXmlSubPath() {
         if (StringUtils.isNotBlank(this.mapperXmlSubPath)) {
             return this.mapperXmlSubPath;
         }
-        return MAPPER_XML_SUB_PATH;
+        return DEFAULT_MAPPER_XML_SUB_PATH;
     }
 
     public String getAuthor() {
         if (StringUtils.isNotBlank(this.author)) {
             return this.author;
         }
-        return AUTHOR;
+        return DEFAULT_AUTHOR;
     }
 
     public Boolean getFileOverride() {
         if (ObjectUtil.isNotNull(this.fileOverride)) {
             return this.fileOverride;
         }
-        return FILE_OVERRIDE;
+        return DEFAULT_FILE_OVERRIDE;
     }
 
     public Boolean getEnableSwagger() {
         if (ObjectUtil.isNotNull(this.enableSwagger)) {
             return this.enableSwagger;
         }
-        return ENABLE_SWAGGER;
+        return DEFAULT_ENABLE_SWAGGER;
     }
 
     public Boolean getOpenDir() {
         if (ObjectUtil.isNotNull(this.openDir)) {
             return this.openDir;
         }
-        return OPEN_DIR;
+        return DEFAULT_OPEN_DIR;
     }
 
     public String parentPackage() {
         if (ObjectUtil.isNotNull(this.parentPackage)) {
             return this.parentPackage;
         }
-        return PARENT_PACKAGE;
+        return DEFAULT_PARENT_PACKAGE;
     }
 
     /**

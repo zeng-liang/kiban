@@ -10,6 +10,8 @@ import java.util.Map;
 
 /**
  * 对自定义的类处理，即other里生成的类
+ *
+ * @author ZengL
  */
 public class EnhanceFreemarkerTemplateEngine extends FreemarkerTemplateEngine {
 
