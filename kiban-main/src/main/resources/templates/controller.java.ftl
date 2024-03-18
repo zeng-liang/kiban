@@ -99,7 +99,8 @@ public class ${table.controllerName} {
     @ApiOperation("${table.comment!}根据id查询单个数据")
     </#if>
     public Result<${entity}VO> findOne(@PathVariable Long id){
-        return Result.build(this.${table.entityPath}Service.getById(id));
+        ${entity} model = this.${table.entityPath}Service.getById(id);
+        return Result.build(this.${table.entityPath}Converter.toVO(model));
     }
 
     @GetMapping
