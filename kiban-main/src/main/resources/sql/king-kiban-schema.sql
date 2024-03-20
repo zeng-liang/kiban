@@ -25,8 +25,8 @@ create table if not exists `t_poc`
 create table if not exists `t_authority`
 (
     `id`          bigint      not null auto_increment comment '主键id',
-    `create_time` datetime    not null default current_timestamp comment '创建时间',
-    `update_time` datetime    not null default current_timestamp comment '更新时间',
+    `create_time` datetime    not null default now() comment '创建时间',
+    `update_time` datetime    not null default now() comment '更新时间',
     `create_user` bigint               default null comment '创建人',
     `update_user` bigint               default null comment '更新人',
     `del_flag`    int                  default 0 comment '0未删除 1逻辑删除 2物理删除',
@@ -48,8 +48,8 @@ create table if not exists `t_authority`
 create table if not exists `t_role`
 (
     `id`          bigint       not null auto_increment comment '主键id',
-    `create_time` datetime     not null default current_timestamp comment '创建时间',
-    `update_time` datetime     not null default current_timestamp comment '更新时间',
+    `create_time` datetime     not null default now() comment '创建时间',
+    `update_time` datetime     not null default now() comment '更新时间',
     `create_user` bigint                default null comment '创建人',
     `update_user` bigint                default null comment '更新人',
     `del_flag`    int                   default 0 comment '0未删除 1逻辑删除 2物理删除',
@@ -66,8 +66,8 @@ create table if not exists `t_role`
 create table if not exists `t_user`
 (
     `id`          bigint       not null auto_increment comment '主键id',
-    `create_time` datetime     not null default current_timestamp comment '创建时间',
-    `update_time` datetime     not null default current_timestamp comment '更新时间',
+    `create_time` datetime     not null default now() comment '创建时间',
+    `update_time` datetime     not null default now() comment '更新时间',
     `create_user` bigint                default null comment '创建人',
     `update_user` bigint                default null comment '更新人',
     `del_flag`    int                   default 0 comment '0未删除 1逻辑删除 2物理删除',
@@ -95,8 +95,8 @@ create table if not exists `t_user`
 create table if not exists `t_group`
 (
     `id`          bigint       not null auto_increment comment '主键id',
-    `create_time` datetime     not null default current_timestamp comment '创建时间',
-    `update_time` datetime     not null default current_timestamp comment '更新时间',
+    `create_time` datetime     not null default now() comment '创建时间',
+    `update_time` datetime     not null default now() comment '更新时间',
     `create_user` bigint                default null comment '创建人',
     `update_user` bigint                default null comment '更新人',
     `del_flag`    int                   default 0 comment '0未删除 1逻辑删除 2物理删除',
@@ -113,8 +113,8 @@ create table if not exists `t_group`
 create table if not exists `t_group_user`
 (
     `id`          bigint   not null auto_increment comment '主键id',
-    `create_time` datetime not null default current_timestamp comment '创建时间',
-    `update_time` datetime not null default current_timestamp comment '更新时间',
+    `create_time` datetime not null default now() comment '创建时间',
+    `update_time` datetime not null default now() comment '更新时间',
     `create_user` bigint            default null comment '创建人',
     `update_user` bigint            default null comment '更新人',
     `del_flag`    int               default 0 comment '0未删除 1逻辑删除 2物理删除',
@@ -131,8 +131,8 @@ create table if not exists `t_group_user`
 create table if not exists `t_role_authority`
 (
     `id`           bigint   not null auto_increment comment '主键id',
-    `create_time`  datetime not null default current_timestamp comment '创建时间',
-    `update_time`  datetime not null default current_timestamp comment '更新时间',
+    `create_time`  datetime not null default now() comment '创建时间',
+    `update_time`  datetime not null default now() comment '更新时间',
     `create_user`  bigint            default null comment '创建人',
     `update_user`  bigint            default null comment '更新人',
     `del_flag`     int               default 0 comment '0未删除 1逻辑删除 2物理删除',
@@ -149,8 +149,8 @@ create table if not exists `t_role_authority`
 create table if not exists `t_user_role`
 (
     `id`          bigint   not null auto_increment comment '主键id',
-    `create_time` datetime not null default current_timestamp comment '创建时间',
-    `update_time` datetime not null default current_timestamp comment '更新时间',
+    `create_time` datetime not null default now() comment '创建时间',
+    `update_time` datetime not null default now() comment '更新时间',
     `create_user` bigint            default null comment '创建人',
     `update_user` bigint            default null comment '更新人',
     `del_flag`    int               default 0 comment '0未删除 1逻辑删除 2物理删除',
@@ -167,8 +167,8 @@ create table if not exists `t_user_role`
 create table if not exists `t_sys_log`
 (
     `id`           bigint       not null auto_increment comment '主键id',
-    `create_time`  datetime     not null default current_timestamp comment '创建时间',
-    `update_time`  datetime     not null default current_timestamp comment '更新时间',
+    `create_time`  datetime     not null default now() comment '创建时间',
+    `update_time`  datetime     not null default now() comment '更新时间',
     `create_user`  bigint                default null comment '创建人',
     `update_user`  bigint                default null comment '更新人',
     `del_flag`     int                   default 0 comment '0未删除 1逻辑删除 2物理删除',
