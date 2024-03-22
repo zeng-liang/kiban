@@ -52,7 +52,7 @@ public class AuthorityServiceImpl extends ServiceImpl<AuthorityMapper, Authority
     }
 
     @Override
-    public void initAuthority(Long id, Long parent, String name, String type, String httpmethod, String url, String icon, Integer sequence, String description) {
+    public void initAuthority(Long id, Long parent, String name, String type, String httpMethod, String url, String icon, Integer sequence, String description) {
         if (ObjectUtil.isNull(id) || this.getById(id) == null) {
             Authority model = new Authority();
             if (ObjectUtil.isNotNull(id)) {
@@ -67,7 +67,7 @@ public class AuthorityServiceImpl extends ServiceImpl<AuthorityMapper, Authority
             model.setParent(parent);
             model.setName(name);
             model.setType(type);
-            model.setHttpMethod(httpmethod);
+            model.setHttpMethod(httpMethod);
             model.setUrl(url);
             model.setIcon(icon);
             model.setSequence(sequence);
