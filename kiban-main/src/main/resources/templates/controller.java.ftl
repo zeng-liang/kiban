@@ -42,7 +42,7 @@ import javax.validation.Valid;
 <#if swagger>
 @Api(tags = "${table.comment!}页面")
 </#if>
-@RequestMapping("<#if package.ModuleName?? && package.ModuleName != "">/${package.ModuleName}</#if>/<#if controllerMappingHyphenStyle??>${controllerMappingHyphen}<#else>${table.entityPath}</#if>")
+@RequestMapping("/<#if controllerMappingHyphenStyle??>${controllerMappingHyphen}<#else>${table.entityPath}</#if>")
 public class ${table.controllerName} {
 
     @Resource
