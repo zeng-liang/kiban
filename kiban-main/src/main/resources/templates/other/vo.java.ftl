@@ -9,13 +9,13 @@ import com.king.common.model.BaseVO;
 import lombok.EqualsAndHashCode;
 
 /**
-* <p>
-    * ${table.comment!} 前端返回VO
-    * </p>
-*
-* @author ${author}
-* @since ${date}
-*/
+ * <p>
+ * ${table.comment!}前端返回VO
+ * </p>
+ *
+ * @author ${author}
+ * @since ${date}
+ */
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ApiModel("${table.comment!}VO")
@@ -25,8 +25,17 @@ public class ${entity}VO extends BaseVO {
 <#-- ----------  BEGIN 字段循环遍历  ---------->
 <#list table.fields as field>
     <#if field.propertyName != "id" && field.propertyName != "createUser" && field.propertyName != "createTime" && field.propertyName != "updateUser" && field.propertyName != "updateTime" && field.propertyName != "remark" && field.propertyName != "delFlag" >
-        @ApiModelProperty("${field.comment}")
-        private ${field.propertyType} ${field.propertyName};
+
+    <#if field.comment!?length gt 0>
+        <#if swagger>
+    @ApiModelProperty("${field.comment}")
+        <#else>
+    /**
+     * ${field.comment}
+     */
+        </#if>
+    </#if>
+    private ${field.propertyType} ${field.propertyName};
     </#if>
 </#list>
 <#------------  END 字段循环遍历  ---------->
