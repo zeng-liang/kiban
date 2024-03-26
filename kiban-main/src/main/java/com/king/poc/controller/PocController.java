@@ -5,6 +5,7 @@ import com.king.common.constants.CommCode;
 import com.king.common.exception.KibanException;
 import com.king.common.response.PageResult;
 import com.king.common.response.Result;
+import com.king.common.utils.AESUtil;
 import com.king.poc.converter.PocConverter;
 import com.king.poc.domain.entity.Poc;
 import com.king.poc.domain.service.IPocService;
@@ -15,8 +16,11 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.apache.commons.lang3.ObjectUtils;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.util.UriUtils;
 
 import javax.annotation.Resource;
+import javax.servlet.http.HttpServletResponse;
 import javax.validation.Valid;
 import java.util.List;
 
@@ -81,4 +85,23 @@ public class PocController {
         List<PocVO> pocDTOList = this.pocConverter.toListVO(page.getRecords());
         return Result.build(new PageResult<>(pocDTOList, page.getTotal()));
     }
+
+    @ApiOperation("文件解密")
+    @PostMapping("/decrypt")
+    public void decrypt(HttpServletResponse response, @RequestParam("file") MultipartFile file) throws Exception {
+        // 文件下载
+        response.reset();
+        response.addHeader("Access-Control-Expose-Headers", "Content-Disposition");
+        response.setContentType("application/octet-stream");
+        response.setHeader("Content-Disposition", "attachment;fileName=\"" + UriUtils.encode("fileNameabc基本信息", "UTF-8") + "\"");
+        AESUtil.decryptFileStream(file.getInputStream(), response.getOutputStream(), null);
+    }
+
+    @ApiOperation("文件加密")
+    @PostMapping("/encrypt")
+    public void encrypt() throws Exception {
+        // 文件名加上文件后缀名
+        AESUtil.encryptFile("C:\\00_Work\\00_WorkSpace\\基本信息 - 副本.txt", "D:\\test\\abc基本信息.txt", null);
+    }
+
 }
