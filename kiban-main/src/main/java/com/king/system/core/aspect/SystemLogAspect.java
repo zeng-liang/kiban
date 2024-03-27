@@ -123,7 +123,7 @@ public class SystemLogAspect {
                 return currentUser;
             }
         } catch (Exception e) {
-            log.error(e.getMessage(), e);
+            log.error("用户信息不存在返回默认值");
         }
         return null;
     }

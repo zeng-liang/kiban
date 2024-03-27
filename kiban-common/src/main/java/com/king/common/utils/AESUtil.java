@@ -68,7 +68,7 @@ public class AESUtil {
             //大文件会出现内存溢出，因此使用流
             outputStream = new FileOutputStream(outputFile);
             CipherInputStream cipherInputStream = new CipherInputStream(inputStream, cipher);
-            byte[] buffer = new byte[1024];
+            byte[] buffer = new byte[1024 * 1024];
             int r;
             while ((r = cipherInputStream.read(buffer)) > 0) {
                 outputStream.write(buffer, 0, r);
@@ -124,7 +124,7 @@ public class AESUtil {
             //大文件会出现内存溢出，因此使用流
             outputStream = new FileOutputStream(outputFile);
             CipherInputStream cipherInputStream = new CipherInputStream(inputStream, cipher);
-            byte[] buffer = new byte[1024];
+            byte[] buffer = new byte[1024 * 1024];
             int r;
             while ((r = cipherInputStream.read(buffer)) > 0) {
                 outputStream.write(buffer, 0, r);
@@ -155,7 +155,7 @@ public class AESUtil {
             // 创建加密流
             CipherInputStream cipherInputStream = new CipherInputStream(inputStream, cipher);
             int isRead;
-            byte[] cacheBuffer = new byte[1024];
+            byte[] cacheBuffer = new byte[1024 * 1024];
             // 加密流写入文件
             while ((isRead = cipherInputStream.read(cacheBuffer, 0, cacheBuffer.length)) != -1) {
                 outputStream.write(cacheBuffer, 0, isRead);
@@ -186,7 +186,7 @@ public class AESUtil {
         try (InputStream inputStream = new FileInputStream(inputFile)) {
             outputStream = new FileOutputStream(outputFile);
             CipherOutputStream cipherOutputStream = new CipherOutputStream(outputStream, cipher);
-            byte[] buffer = new byte[1024];
+            byte[] buffer = new byte[1024 * 1024];
             int r;
             while ((r = inputStream.read(buffer)) >= 0) {
                 cipherOutputStream.write(buffer, 0, r);
@@ -212,7 +212,7 @@ public class AESUtil {
         Cipher cipher = initAesCipher(password, Cipher.DECRYPT_MODE);
         try (InputStream inputStream = new FileInputStream(inputFile)) {
             CipherOutputStream cipherOutputStream = new CipherOutputStream(outputStream, cipher);
-            byte[] buffer = new byte[1024];
+            byte[] buffer = new byte[1024 * 1024];
             int r;
             while ((r = inputStream.read(buffer)) >= 0) {
                 cipherOutputStream.write(buffer, 0, r);
@@ -240,7 +240,7 @@ public class AESUtil {
         try {
             outputStream = new FileOutputStream(dest);
             CipherOutputStream cipherOutputStream = new CipherOutputStream(outputStream, cipher);
-            byte[] buffer = new byte[1024];
+            byte[] buffer = new byte[1024 * 1024];
             int r;
             while ((r = inputStream.read(buffer)) >= 0) {
                 cipherOutputStream.write(buffer, 0, r);

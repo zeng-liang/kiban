@@ -88,20 +88,50 @@ public class PocController {
 
     @ApiOperation("文件解密")
     @PostMapping("/decrypt")
-    public void decrypt(HttpServletResponse response, @RequestParam("file") MultipartFile file) throws Exception {
-        // 文件下载
-        response.reset();
-        response.addHeader("Access-Control-Expose-Headers", "Content-Disposition");
-        response.setContentType("application/octet-stream");
-        response.setHeader("Content-Disposition", "attachment;fileName=\"" + UriUtils.encode("fileNameabc基本信息", "UTF-8") + "\"");
-        AESUtil.decryptFile(file.getInputStream(), response.getOutputStream(), null);
+    public Result<Void> decrypt(HttpServletResponse response, @RequestParam("file") MultipartFile file, @RequestParam("type") Integer type) throws Exception {
+        String inputFile = "D:\\test\\abc基本信息.txt";
+        if (type.equals(1)) {
+            AESUtil.decryptFile(inputFile, "D:\\test\\abc基本信息111.txt", null);
+        } else if (type.equals(2)) {
+            response.reset();
+            response.addHeader("Access-Control-Expose-Headers", "Content-Disposition");
+            response.setContentType("application/octet-stream");
+            response.setHeader("Content-Disposition", "attachment;fileName=\"" + UriUtils.encode("fileNameabc基本信息", "UTF-8") + "\"");
+            AESUtil.decryptFile(inputFile, response.getOutputStream(), null);
+        } else if (type.equals(3)) {
+            AESUtil.decryptFile(file.getInputStream(), "D:\\test\\abc基本信息333.txt", null);
+        } else if (type.equals(4)) {
+            response.reset();
+            response.addHeader("Access-Control-Expose-Headers", "Content-Disposition");
+            response.setContentType("application/octet-stream");
+            response.setHeader("Content-Disposition", "attachment;fileName=\"" + UriUtils.encode("fileNameabc基本信息", "UTF-8") + "\"");
+            AESUtil.decryptFile(file.getInputStream(), response.getOutputStream(), null);
+        }
+        return Result.build();
     }
 
     @ApiOperation("文件加密")
     @PostMapping("/encrypt")
-    public void encrypt() throws Exception {
-        // 文件名加上文件后缀名
-        AESUtil.encryptFile("C:\\00_Work\\00_WorkSpace\\基本信息 - 副本.txt", "D:\\test\\abc基本信息.txt", null);
+    public Result<Void> encrypt(HttpServletResponse response, @RequestParam("file") MultipartFile file, @RequestParam("type") Integer type) throws Exception {
+        String inputFile = "C:\\00_Work\\00_WorkSpace\\基本信息 - 副本.txt";
+        if (type.equals(1)) {
+            AESUtil.encryptFile(inputFile, "D:\\test\\enc基本信息111.txt", null);
+        } else if (type.equals(2)) {
+            response.reset();
+            response.addHeader("Access-Control-Expose-Headers", "Content-Disposition");
+            response.setContentType("application/octet-stream");
+            response.setHeader("Content-Disposition", "attachment;fileName=\"" + UriUtils.encode("fileNameabc基本信息", "UTF-8") + "\"");
+            AESUtil.encryptFile(inputFile, response.getOutputStream(), null);
+        } else if (type.equals(3)) {
+            AESUtil.encryptFile(file.getInputStream(), "D:\\test\\enc基本信息333.txt", null);
+        } else if (type.equals(4)) {
+            response.reset();
+            response.addHeader("Access-Control-Expose-Headers", "Content-Disposition");
+            response.setContentType("application/octet-stream");
+            response.setHeader("Content-Disposition", "attachment;fileName=\"" + UriUtils.encode("fileNameabc基本信息", "UTF-8") + "\"");
+            AESUtil.encryptFile(file.getInputStream(), response.getOutputStream(), null);
+        }
+        return Result.build();
     }
 
 }
