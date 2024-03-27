@@ -94,7 +94,7 @@ public class PocController {
         response.addHeader("Access-Control-Expose-Headers", "Content-Disposition");
         response.setContentType("application/octet-stream");
         response.setHeader("Content-Disposition", "attachment;fileName=\"" + UriUtils.encode("fileNameabc基本信息", "UTF-8") + "\"");
-        AESUtil.decryptFileStream(file.getInputStream(), response.getOutputStream(), null);
+        AESUtil.decryptFile(file.getInputStream(), response.getOutputStream(), null);
     }
 
     @ApiOperation("文件加密")

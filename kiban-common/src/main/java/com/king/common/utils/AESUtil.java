@@ -23,6 +23,8 @@ import static com.king.common.constants.CommCode.DATA_IS_WRONG;
 
 public class AESUtil {
 
+    public static final String DEFAULT_PASSWORD = "432D03C02BC7182AE19E9139EB6E837B";
+
     /**
      * 文件file进行加密并保存目标文件destFile中
      *
@@ -45,18 +47,34 @@ public class AESUtil {
         out.close();
     }
 
-    public static void encryptFileStream(InputStream inputStream, OutputStream outputStream, String password) throws Exception {
+    /**
+     * 文件流加密
+     *
+     * @param inputStream  文件流
+     * @param outputStream 加密后的文件流
+     * @param password     密码
+     */
+    public static void encryptFile(InputStream inputStream, OutputStream outputStream, String password) throws Exception {
         Cipher cipher = initAesCipher(password, Cipher.ENCRYPT_MODE);
-        //大文件会出现内存溢出，因此使用流
-        CipherInputStream cis = new CipherInputStream(inputStream, cipher);
-        byte[] buffer = new byte[1024];
-        int r;
-        while ((r = cis.read(buffer)) > 0) {
-            outputStream.write(buffer, 0, r);
+        try {
+            // 创建加密流
+            CipherInputStream cipherInputStream = new CipherInputStream(inputStream, cipher);
+            int isRead;
+            byte[] cacheBuffer = new byte[1024];
+            // 加密流写入文件
+            while ((isRead = cipherInputStream.read(cacheBuffer, 0, cacheBuffer.length)) != -1) {
+                outputStream.write(cacheBuffer, 0, isRead);
+            }
+            cipherInputStream.close();
+        } finally {
+            if (inputStream != null) {
+                inputStream.close();
+            }
+            if (outputStream != null) {
+                outputStream.flush();
+                outputStream.close();
+            }
         }
-        cis.close();
-        inputStream.close();
-        outputStream.close();
     }
 
     /**
@@ -86,7 +104,7 @@ public class AESUtil {
      * @param password     密码
      * @throws Exception 异常
      */
-    public static void decryptFileStream(InputStream inputStream, OutputStream outputStream, String password) throws Exception {
+    public static void decryptFile(InputStream inputStream, OutputStream outputStream, String password) throws Exception {
         Cipher cipher = initAesCipher(password, Cipher.DECRYPT_MODE);
         try {
             // 创建解密流
@@ -221,7 +239,7 @@ public class AESUtil {
      * @return 默认的秘钥 uuid
      */
     private static String getDefaultPass() {
-        return "693c4c8a319344d48cd85ece295a5e91";
+        return DEFAULT_PASSWORD;
     }
 
 
