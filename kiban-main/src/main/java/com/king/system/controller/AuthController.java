@@ -1,6 +1,6 @@
 package com.king.system.controller;
 
-import com.king.common.constants.BizConstant;
+import com.king.common.constants.RedisConstant;
 import com.king.common.response.Result;
 import com.king.common.utils.RedisUtil;
 import com.king.system.converter.AuthorityConverter;
@@ -84,7 +84,7 @@ public class AuthController {
         captchaVO.setUserKey(UUID.randomUUID().toString());
         captchaVO.setCaptchaImg(image);
         //最多保留1分钟
-        RedisUtil.set(String.format(BizConstant.CAPTCHA_INFO, captchaVO.getUserKey()), code, 60);
+        RedisUtil.set(String.format(RedisConstant.CAPTCHA_INFO, captchaVO.getUserKey()), code, 60);
         return Result.build(captchaVO);
     }
 

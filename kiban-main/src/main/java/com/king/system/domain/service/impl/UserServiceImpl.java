@@ -4,6 +4,7 @@ import cn.hutool.core.util.ObjectUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.king.common.constants.RedisConstant;
 import com.king.common.constants.enums.DataStatusEnum;
 import com.king.common.constants.enums.SexEnum;
 import com.king.common.constants.enums.SortEnum;
@@ -44,7 +45,7 @@ import java.util.List;
 import java.util.Set;
 
 import static com.king.common.constants.BizConstant.*;
-import static com.king.common.constants.CommCode.*;
+import static com.king.common.constants.enums.CommCode.*;
 
 /**
  * 用户处理业务层
@@ -184,9 +185,9 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
     @Override
     public Page<User> getLoginUsers(BasePageCondition condition) {
         List<Long> userIds = new ArrayList<>();
-        Set<String> loginKeys = RedisUtil.keys(LOGIN_INFO.substring(0, LOGIN_INFO.indexOf("%s")));
+        Set<String> loginKeys = RedisUtil.keys(RedisConstant.LOGIN_INFO.substring(0, RedisConstant.LOGIN_INFO.indexOf("%s")));
         for (String loginKey : loginKeys) {
-            String id = JwtTokenUtil.getSubject(loginKey.substring(LOGIN_INFO.indexOf("%s")));
+            String id = JwtTokenUtil.getSubject(loginKey.substring(RedisConstant.LOGIN_INFO.indexOf("%s")));
             userIds.add(Long.parseLong(id));
         }
         List<User> users = this.listByIds(userIds);
@@ -196,7 +197,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
     @Override
     public void offline(CurrentUser currentUser) {
         if (ObjectUtil.isNotNull(currentUser.getAuthorization())) {
-            String key = String.format(LOGIN_INFO, currentUser.getAuthorization());
+            String key = String.format(RedisConstant.LOGIN_INFO, currentUser.getAuthorization());
             RedisUtil.del(key);
         }
     }

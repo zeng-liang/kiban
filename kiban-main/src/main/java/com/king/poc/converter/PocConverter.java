@@ -1,6 +1,6 @@
 package com.king.poc.converter;
 
-import com.king.common.constants.CommCode;
+import com.king.common.constants.enums.CommCode;
 import com.king.common.exception.KibanException;
 import com.king.common.model.BaseConverter;
 import com.king.poc.domain.entity.Poc;

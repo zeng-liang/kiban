@@ -1,6 +1,6 @@
 package com.king.common.exception;
 
-import com.king.common.constants.CommCode;
+import com.king.common.constants.enums.CommCode;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 

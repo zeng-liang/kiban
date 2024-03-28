@@ -1,7 +1,7 @@
 package com.king.system.domain.service.impl;
 
-import com.king.common.constants.BizConstant;
-import com.king.common.constants.CommCode;
+import com.king.common.constants.RedisConstant;
+import com.king.common.constants.enums.CommCode;
 import com.king.common.exception.KibanException;
 import com.king.common.utils.RedisUtil;
 import com.king.common.utils.ShiroKitUtil;
@@ -104,7 +104,7 @@ public class AuthServiceImpl implements IAuthService {
         String token = JwtTokenUtil.parseToken(request);
         Subject subject = SecurityUtils.getSubject();
         subject.logout();
-        RedisUtil.del(String.format(BizConstant.LOGIN_INFO, token));
+        RedisUtil.del(String.format(RedisConstant.LOGIN_INFO, token));
     }
 
     @Override
@@ -112,8 +112,8 @@ public class AuthServiceImpl implements IAuthService {
         if (StringUtils.isBlank(userKey) || StringUtils.isBlank(code)) {
             throw new KibanException(CommCode.CAPTCHA_IS_INCORRECT);
         }
-        String storeCode = RedisUtil.get(String.format(BizConstant.CAPTCHA_INFO, userKey));
-        RedisUtil.del(String.format(BizConstant.CAPTCHA_INFO, userKey));
+        String storeCode = RedisUtil.get(String.format(RedisConstant.CAPTCHA_INFO, userKey));
+        RedisUtil.del(String.format(RedisConstant.CAPTCHA_INFO, userKey));
         if (ObjectUtils.isEmpty(storeCode) || !storeCode.equals(code)) {
             throw new KibanException(CommCode.CAPTCHA_IS_INCORRECT);
         }

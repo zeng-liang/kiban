@@ -1,5 +1,6 @@
 package com.king.system.setup;
 
+import com.king.common.constants.RedisConstant;
 import com.king.common.utils.RedisUtil;
 import com.king.system.domain.entity.Authority;
 import com.king.system.domain.entity.Role;
@@ -20,7 +21,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
-import static com.king.common.constants.BizConstant.AUTHORITIES_INFO;
 
 /**
  * @author: ZengL
@@ -72,7 +72,7 @@ public class InitCommonAuth implements CommandLineRunner {
      * 5.将分组结果和角色关系存到redis
      */
     public void loadRoleAuthority() {
-        Set<String> keys = RedisUtil.keys(AUTHORITIES_INFO.substring(0, AUTHORITIES_INFO.indexOf("%s")));
+        Set<String> keys = RedisUtil.keys(RedisConstant.AUTHORITIES_INFO.substring(0, RedisConstant.AUTHORITIES_INFO.indexOf("%s")));
         if (CollectionUtils.isNotEmpty(keys)) {
             RedisUtil.del(keys.toArray(new String[0]));
         }
@@ -83,7 +83,7 @@ public class InitCommonAuth implements CommandLineRunner {
                 authorities.removeIf(item -> StringUtils.isBlank(item.getUrl()));
                 if (CollectionUtils.isNotEmpty(authorities)) {
                     for (Authority authority : authorities) {
-                        String key = String.format(AUTHORITIES_INFO, role.getId(), authority.getHttpMethod());
+                        String key = String.format(RedisConstant.AUTHORITIES_INFO, role.getId(), authority.getHttpMethod());
                         RedisUtil.sSet(key, authority.getUrl());
                     }
                 }

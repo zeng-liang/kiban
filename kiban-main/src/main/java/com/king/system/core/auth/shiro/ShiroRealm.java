@@ -1,7 +1,7 @@
 package com.king.system.core.auth.shiro;
 
-import com.king.common.constants.BizConstant;
-import com.king.common.constants.CommCode;
+import com.king.common.constants.RedisConstant;
+import com.king.common.constants.enums.CommCode;
 import com.king.common.exception.KibanException;
 import com.king.common.utils.RedisUtil;
 import com.king.common.utils.UrlUtil;
@@ -24,7 +24,6 @@ import java.util.List;
 import java.util.Set;
 
 import static com.king.common.constants.BizConstant.ALL_PERMISSION_ROLE;
-import static com.king.common.constants.BizConstant.AUTHORITIES_INFO;
 import static com.king.common.constants.ComConstant.SLASH;
 
 
@@ -51,7 +50,7 @@ public class ShiroRealm extends AuthorizingRealm {
     protected AuthenticationInfo doGetAuthenticationInfo(AuthenticationToken auth) throws UnauthorizedException {
         String token = auth.getCredentials().toString();
         // 开始认证，要AccessToken认证通过
-        String tokenValue = RedisUtil.get(String.format(BizConstant.LOGIN_INFO, token));
+        String tokenValue = RedisUtil.get(String.format(RedisConstant.LOGIN_INFO, token));
         if (StringUtils.isNotBlank(tokenValue) && JwtTokenUtil.verify(tokenValue)) {
             return new SimpleAuthenticationInfo(token, token, this.getName());
         }
@@ -120,7 +119,7 @@ public class ShiroRealm extends AuthorizingRealm {
         String method = permission.substring(0, permission.indexOf(SLASH));
         String url = permission.substring(permission.indexOf(SLASH));
         for (String role : roles) {
-            String authorityKey = String.format(AUTHORITIES_INFO, role, method);
+            String authorityKey = String.format(RedisConstant.AUTHORITIES_INFO, role, method);
             Set<String> authorities = RedisUtil.sGet(authorityKey);
             if (CollectionUtils.isNotEmpty(authorities)) {
                 for (String authority : authorities) {

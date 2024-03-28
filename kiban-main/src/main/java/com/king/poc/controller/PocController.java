@@ -1,7 +1,7 @@
 package com.king.poc.controller;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.king.common.constants.CommCode;
+import com.king.common.constants.enums.CommCode;
 import com.king.common.exception.KibanException;
 import com.king.common.response.PageResult;
 import com.king.common.response.Result;

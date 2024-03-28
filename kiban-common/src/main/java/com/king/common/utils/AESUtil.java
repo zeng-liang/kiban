@@ -11,7 +11,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.security.SecureRandom;
 
-import static com.king.common.constants.CommCode.DATA_IS_WRONG;
+import static com.king.common.constants.enums.CommCode.DATA_IS_WRONG;
 
 /**
  * AES加解密工具

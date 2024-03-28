@@ -2,8 +2,8 @@ package com.king.system.core.auth.filter;
 
 import com.auth0.jwt.exceptions.SignatureVerificationException;
 import com.auth0.jwt.exceptions.TokenExpiredException;
-import com.king.common.constants.BizConstant;
-import com.king.common.constants.CommCode;
+import com.king.common.constants.RedisConstant;
+import com.king.common.constants.enums.CommCode;
 import com.king.common.exception.KibanException;
 import com.king.common.utils.RedisUtil;
 import com.king.system.core.auth.jwt.CurrentUser;
@@ -76,7 +76,7 @@ public class JwtAuthFilter extends BasicHttpAuthenticationFilter {
                 } else if (throwable instanceof TokenExpiredException) {
                     // 该异常为JWT的AccessToken已过期，判断RefreshToken未过期就进行AccessToken刷新
                     String jwtToken = JwtTokenUtil.parseToken(request);
-                    if (RedisUtil.existAny(String.format(BizConstant.LOGIN_INFO, jwtToken))) {
+                    if (RedisUtil.existAny(String.format(RedisConstant.LOGIN_INFO, jwtToken))) {
                         log.error("Token自动续期");
                         JwtTokenUtil.reNewToken(jwtToken);
                         // 进行Shiro的登录Realm

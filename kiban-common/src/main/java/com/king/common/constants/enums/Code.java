@@ -1,4 +1,4 @@
-package com.king.common.constants;
+package com.king.common.constants.enums;
 
 /**
  * 响应编码定义

@@ -1,8 +1,8 @@
 package com.king.common.response;
 
 import com.alibaba.fastjson.annotation.JSONField;
-import com.king.common.constants.Code;
-import com.king.common.constants.CommCode;
+import com.king.common.constants.enums.Code;
+import com.king.common.constants.enums.CommCode;
 import lombok.Data;
 
 import java.io.Serializable;
