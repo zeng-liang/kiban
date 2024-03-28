@@ -11,8 +11,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import static com.king.common.constants.CommonConstant.COMMA;
-import static com.king.common.constants.CommonConstant.SLASH;
+import static com.king.common.constants.ComConstant.COMMA;
+import static com.king.common.constants.ComConstant.SLASH;
 
 /**
  * @author: ZengL

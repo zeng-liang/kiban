@@ -1,13 +1,11 @@
 package com.king.system.setup;
 
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.king.common.utils.RedisUtil;
 import com.king.system.domain.entity.Authority;
-import com.king.system.domain.entity.RoleAuthority;
+import com.king.system.domain.entity.Role;
 import com.king.system.domain.service.IAuthorityService;
 import com.king.system.domain.service.IRoleAuthorityService;
 import com.king.system.domain.service.IRoleService;
-import com.king.system.dto.page.AuthorityPageCondition;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -17,12 +15,10 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
-import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
-import java.util.stream.Collectors;
 
 import static com.king.common.constants.BizConstant.AUTHORITIES_INFO;
 
@@ -80,34 +76,18 @@ public class InitCommonAuth implements CommandLineRunner {
         if (CollectionUtils.isNotEmpty(keys)) {
             RedisUtil.del(keys.toArray(new String[0]));
         }
-        long total = this.authorityService.count();
-        for (int i = 0; i < (total / 100) + 1; i++) {
-            //1. 查询所有资源
-            AuthorityPageCondition authorityPageCondition = new AuthorityPageCondition();
-            authorityPageCondition.setPageSize(100);
-            authorityPageCondition.setPageNum(i + 1);
-            Page<Authority> page = this.authorityService.page(authorityPageCondition);
-            List<Authority> authorities = page.getRecords();
-            if (CollectionUtils.isNotEmpty(authorities)) {
-                //2.删除url为空的资源
+        List<Role> list = this.roleService.list();
+        if (CollectionUtils.isNotEmpty(list)) {
+            for (Role role : list) {
+                List<Authority> authorities = this.roleAuthorityService.selectAuthorityByRoles(Collections.singletonList(role.getId()));
                 authorities.removeIf(item -> StringUtils.isBlank(item.getUrl()));
-                //3.根据资源方法和url分组
-                Map<String, List<Authority>> authorityKeys = authorities.stream().collect(Collectors.groupingBy(item -> item.getHttpMethod() + item.getUrl()));
-                authorityKeys.forEach((redisKey, values) -> {
-                    //4.根据分组查找每个分组对应的角色
-                    List<Long> authorityKeyList = values.stream().map(Authority::getId).collect(Collectors.toList());
-                    List<RoleAuthority> roleAuthorities = this.roleAuthorityService.selectByAuthorityIds(authorityKeyList);
-                    List<Long> roleIds = roleAuthorities.stream().map(RoleAuthority::getRoleId).collect(Collectors.toList());
-                    List<String> roleIdStr = roleIds.stream().map(String::valueOf).collect(Collectors.toList());
-                    //5. 将分组结果和角色关系存到redis
-                    String key = String.format(AUTHORITIES_INFO, redisKey);
-                    if (RedisUtil.exist(key)) {
-                        String ids = RedisUtil.get(key);
-                        roleIdStr.addAll(Arrays.asList(ids.split(",")));
+                if (CollectionUtils.isNotEmpty(authorities)) {
+                    for (Authority authority : authorities) {
+                        String key = String.format(AUTHORITIES_INFO, role.getId(), authority.getHttpMethod());
+                        RedisUtil.sSet(key, authority.getUrl());
                     }
-                    roleIdStr = roleIdStr.stream().distinct().collect(Collectors.toList());
-                    RedisUtil.set(key, String.join(",", roleIdStr));
-                });
+                }
+
             }
         }
     }

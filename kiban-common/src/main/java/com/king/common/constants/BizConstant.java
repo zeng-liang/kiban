@@ -37,8 +37,9 @@ public class BizConstant {
     public static final String LOGIN_INFO = "loginInfo:%s";
     /**
      * 资源权限存储key前缀
+     * 角色_请求方式：url
      */
-    public static final String AUTHORITIES_INFO = "authorityInfo:%s";
+    public static final String AUTHORITIES_INFO = "authorityInfo:role_%s:method_%s";
     /**
      * 所有权限标识，开发者角色
      */

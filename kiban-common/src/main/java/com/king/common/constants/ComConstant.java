@@ -5,7 +5,7 @@ package com.king.common.constants;
  * @since: 2024/3/15
  * @description:
  */
-public class CommonConstant {
+public class ComConstant {
 
     /**
      * 逗号

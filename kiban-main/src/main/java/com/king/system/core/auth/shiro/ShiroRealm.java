@@ -20,12 +20,12 @@ import org.apache.shiro.realm.AuthorizingRealm;
 import org.apache.shiro.subject.PrincipalCollection;
 import org.springframework.stereotype.Service;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 
 import static com.king.common.constants.BizConstant.ALL_PERMISSION_ROLE;
 import static com.king.common.constants.BizConstant.AUTHORITIES_INFO;
+import static com.king.common.constants.ComConstant.SLASH;
 
 
 /**
@@ -96,7 +96,7 @@ public class ShiroRealm extends AuthorizingRealm {
     @Override
     public boolean isPermitted(PrincipalCollection principals, String permission) {
         CurrentUser currentUser = JwtTokenUtil.getJwtTokenUser(principals.toString());
-        if (!this.hasRoleAuthority(currentUser, permission) && !super.isPermitted(principals, permission)) {
+        if (!this.hasRoleAuthority(currentUser, permission)) {
             throw new KibanException(CommCode.USER_NO_PERMISSION);
         }
         return true;
@@ -117,16 +117,16 @@ public class ShiroRealm extends AuthorizingRealm {
         if (CollectionUtils.isEmpty(roles)) {
             return false;
         }
-        String pattern = permission.substring(0, permission.lastIndexOf("/") + 1);
-        String patternKey = String.format(AUTHORITIES_INFO, pattern);
-        Set<String> keys = RedisUtil.keys(patternKey);
-        if (CollectionUtils.isNotEmpty(keys)) {
-            for (String key : keys) {
-                String auth = RedisUtil.get(key);
-                List<String> authRoles = Arrays.asList(auth.split(","));
-                String replace = key.replace(AUTHORITIES_INFO.substring(0, AUTHORITIES_INFO.indexOf("%s")), "");
-                if (UrlUtil.urlMatch(replace, permission) && CollectionUtils.containsAny(roles, authRoles)) {
-                    return true;
+        String method = permission.substring(0, permission.indexOf(SLASH));
+        String url = permission.substring(permission.indexOf(SLASH));
+        for (String role : roles) {
+            String authorityKey = String.format(AUTHORITIES_INFO, role, method);
+            Set<String> authorities = RedisUtil.sGet(authorityKey);
+            if (CollectionUtils.isNotEmpty(authorities)) {
+                for (String authority : authorities) {
+                    if (UrlUtil.urlMatch(authority, url)) {
+                        return true;
+                    }
                 }
             }
         }

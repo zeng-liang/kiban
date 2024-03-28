@@ -20,6 +20,8 @@ import java.util.stream.Collectors;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
+import static com.king.common.constants.ComConstant.SLASH;
+
 /**
  * @author ZengL
  * @since: 2022/11/4
@@ -160,7 +162,7 @@ public class MinioUtil {
      * @param object 文件名称
      */
     public void downloadLocal(String object) throws IOException {
-        File file = new File(object.substring(object.lastIndexOf("/") + 1));
+        File file = new File(object.substring(object.lastIndexOf(SLASH) + 1));
         OutputStream outputStream = null;
         InputStream inputStream = null;
         try {
@@ -242,7 +244,7 @@ public class MinioUtil {
                 log.info("下载的对象：" + object);
                 this.getObjectStat(this.bucketName, object);
                 in = this.minioClient.getObject(GetObjectArgs.builder().bucket(this.bucketName).object(object).build());
-                this.putZipFile(in, zos, object.substring(object.lastIndexOf("/") + 1));
+                this.putZipFile(in, zos, object.substring(object.lastIndexOf(SLASH) + 1));
             }
         } catch (Exception e) {
             log.error(e.getMessage(), e);
@@ -275,7 +277,7 @@ public class MinioUtil {
                 //构造每一个文件的输入流
                 this.getObjectStat(this.bucketName, object);
                 in = this.minioClient.getObject(GetObjectArgs.builder().bucket(this.bucketName).object(object).build());
-                this.putZipFile(in, zos, object.substring(object.lastIndexOf("/") + 1));
+                this.putZipFile(in, zos, object.substring(object.lastIndexOf(SLASH) + 1));
             }
         } catch (Exception e) {
             log.error(e.getMessage(), e);

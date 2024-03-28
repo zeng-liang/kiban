@@ -8,6 +8,8 @@ import org.jetbrains.annotations.NotNull;
 import java.io.File;
 import java.util.Map;
 
+import static com.king.common.constants.ComConstant.SLASH;
+
 /**
  * 对自定义的类处理，即other里生成的类
  *
@@ -24,7 +26,7 @@ public class EnhanceFreemarkerTemplateEngine extends FreemarkerTemplateEngine {
         String otherPath = this.getPathInfo(OutputFile.other);
         customFile.forEach((key, value) -> {
             // 拼接路径
-            int index = key.lastIndexOf("/");
+            int index = key.lastIndexOf(SLASH);
             String path = key.substring(0, index);
             String name = key.substring(index + 1);
             String fileName = String.format(path + File.separator + entityName + "%s", name);
