@@ -73,5 +73,5 @@ public interface IAuthService {
      *
      * @param dto 参数
      */
-    void accountCheck(LoginCaptchaDTO dto);
+    Boolean accountCheck(LoginCaptchaDTO dto);
 }

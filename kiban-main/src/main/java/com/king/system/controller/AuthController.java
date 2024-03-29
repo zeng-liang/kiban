@@ -107,9 +107,8 @@ public class AuthController {
 
     @GetMapping("account-check")
     @ApiOperation("登陆鉴权-账号校验唯一性")
-    public Result<Void> accountCheck(@Valid LoginCaptchaDTO dto) {
-        this.authService.accountCheck(dto);
-        return Result.build();
+    public Result<Boolean> accountCheck(@Valid LoginCaptchaDTO dto) {
+        return Result.build(this.authService.accountCheck(dto));
     }
 
 }

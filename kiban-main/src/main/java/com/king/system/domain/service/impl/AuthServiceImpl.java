@@ -271,26 +271,17 @@ public class AuthServiceImpl implements IAuthService {
     }
 
     @Override
-    public void accountCheck(LoginCaptchaDTO dto) {
+    public Boolean accountCheck(LoginCaptchaDTO dto) {
         switch (dto.getLoginType()) {
             case LoginTypeConstant.ACCOUNT:
                 User byAccount = this.userService.selectByAccount(dto.getAccount());
-                if (ObjectUtil.isNotNull(byAccount)) {
-                    throw new KibanException(CommCode.USER_EXISTED);
-                }
-                break;
+                return !ObjectUtil.isNotNull(byAccount);
             case LoginTypeConstant.EMAIL:
                 User byEmail = this.userService.selectByEmail(dto.getAccount());
-                if (ObjectUtil.isNotNull(byEmail)) {
-                    throw new KibanException(CommCode.EMAIL_EXISTED);
-                }
-                break;
+                return !ObjectUtil.isNotNull(byEmail);
             case LoginTypeConstant.MOBILE:
                 User byMobile = this.userService.selectByMobile(dto.getAccount());
-                if (ObjectUtil.isNotNull(byMobile)) {
-                    throw new KibanException(CommCode.EMAIL_EXISTED);
-                }
-                break;
+                return !ObjectUtil.isNotNull(byMobile);
             default:
                 throw new KibanException(CommCode.DATA_IS_WRONG);
         }
