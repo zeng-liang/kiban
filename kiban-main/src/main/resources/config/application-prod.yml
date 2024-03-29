@@ -18,6 +18,18 @@ spring:
     multipart:
       max-file-size: -1
       max-request-size: -1
+  #邮箱配置
+  mail:
+    #平台地址，这里用的是qq邮箱，使用其他邮箱请更换
+    host: smtp.163.com
+    #端口号
+    port: 25
+    #发送邮件的邮箱地址：改成自己的邮箱
+    username: zlmsgmail@163.com
+    #发送短信后它给你的授权码 填写到这里
+    password: RPAJYIUKGBIOOOCM
+    #发送人，与发件邮箱一致
+    from: zlmsgmail@163.com
 
 logging:
   level:

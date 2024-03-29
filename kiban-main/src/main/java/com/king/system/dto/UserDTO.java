@@ -2,7 +2,6 @@ package com.king.system.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.king.common.constants.RegexConstant;
-import com.king.common.constants.enums.SexEnum;
 import com.king.common.model.BaseDTO;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
@@ -57,7 +56,8 @@ public class UserDTO extends BaseDTO {
 
     @ApiModelProperty(value = "性别", required = true)
     @NotNull(message = "性别为空")
-    private SexEnum sex;
+    @Pattern(regexp = RegexConstant.REGEX_SEX, message = "性别有误")
+    private String sex;
 
     @ApiModelProperty(value = "生日", required = true)
     @JsonFormat(pattern = "yyyy-MM-dd")

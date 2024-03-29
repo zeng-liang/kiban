@@ -6,7 +6,6 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.king.common.constants.RedisConstant;
 import com.king.common.constants.enums.DataStatusEnum;
-import com.king.common.constants.enums.SexEnum;
 import com.king.common.constants.enums.SortEnum;
 import com.king.common.exception.KibanException;
 import com.king.common.model.BasePageCondition;
@@ -147,7 +146,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
     }
 
     @Override
-    public void initUser(Long id, String name, Integer age, String pinYin, SexEnum sex, LocalDate birth,
+    public void initUser(Long id, String name, Integer age, String pinYin, String sex, LocalDate birth,
                          String account, String password, String nickName, String email, String mobile, String phone,
                          String photo, String address, String idCard) {
         if (ObjectUtil.isNull(id) || this.getById(id) == null) {
@@ -208,6 +207,27 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
         RedisUtil.del(key);
     }
 
+    @Override
+    public User selectByEmail(String email) {
+        LambdaQueryWrapper<User> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+        lambdaQueryWrapper.orderByDesc(User::getUpdateTime);
+        lambdaQueryWrapper.eq(User::getEmail, email);
+        lambdaQueryWrapper.eq(User::getDelFlag, DataStatusEnum.NO_DELETE_FLAG.getValue());
+        lambdaQueryWrapper.last("limit 1");
+        return this.baseMapper.selectOne(lambdaQueryWrapper);
+
+    }
+
+    @Override
+    public User selectByMobile(String mobile) {
+        LambdaQueryWrapper<User> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+        lambdaQueryWrapper.orderByDesc(User::getUpdateTime);
+        lambdaQueryWrapper.eq(User::getMobile, mobile);
+        lambdaQueryWrapper.eq(User::getDelFlag, DataStatusEnum.NO_DELETE_FLAG.getValue());
+        lambdaQueryWrapper.last("limit 1");
+        return this.baseMapper.selectOne(lambdaQueryWrapper);
+    }
+
     /**
      * 设置用户
      *
@@ -248,12 +268,12 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
      * @param user           用户
      */
     private void setGroupUser(UserRegisterDTO dto, UserRegisterVO userRegisterVO, User user) {
-        List<GroupDTO> groupDTOS = dto.getGroupDTOS();
-        if (CollectionUtils.isEmpty(groupDTOS)) {
+        List<GroupDTO> groupDTOList = dto.getGroupDTOS();
+        if (CollectionUtils.isEmpty(groupDTOList)) {
             throw new KibanException(PARAM_IS_BLANK);
         }
-        List<GroupVO> groutVOS = new ArrayList<>();
-        for (GroupDTO groupDTO : groupDTOS) {
+        List<GroupVO> groupVOList = new ArrayList<>();
+        for (GroupDTO groupDTO : groupDTOList) {
             if (groupDTO.isNew()) {
                 throw new KibanException(DATA_NOT_FOUND);
             }
@@ -265,9 +285,9 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
             groupUser.setUserId(user.getId());
             groupUser.setGroupId(REGULAR_USERS_GROUP);
             this.groupUserService.save(groupUser);
-            groutVOS.add(this.groupConverter.toVO(group));
+            groupVOList.add(this.groupConverter.toVO(group));
         }
-        userRegisterVO.setGroupVOList(groutVOS);
+        userRegisterVO.setGroupVOList(groupVOList);
     }
 
     /**
@@ -278,12 +298,12 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
      * @param user           用户
      */
     private void setUserRole(UserRegisterDTO dto, UserRegisterVO userRegisterVO, User user) {
-        List<RoleDTO> roleDTOS = dto.getRoleDTOS();
-        if (CollectionUtils.isEmpty(roleDTOS)) {
+        List<RoleDTO> roleDTOList = dto.getRoleDTOS();
+        if (CollectionUtils.isEmpty(roleDTOList)) {
             throw new KibanException(PARAM_IS_BLANK);
         }
-        List<RoleVO> roleVOS = new ArrayList<>();
-        for (RoleDTO roleDTO : roleDTOS) {
+        List<RoleVO> roleVOList = new ArrayList<>();
+        for (RoleDTO roleDTO : roleDTOList) {
             if (roleDTO.isNew()) {
                 throw new KibanException(DATA_NOT_FOUND);
             }
@@ -295,9 +315,9 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
             userRole.setUserId(user.getId());
             userRole.setRoleId(roleDTO.getId());
             this.userRoleService.save(userRole);
-            roleVOS.add(this.roleConverter.toVO(role));
+            roleVOList.add(this.roleConverter.toVO(role));
         }
-        userRegisterVO.setRoleVOList(roleVOS);
+        userRegisterVO.setRoleVOList(roleVOList);
     }
 
 }

@@ -16,7 +16,7 @@ public class BizConstant {
      */
     public static final Long REGULAR_USERS_GROUP = 1L;
     /**
-     * 用户默认密码
+     * 用户默认密码 账户+
      */
     public static final String USERS_DEFAULT_PASSWORD = "123456";
     /**

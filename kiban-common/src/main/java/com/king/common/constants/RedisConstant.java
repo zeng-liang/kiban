@@ -23,4 +23,12 @@ public class RedisConstant {
      * 角色_请求方式：url
      */
     public static final String AUTHORITIES_INFO = "authorityInfo:role_%s:method_%s";
+    /**
+     * 邮箱登陆key前缀
+     */
+    public static final String LOGIN_EMAIL_CAPTCHA = "login:email_%s";
+    /**
+     * 手机号登陆key前缀
+     */
+    public static final String LOGIN_MOBILE_CAPTCHA = "login:mobile_%s";
 }

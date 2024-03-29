@@ -98,4 +98,8 @@ public class RegexConstant {
      * 正则：负浮点数
      */
     public static final String REGEX_NEGATIVE_FLOAT = "^-[1-9]\\d*\\.\\d*|-0\\.\\d*[1-9]\\d*$";
+    /**
+     * 正则：性别 M男 F女
+     */
+    public static final String REGEX_SEX = "^(M|F)$";
 }

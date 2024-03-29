@@ -9,6 +9,7 @@ import com.king.system.core.auth.jwt.CurrentUser;
 import com.king.system.domain.entity.Authority;
 import com.king.system.domain.entity.User;
 import com.king.system.domain.service.IAuthService;
+import com.king.system.dto.LoginCaptchaDTO;
 import com.king.system.dto.UserDTO;
 import com.king.system.dto.UserLoginDTO;
 import com.king.system.vo.AuthorityMenuVO;
@@ -88,13 +89,27 @@ public class AuthController {
         return Result.build(captchaVO);
     }
 
+    @GetMapping("login-captcha")
+    @ApiOperation("登陆鉴权-获取登陆验证码密码")
+    public Result<Void> loginCaptcha(@Valid LoginCaptchaDTO dto) {
+        this.authService.loginCaptcha(dto);
+        return Result.build();
+    }
+
     @GetMapping("authority-menus")
     @ApiOperation("登陆鉴权-获取用户菜单")
     public Result<List<AuthorityMenuVO>> authorityMenus(HttpServletRequest request) {
         List<Authority> authorityList = this.authService.authorityMenus(request);
-        List<AuthorityMenuVO> authorityMenuBOS = this.authorityConverter.toListAuthorityMenu(authorityList);
-        List<AuthorityMenuVO> menus = AuthorityMenuVO.getMenus(authorityMenuBOS).stream().distinct().collect(Collectors.toList());
+        List<AuthorityMenuVO> authorityMenuVOList = this.authorityConverter.toListAuthorityMenu(authorityList);
+        List<AuthorityMenuVO> menus = AuthorityMenuVO.getMenus(authorityMenuVOList).stream().distinct().collect(Collectors.toList());
         return Result.build(menus);
+    }
+
+    @GetMapping("account-check")
+    @ApiOperation("登陆鉴权-账号校验唯一性")
+    public Result<Void> accountCheck(@Valid LoginCaptchaDTO dto) {
+        this.authService.accountCheck(dto);
+        return Result.build();
     }
 
 }

@@ -2,7 +2,6 @@ package com.king.system.domain.service;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.king.common.constants.enums.SexEnum;
 import com.king.common.model.BasePageCondition;
 import com.king.system.domain.entity.User;
 import com.king.system.dto.UserRegisterDTO;
@@ -78,7 +77,7 @@ public interface IUserService extends IService<User> {
      * @param address  地址
      * @param idCard   身份证号
      */
-    void initUser(Long id, String name, Integer age, String pinYin, SexEnum sex, LocalDate birth, String account,
+    void initUser(Long id, String name, Integer age, String pinYin, String sex, LocalDate birth, String account,
                   String password, String nickName, String email, String mobile, String phone, String photo, String address, String idCard);
 
     /**
@@ -95,4 +94,20 @@ public interface IUserService extends IService<User> {
      * @param authorization 当前用户token
      */
     void offline(String authorization);
+
+    /**
+     * 根据邮箱获取用户
+     *
+     * @param email 邮箱
+     * @return 用户
+     */
+    User selectByEmail(String email);
+
+    /**
+     * 根据手机号获取用户
+     *
+     * @param mobile 手机号
+     * @return 用户
+     */
+    User selectByMobile(String mobile);
 }

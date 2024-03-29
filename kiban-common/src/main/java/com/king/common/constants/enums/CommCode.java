@@ -54,8 +54,10 @@ public enum CommCode implements Code {
     DATA_DESERIALIZE_ERROR(COMM_BASE + 2009, "comm.data.deserialize.error", "反序列化失败"),
 
     /*system系统管理相关的错误码 10002501 ~ 10003500*/
-    CAN_NOT_OFFLINE_YOURSELF(COMM_BASE + 2501, "system.can.not.offline.yourself", "不能踢自己下线");
-    
+    CAN_NOT_OFFLINE_YOURSELF(COMM_BASE + 2501, "system.can.not.offline.yourself", "不能踢自己下线"),
+    EMAIL_EXISTED(COMM_BASE + 2502, "system.email.already.existed", "邮箱已存在"),
+    MOBILE_EXISTED(COMM_BASE + 2503, "system.mobile.already.existed", "手机号已存在");
+
     private final Integer code;
     private final String name;
     private String message;

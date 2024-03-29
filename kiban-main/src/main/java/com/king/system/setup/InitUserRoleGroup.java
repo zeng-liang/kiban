@@ -66,9 +66,9 @@ public class InitUserRoleGroup {
      * 用户初始化
      */
     public void initUser() {
-        this.userService.initUser(1L, "开发人员", 28, "admin", SexEnum.M, LocalDate.of(1996, 3, 21), "admin", "admin123456", "超级超管", "admin@163.com", "18888888888", "0400-88888888", "0", "陕西省西安市", "622222199603216835");
-        this.userService.initUser(2L, "普通用户", 29, "ordinary", SexEnum.F, LocalDate.of(1996, 3, 21), "ordinary", "ordinary123456", "普通用户", "ordinary@163.com", "18788888888", "0400-77777777", "2", "甘肃省张掖市", "622222199603216873");
-        this.userService.initUser(3L, "超级管理员", 30, "root", SexEnum.F, LocalDate.of(1996, 3, 21), "root", "root123456", "超管", "root@163.com", "18988888888", "0400-99999999", "1", "甘肃省张掖市", "622222199603216844");
+        this.userService.initUser(1L, "开发人员", 28, "admin", SexEnum.M.getValue(), LocalDate.of(1996, 3, 21), "admin", "admin123456", "超级超管", "admin@163.com", "18888888888", "0400-88888888", "0", "陕西省西安市", "622222199603216835");
+        this.userService.initUser(2L, "普通用户", 29, "ordinary", SexEnum.F.getValue(), LocalDate.of(1996, 3, 21), "ordinary", "ordinary123456", "普通用户", "ordinary@163.com", "18788888888", "0400-77777777", "2", "甘肃省张掖市", "622222199603216873");
+        this.userService.initUser(3L, "超级管理员", 30, "root", SexEnum.F.getValue(), LocalDate.of(1996, 3, 21), "root", "root123456", "超管", "root@163.com", "18988888888", "0400-99999999", "1", "甘肃省张掖市", "622222199603216844");
     }
 
 }

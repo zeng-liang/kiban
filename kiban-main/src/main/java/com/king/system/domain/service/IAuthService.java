@@ -4,6 +4,7 @@ package com.king.system.domain.service;
 import com.king.system.core.auth.jwt.CurrentUser;
 import com.king.system.domain.entity.Authority;
 import com.king.system.domain.entity.User;
+import com.king.system.dto.LoginCaptchaDTO;
 import com.king.system.dto.UserLoginDTO;
 import com.king.system.vo.SysInfoVO;
 
@@ -59,4 +60,18 @@ public interface IAuthService {
      * @return 系统信息
      */
     SysInfoVO getSysInfo();
+
+    /**
+     * 登陆验证码获取
+     *
+     * @param dto 请求参数
+     */
+    void loginCaptcha(LoginCaptchaDTO dto);
+
+    /**
+     * 账号校验 用户账户或邮箱或手机号
+     *
+     * @param dto 参数
+     */
+    void accountCheck(LoginCaptchaDTO dto);
 }
