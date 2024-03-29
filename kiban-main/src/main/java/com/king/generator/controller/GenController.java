@@ -19,7 +19,7 @@ import javax.validation.Valid;
 @RequestMapping("code-gen")
 public class GenController {
 
-    @ApiOperation("测试")
+    @ApiOperation("代码生成器-测试")
     @GetMapping("test")
     public Result<Void> test() {
         CodeGeneratorDTO dto = new CodeGeneratorDTO();
@@ -27,7 +27,7 @@ public class GenController {
         return Result.build();
     }
 
-    @ApiOperation("新增")
+    @ApiOperation("代码生成器-新增")
     @PostMapping
     public Result<String> save(@Valid @RequestBody CodeGeneratorDTO dto) {
         CodeGeneratorUtil.execute(dto);

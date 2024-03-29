@@ -51,10 +51,10 @@ public class ${table.controllerName} {
     private ${entity}Converter ${table.entityPath}Converter;
 
     <#if swagger>
-    @ApiOperation("${table.comment!}新增")
+    @ApiOperation("${table.comment!}-新增")
     <#else>
     /**
-     * ${table.comment!}新增
+     * ${table.comment!}-新增
      */
     </#if>
     @PostMapping
@@ -65,10 +65,10 @@ public class ${table.controllerName} {
     }
 
     <#if swagger>
-    @ApiOperation("${table.comment!}修改")
+    @ApiOperation("${table.comment!}-修改")
     <#else>
     /**
-     * ${table.comment!}修改
+     * ${table.comment!}-修改
      */
     </#if>
     @PutMapping
@@ -79,10 +79,10 @@ public class ${table.controllerName} {
     }
 
     <#if swagger>
-    @ApiOperation("${table.comment!}根据id删除")
+    @ApiOperation("${table.comment!}-删除")
     <#else>
     /**
-     * ${table.comment!}根据id删除
+     * ${table.comment!}-删除
      */
     </#if>
     @DeleteMapping("{id}")
@@ -92,10 +92,10 @@ public class ${table.controllerName} {
     }
 
     <#if swagger>
-    @ApiOperation("${table.comment!}根据id批量删除")
+    @ApiOperation("${table.comment!}-批量删除")
     <#else>
     /**
-     * ${table.comment!}根据id批量删除
+     * ${table.comment!}-批量删除
      */
     </#if>
     @PostMapping("del/batch")
@@ -105,10 +105,10 @@ public class ${table.controllerName} {
     }
 
     <#if swagger>
-    @ApiOperation("${table.comment!}根据id查询单个数据")
+    @ApiOperation("${table.comment!}-查询")
     <#else>
     /**
-     * ${table.comment!}根据id查询单个数据
+     * ${table.comment!}-查询
      */
     </#if>
     @GetMapping("{id}")
@@ -118,10 +118,10 @@ public class ${table.controllerName} {
     }
 
     <#if swagger>
-    @ApiOperation("${table.comment!}查询所有")
+    @ApiOperation("${table.comment!}-查询所有")
     <#else>
     /**
-     * ${table.comment!}查询所有
+     * ${table.comment!}-查询所有
      */
     </#if>
     @GetMapping
@@ -131,10 +131,10 @@ public class ${table.controllerName} {
     }
 
     <#if swagger>
-    @ApiOperation("${table.comment!}分页查询")
+    @ApiOperation("${table.comment!}-分页查询")
     <#else>
     /**
-     * ${table.comment!}分页查询
+     * ${table.comment!}-分页查询
      */
     </#if>
     @PostMapping("page")

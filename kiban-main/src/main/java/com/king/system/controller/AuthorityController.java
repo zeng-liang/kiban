@@ -37,7 +37,7 @@ public class AuthorityController extends BaseController {
     private IAuthorityService authorityService;
 
 
-    @ApiOperation("新增")
+    @ApiOperation("用户组-新增")
     @PostMapping
     public Result<AuthorityVO> save(@RequestBody AuthorityDTO dto) {
         Authority model = this.authorityConverter.toModel(dto);
@@ -45,7 +45,7 @@ public class AuthorityController extends BaseController {
         return Result.build(this.authorityConverter.toVO(model));
     }
 
-    @ApiOperation("修改")
+    @ApiOperation("用户组-修改")
     @PutMapping
     public Result<AuthorityVO> update(@RequestBody AuthorityDTO dto) {
         Authority model = this.authorityConverter.toModel(dto);
@@ -53,14 +53,14 @@ public class AuthorityController extends BaseController {
         return Result.build(this.authorityConverter.toVO(model));
     }
 
-    @ApiOperation("删除")
+    @ApiOperation("用户组-删除")
     @DeleteMapping("{id}")
     public Result<Void> delete(@PathVariable long id) {
         this.authorityService.removeById(id);
         return Result.build();
     }
 
-    @ApiOperation("查询")
+    @ApiOperation("用户组-查询")
     @GetMapping("{id}")
     public Result<AuthorityVO> findById(@PathVariable long id) {
         Authority model = this.authorityService.getById(id);
@@ -70,7 +70,7 @@ public class AuthorityController extends BaseController {
         return Result.build(this.authorityConverter.toVO(model));
     }
 
-    @ApiOperation("分页查询")
+    @ApiOperation("用户组-分页查询")
     @PostMapping("page")
     public Result<PageResult<AuthorityVO>> findPage(@RequestBody @Valid final AuthorityPageCondition condition) {
         Page<Authority> page = this.authorityService.page(condition);

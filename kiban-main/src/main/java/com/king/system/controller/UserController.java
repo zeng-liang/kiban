@@ -40,7 +40,7 @@ public class UserController extends BaseController {
     @Resource
     private IUserService userService;
 
-    @ApiOperation("新增")
+    @ApiOperation("用户-新增")
     @PostMapping
     public Result<UserVO> save(@Valid @RequestBody UserDTO dto) {
         User model = this.userConverter.toModel(dto);
@@ -48,7 +48,7 @@ public class UserController extends BaseController {
         return Result.build(this.userConverter.toVO(model));
     }
 
-    @ApiOperation("管理员添加用户")
+    @ApiOperation("用户-管理员添加用户")
     @PostMapping("add-user")
     public Result<UserRegisterVO> addUser(@Valid @RequestBody UserRegisterDTO dto) {
         UserRegisterDTO userRegisterDTO = new UserRegisterDTO();
@@ -56,7 +56,7 @@ public class UserController extends BaseController {
         return Result.build(vo);
     }
 
-    @ApiOperation("修改")
+    @ApiOperation("用户-修改")
     @PutMapping
     public Result<UserVO> update(@Valid @RequestBody UserDTO dto) {
         User model = this.userConverter.toModel(dto);
@@ -64,14 +64,14 @@ public class UserController extends BaseController {
         return Result.build(this.userConverter.toVO(model));
     }
 
-    @ApiOperation("删除")
+    @ApiOperation("用户-删除")
     @DeleteMapping("{id}")
     public Result<Void> delete(@Valid @PathVariable long id) {
         this.userService.delete(id);
         return Result.build();
     }
 
-    @ApiOperation("查询")
+    @ApiOperation("用户-查询")
     @GetMapping("{id}")
     public Result<UserVO> findById(@Valid @PathVariable long id) {
         User model = this.userService.getById(id);
@@ -81,7 +81,7 @@ public class UserController extends BaseController {
         return Result.build(this.userConverter.toVO(model));
     }
 
-    @ApiOperation("分页查询")
+    @ApiOperation("用户-分页查询")
     @PostMapping("page")
     public Result<PageResult<UserVO>> findPage(@Valid @RequestBody final UserPageCondition condition) {
         Page<User> page = this.userService.page(condition);
@@ -89,14 +89,14 @@ public class UserController extends BaseController {
         return Result.build(new PageResult<>(dictionaryItemBOList, page.getTotal()));
     }
 
-    @ApiOperation("当前登录用户查询")
+    @ApiOperation("用户-当前登录用户查询")
     @PostMapping("login-user")
     public Result<PageResult<LoginUserVO>> findLoginUsers(@Valid @RequestBody final BasePageCondition condition) {
         Page<LoginUserVO> page = this.userService.getLoginUsers(condition);
         return Result.build(new PageResult<>(page.getRecords(), page.getTotal()));
     }
 
-    @ApiOperation("踢用户下线")
+    @ApiOperation("用户-踢用户下线")
     @PostMapping("offline")
     public Result<Void> offline(@Valid @RequestBody final String authorization) {
         this.userService.offline(authorization);

@@ -45,21 +45,21 @@ public class AuthController {
     private AuthorityConverter authorityConverter;
 
     @PostMapping("login")
-    @ApiOperation(value = "用户登陆", notes = "登陆成功返回token,测试管理员账号:admin,123456")
+    @ApiOperation(value = "登陆鉴权-用户登陆", notes = "登陆成功返回token,测试管理员账号:admin,123456")
     public Result<CurrentUser> login(@Valid @RequestBody UserLoginDTO dto) {
         CurrentUser currentUser = this.authService.login(dto);
         return Result.build(currentUser);
     }
 
     @GetMapping("logout")
-    @ApiOperation("登出")
+    @ApiOperation("登陆鉴权-登出")
     public Result<String> logout(HttpServletRequest request) {
         this.authService.logout(request);
         return Result.build("登出成功");
     }
 
     @PostMapping("register")
-    @ApiOperation("用户自己注册")
+    @ApiOperation("登陆鉴权-用户自己注册")
     public Result<UserVO> register(@Valid @RequestBody UserDTO dto) {
         User model = this.userConverter.toModel(dto);
         model = this.authService.register(model);
@@ -67,14 +67,14 @@ public class AuthController {
     }
 
     @GetMapping("sys-info")
-    @ApiOperation("获取系统信息")
+    @ApiOperation("登陆鉴权-获取系统信息")
     public Result<SysInfoVO> sysInfo() {
         SysInfoVO vo = this.authService.getSysInfo();
         return Result.build(vo);
     }
 
     @GetMapping("captcha-fetch")
-    @ApiOperation("获取验证码")
+    @ApiOperation("登陆鉴权-获取验证码")
     public Result<CaptchaVO> captchaFetch() {
         String code = getStringAndNumberCaptchaCode();
         String image = generateCaptchaImageCaptchaCode(code, null, null);
@@ -89,7 +89,7 @@ public class AuthController {
     }
 
     @GetMapping("authority-menus")
-    @ApiOperation("获取用户菜单")
+    @ApiOperation("登陆鉴权-获取用户菜单")
     public Result<List<AuthorityMenuVO>> authorityMenus(HttpServletRequest request) {
         List<Authority> authorityList = this.authService.authorityMenus(request);
         List<AuthorityMenuVO> authorityMenuBOS = this.authorityConverter.toListAuthorityMenu(authorityList);

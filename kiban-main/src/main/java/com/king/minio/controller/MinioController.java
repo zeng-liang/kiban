@@ -38,7 +38,7 @@ public class MinioController {
     @Resource
     private MinioObjectConverter minioObjectConverter;
 
-    @ApiOperation("Minio上传")
+    @ApiOperation("minio-上传")
     @PostMapping("upload")
     public Result<Object> upload(@RequestParam("files") List<MultipartFile> files) throws Exception {
         long l = System.currentTimeMillis();
@@ -47,35 +47,35 @@ public class MinioController {
         return Result.build(upload + "|" + (l1 - l));
     }
 
-    @ApiOperation("Minio检索")
+    @ApiOperation("minio-检索")
     @GetMapping("list")
     public Result<List<MinioObjectVO>> list() {
         List<MinioObjectVO> dtoList = this.minioUtil.listObjects(this.bucketName, null);
         return Result.build(dtoList);
     }
 
-    @ApiOperation("Minio下载")
+    @ApiOperation("minio-下载")
     @GetMapping("download")
     public Result<String> download(@RequestParam String objects) throws Exception {
         this.minioUtil.downloadLocal(objects);
         return Result.build();
     }
 
-    @ApiOperation("Minio下载Zip")
+    @ApiOperation("minio-下载Zip")
     @GetMapping("zipDownload")
     public Result<String> downloadZip(@RequestParam List<String> objects) throws Exception {
         this.minioUtil.downloadLocalZip(objects);
         return Result.build();
     }
 
-    @ApiOperation("Minio删除")
+    @ApiOperation("minio-删除")
     @DeleteMapping("delete")
     public Result<Void> delete(@RequestParam List<String> objects) throws Exception {
         this.minioUtil.removeObjects(this.bucketName, objects);
         return Result.build();
     }
 
-    @ApiOperation("分页查询")
+    @ApiOperation("minio-分页查询")
     @PostMapping("page")
     public Result<List<MinioObjectVO>> findPage(@RequestBody @Valid final MinioObjectPageCondition condition) {
         Page<MinioObject> page = this.minioObjectService.page(condition);

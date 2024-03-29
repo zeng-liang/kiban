@@ -35,7 +35,7 @@ public class SystemLogController extends BaseController {
     @Resource
     private ISystemLogService systemLogService;
 
-    @ApiOperation("新增")
+    @ApiOperation("系统日志-新增")
     @PostMapping
     public Result<SystemLogVO> save(@RequestBody SystemLogDTO dto) {
         SystemLog model = this.systemLogConverter.toModel(dto);
@@ -43,7 +43,7 @@ public class SystemLogController extends BaseController {
         return Result.build(this.systemLogConverter.toVO(model));
     }
 
-    @ApiOperation("修改")
+    @ApiOperation("系统日志-修改")
     @PutMapping
     public Result<SystemLogVO> update(@RequestBody SystemLogDTO dto) {
         SystemLog model = this.systemLogConverter.toModel(dto);
@@ -51,14 +51,14 @@ public class SystemLogController extends BaseController {
         return Result.build(this.systemLogConverter.toVO(model));
     }
 
-    @ApiOperation("删除")
+    @ApiOperation("系统日志-删除")
     @DeleteMapping("{id}")
     public Result<Void> delete(@PathVariable long id) {
         this.systemLogService.removeById(id);
         return Result.build();
     }
 
-    @ApiOperation("查询")
+    @ApiOperation("系统日志-查询")
     @GetMapping("{id}")
     public Result<SystemLogVO> findById(@PathVariable long id) {
         SystemLog model = this.systemLogService.getById(id);
@@ -68,7 +68,7 @@ public class SystemLogController extends BaseController {
         return Result.build(this.systemLogConverter.toVO(model));
     }
 
-    @ApiOperation("分页查询")
+    @ApiOperation("系统日志-分页查询")
     @PostMapping("page")
     public Result<PageResult<SystemLogVO>> findPage(@RequestBody final SystemLogPageCondition condition) {
         Page<SystemLog> page = this.systemLogService.page(condition);

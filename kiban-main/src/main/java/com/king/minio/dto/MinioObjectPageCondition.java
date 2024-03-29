@@ -13,7 +13,7 @@ import lombok.EqualsAndHashCode;
  */
 @EqualsAndHashCode(callSuper = true)
 @Data
-@ApiModel("Minio分页页查询条件")
+@ApiModel("minio分页页查询条件")
 public class MinioObjectPageCondition extends BasePageCondition {
     private static final long serialVersionUID = 8197595988745537971L;
     @ApiModelProperty("桶名称")

@@ -39,7 +39,7 @@ public class RoleAuthorityController extends BaseController {
     @Resource
     private InitCommonAuth initCommonAuth;
 
-    @ApiOperation("新增")
+    @ApiOperation("用户角色-新增")
     @PostMapping
     public Result<RoleAuthorityVO> save(@RequestBody RoleAuthorityDTO dto) {
         RoleAuthority model = this.roleAuthorityConverter.toModel(dto);
@@ -48,7 +48,7 @@ public class RoleAuthorityController extends BaseController {
         return Result.build(this.roleAuthorityConverter.toVO(model));
     }
 
-    @ApiOperation("修改")
+    @ApiOperation("用户角色-修改")
     @PutMapping
     public Result<RoleAuthorityVO> update(@RequestBody RoleAuthorityDTO dto) {
         RoleAuthority model = this.roleAuthorityConverter.toModel(dto);
@@ -57,7 +57,7 @@ public class RoleAuthorityController extends BaseController {
         return Result.build(this.roleAuthorityConverter.toVO(model));
     }
 
-    @ApiOperation("删除")
+    @ApiOperation("用户角色-删除")
     @DeleteMapping("{id}")
     public Result<Void> delete(@PathVariable long id) {
         this.roleAuthorityService.removeById(id);
@@ -65,7 +65,7 @@ public class RoleAuthorityController extends BaseController {
         return Result.build();
     }
 
-    @ApiOperation("查询")
+    @ApiOperation("用户角色-查询")
     @GetMapping("{id}")
     public Result<RoleAuthorityVO> findById(@PathVariable long id) {
         RoleAuthority model = this.roleAuthorityService.getById(id);
@@ -75,7 +75,7 @@ public class RoleAuthorityController extends BaseController {
         return Result.build(this.roleAuthorityConverter.toVO(model));
     }
 
-    @ApiOperation("分页查询")
+    @ApiOperation("用户角色-分页查询")
     @PostMapping("page")
     public Result<PageResult<RoleAuthorityVO>> findPage(@RequestBody final RoleAuthorityPageCondition condition) {
         Page<RoleAuthority> page = this.roleAuthorityService.page(condition);

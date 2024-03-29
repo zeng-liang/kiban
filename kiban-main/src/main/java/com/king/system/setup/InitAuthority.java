@@ -87,7 +87,7 @@ public class InitAuthority {
         this.authorityService.initAuthority(103501L, 1006L, "角色资源-分页查询", null, "POST", "/role-authority/page", null, 1, "角色资源-分页查询");
         this.authorityService.initAuthority(103502L, 1006L, "角色资源-查询", null, "GET", "/role-authority/*.", null, 1, "角色资源-查询");
         this.authorityService.initAuthority(103503L, 1006L, "角色资源-修改", null, "PUT", "/role-authority", null, 1, "角色资源-修改");
-        this.authorityService.initAuthority(103504L, 1006L, "资源权限-删除", null, "DELETE", "/role-authority/*.", null, 1, "资源权限-删除");
+        this.authorityService.initAuthority(103504L, 1006L, "角色资源-删除", null, "DELETE", "/role-authority/*.", null, 1, "角色资源-删除");
         //系统日志 104000-104499
         this.authorityService.initAuthority(104000L, 1007L, "系统日志-新增", null, "POST", "/sys-log", null, 1, "系统日志-新增");
         this.authorityService.initAuthority(104001L, 1007L, "系统日志-分页查询", null, "POST", "/sys-log/page", null, 1, "系统日志-分页查询");

@@ -35,7 +35,7 @@ public class GroupController extends BaseController {
     @Resource
     private IGroupService groupInfoService;
 
-    @ApiOperation("新增")
+    @ApiOperation("用户组-新增")
     @PostMapping
     public Result<GroupVO> save(@RequestBody GroupDTO dto) {
         Group model = this.groupInfoConverter.toModel(dto);
@@ -43,7 +43,7 @@ public class GroupController extends BaseController {
         return Result.build(this.groupInfoConverter.toVO(model));
     }
 
-    @ApiOperation("修改")
+    @ApiOperation("用户组-修改")
     @PutMapping
     public Result<GroupVO> update(@RequestBody GroupDTO dto) {
         Group model = this.groupInfoConverter.toModel(dto);
@@ -51,14 +51,14 @@ public class GroupController extends BaseController {
         return Result.build(this.groupInfoConverter.toVO(model));
     }
 
-    @ApiOperation("删除")
+    @ApiOperation("用户组-删除")
     @DeleteMapping("{id}")
     public Result<Void> delete(@PathVariable long id) {
         this.groupInfoService.removeById(id);
         return Result.build();
     }
 
-    @ApiOperation("查询")
+    @ApiOperation("用户组-查询")
     @GetMapping("{id}")
     public Result<GroupVO> findById(@PathVariable long id) {
         Group model = this.groupInfoService.getById(id);
@@ -68,7 +68,7 @@ public class GroupController extends BaseController {
         return Result.build(this.groupInfoConverter.toVO(model));
     }
 
-    @ApiOperation("分页查询")
+    @ApiOperation("用户组-分页查询")
     @PostMapping("page")
     public Result<PageResult<GroupVO>> findPage(@RequestBody final GroupPageCondition condition) {
         Page<Group> page = this.groupInfoService.page(condition);

@@ -17,7 +17,7 @@ create table if not exists `t_poc`
     `code`        varchar(32)  default null comment '登录名',
     `name`        varchar(255) default null comment '密码（加密）',
     primary key (`id`) using btree
-) engine = innodb comment = 'poc表';
+) engine = innodb comment = 'poc';
 
 -- ----------------------------
 -- 资源权限表
@@ -40,7 +40,7 @@ create table if not exists `t_authority`
     `sequence`    int                  default null comment '图标链接',
     `description` varchar(500)         default null comment '描述',
     primary key (`id`) using btree
-) engine = innodb comment = '资源权限表';
+) engine = innodb comment = '资源权限';
 
 -- ----------------------------
 -- 角色表
@@ -58,7 +58,7 @@ create table if not exists `t_role`
     `type`        varchar(100)          default null comment '类型',
     `description` varchar(100)          default null comment '描述',
     primary key (`id`) using btree
-) engine = innodb comment = '角色表';
+) engine = innodb comment = '角色';
 
 -- ----------------------------
 -- 用户表
@@ -87,7 +87,7 @@ create table if not exists `t_user`
     `address`     varchar(1024)         default null comment '地址',
     `id_card`     varchar(1024)         default null comment '身份证号',
     primary key (`id`) using btree
-) engine = innodb comment = '用户表';
+) engine = innodb comment = '用户';
 
 -- ----------------------------
 -- 用户组表
@@ -105,7 +105,7 @@ create table if not exists `t_group`
     `name`        varchar(255) not null comment '用户组名',
     `code`        char(20)     not null comment '用户组代码',
     primary key (`id`) using btree
-) engine = innodb comment = '用户组表';
+) engine = innodb comment = '用户组';
 
 -- ----------------------------
 -- 用户组用户关系表
@@ -123,7 +123,7 @@ create table if not exists `t_group_user`
     `user_id`     bigint   not null comment '用户id',
     primary key (`id`) using btree,
     unique key `t_group_user_unique` (`group_id`, `user_id`)
-) engine = innodb comment = '用户组用户关系表';
+) engine = innodb comment = '用户组用户关系';
 
 -- ----------------------------
 -- 角色资源权限关系表
@@ -141,7 +141,7 @@ create table if not exists `t_role_authority`
     `authority_id` bigint   not null comment '权限id',
     primary key (`id`) using btree,
     unique key `t_role_authority_unique` (`role_id`, `authority_id`)
-) engine = innodb comment = '角色资源权限关系表';
+) engine = innodb comment = '角色资源权限关系';
 
 -- ----------------------------
 -- 用户角色表
@@ -159,7 +159,7 @@ create table if not exists `t_user_role`
     `role_id`     bigint   not null comment '角色id',
     primary key (`id`) using btree,
     unique key `t_user_role_unique` (`user_id`, `role_id`)
-) engine = innodb comment = '用户角色关系表';
+) engine = innodb comment = '用户角色关系';
 
 -- ----------------------------
 -- 系统日志表
@@ -180,7 +180,7 @@ create table if not exists `t_sys_log`
     `status`       varchar(255) not null comment '状态',
     `execute_time` bigint       not null comment '接口执行时间',
     primary key (`id`) using btree
-) engine = innodb comment = '系统日志表';
+) engine = innodb comment = '系统日志';
 
 -- ----------------------------
 -- minio对象表
@@ -200,7 +200,7 @@ create table if not exists `t_minio_object`
     `file_name`   varchar(255) default null comment '文件名称',
     `size`        bigint       default null comment '大小',
     primary key (`id`) using btree
-) engine = innodb comment = 'minio对象表';
+) engine = innodb comment = 'minio';
 
 -- ----------------------------
 -- 数据字典节点信息表
@@ -217,7 +217,7 @@ create table if not exists `t_dictionary_type`
     `code`        varchar(32) unique default null comment '节点编码,全局编码唯一,不可编辑',
     `name`        varchar(255)       default null comment '文件名称',
     primary key (`id`) using btree
-) engine = innodb comment = '数据字典节点信息表';
+) engine = innodb comment = '数据字典节点信息';
 
 -- ----------------------------
 -- 数据字典数据项表
@@ -236,6 +236,6 @@ create table if not exists `t_dictionary_item`
     `name`        varchar(255)       default null comment '数据项名称',
     `sequence`    int                default 0 comment '排序',
     primary key (`id`) using btree
-) engine = innodb comment = '数据字典数据项表';
+) engine = innodb comment = '数据字典数据项';
 
 set foreign_key_checks = 1;

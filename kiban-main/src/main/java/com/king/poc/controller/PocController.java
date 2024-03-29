@@ -38,14 +38,14 @@ public class PocController {
     @Resource
     private IPocService pocService;
 
-    @ApiOperation("hello")
+    @ApiOperation("poc-hello")
     @GetMapping("hello")
     public Result<String> getHello() {
         System.out.println("logback 访问hello");
         return Result.build("HelleController Success!");
     }
 
-    @ApiOperation("新增")
+    @ApiOperation("poc-新增")
     @PostMapping
     public Result<PocVO> save(@RequestBody PocDTO dto) {
         Poc model = this.pocConverter.toModel(dto);
@@ -53,7 +53,7 @@ public class PocController {
         return Result.build(this.pocConverter.toVO(model));
     }
 
-    @ApiOperation("修改")
+    @ApiOperation("poc-修改")
     @PutMapping
     public Result<PocVO> update(@RequestBody PocDTO dto) {
         Poc model = this.pocConverter.toModel(dto);
@@ -61,14 +61,14 @@ public class PocController {
         return Result.build(this.pocConverter.toVO(model));
     }
 
-    @ApiOperation("删除")
+    @ApiOperation("poc-删除")
     @DeleteMapping("{id}")
     public Result<Void> delete(@PathVariable long id) {
         this.pocService.removeById(id);
         return Result.build();
     }
 
-    @ApiOperation("查询")
+    @ApiOperation("poc-查询")
     @GetMapping("{id}")
     public Result<PocVO> findById(@PathVariable long id) {
         Poc model = this.pocService.getById(id);
@@ -78,7 +78,7 @@ public class PocController {
         return Result.build(this.pocConverter.toVO(model));
     }
 
-    @ApiOperation("分页查询")
+    @ApiOperation("poc-分页查询")
     @PostMapping("page")
     public Result<PageResult<PocVO>> findPage(@RequestBody @Valid final PocPageCondition condition) {
         Page<Poc> page = this.pocService.page(condition);
@@ -86,7 +86,7 @@ public class PocController {
         return Result.build(new PageResult<>(pocDTOList, page.getTotal()));
     }
 
-    @ApiOperation("文件解密")
+    @ApiOperation("poc-文件解密")
     @PostMapping("/decrypt")
     public Result<Void> decrypt(HttpServletResponse response, @RequestParam("file") MultipartFile file, @RequestParam("type") Integer type) throws Exception {
         String inputFile = "D:\\test\\abc基本信息.txt";
@@ -110,7 +110,7 @@ public class PocController {
         return Result.build();
     }
 
-    @ApiOperation("文件加密")
+    @ApiOperation("poc-文件加密")
     @PostMapping("/encrypt")
     public Result<Void> encrypt(HttpServletResponse response, @RequestParam("file") MultipartFile file, @RequestParam("type") Integer type) throws Exception {
         String inputFile = "C:\\00_Work\\00_WorkSpace\\基本信息 - 副本.txt";
