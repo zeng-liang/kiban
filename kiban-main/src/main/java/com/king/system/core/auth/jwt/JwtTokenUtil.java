@@ -71,7 +71,7 @@ public class JwtTokenUtil {
     /**
      * 获取当前用户信息
      *
-     * @return 当前用户心虚
+     * @return 当前用户信息
      */
     public static CurrentUser getCurrentUser() {
         Object principal = SecurityUtils.getSubject().getPrincipal();
@@ -80,6 +80,19 @@ public class JwtTokenUtil {
         }
         String accessToken = principal.toString();
         return getJwtTokenUser(accessToken);
+    }
+
+    /**
+     * 获取当前用户的token
+     *
+     * @return 当前用户token
+     */
+    public static String getCurrentToken() {
+        Object principal = SecurityUtils.getSubject().getPrincipal();
+        if (principal == null) {
+            return null;
+        }
+        return principal.toString();
     }
 
     /**

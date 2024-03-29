@@ -18,7 +18,6 @@ import com.king.common.utils.ShiroKitUtil;
 import com.king.system.converter.GroupConverter;
 import com.king.system.converter.RoleConverter;
 import com.king.system.converter.UserConverter;
-import com.king.system.core.auth.jwt.CurrentUser;
 import com.king.system.core.auth.jwt.JwtTokenUtil;
 import com.king.system.domain.entity.*;
 import com.king.system.domain.mapper.UserMapper;
@@ -202,10 +201,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
         if (StringUtils.isBlank(authorization)) {
             throw new KibanException(PARAM_IS_BLANK);
         }
-        CurrentUser jwtTokenUser = JwtTokenUtil.getJwtTokenUser(authorization);
-        CurrentUser currentUser = JwtTokenUtil.getCurrentUser();
-        assert currentUser != null;
-        if (currentUser.getUserId().equals(jwtTokenUser.getUserId())) {
+        if (authorization.equals(JwtTokenUtil.getCurrentToken())) {
             throw new KibanException(CAN_NOT_OFFLINE_YOURSELF);
         }
         String key = String.format(RedisConstant.LOGIN_INFO, authorization);
