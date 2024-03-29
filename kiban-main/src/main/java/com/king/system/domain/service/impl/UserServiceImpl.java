@@ -28,6 +28,7 @@ import com.king.system.dto.RoleDTO;
 import com.king.system.dto.UserRegisterDTO;
 import com.king.system.dto.page.UserPageCondition;
 import com.king.system.vo.GroupVO;
+import com.king.system.vo.LoginUserVO;
 import com.king.system.vo.RoleVO;
 import com.king.system.vo.UserRegisterVO;
 import lombok.extern.slf4j.Slf4j;
@@ -39,10 +40,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 import static com.king.common.constants.BizConstant.*;
 import static com.king.common.constants.enums.CommCode.*;
@@ -183,23 +181,35 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
     }
 
     @Override
-    public Page<User> getLoginUsers(BasePageCondition condition) {
+    public Page<LoginUserVO> getLoginUsers(BasePageCondition condition) {
         List<Long> userIds = new ArrayList<>();
+        Map<String, String> authorizations = new HashMap<>();
         Set<String> loginKeys = RedisUtil.keys(RedisConstant.LOGIN_INFO.substring(0, RedisConstant.LOGIN_INFO.indexOf("%s")));
         for (String loginKey : loginKeys) {
-            String id = JwtTokenUtil.getSubject(loginKey.substring(RedisConstant.LOGIN_INFO.indexOf("%s")));
+            String token = loginKey.substring(RedisConstant.LOGIN_INFO.indexOf("%s"));
+            String id = JwtTokenUtil.getSubject(token);
             userIds.add(Long.parseLong(id));
+            authorizations.put(id, token);
         }
         List<User> users = this.listByIds(userIds);
-        return PageUtil.getPages(condition.getPageNum(), condition.getPageSize(), users);
+        List<LoginUserVO> userVOList = this.userConverter.toListLoginUserVO(users);
+        userVOList.forEach(loginUser -> loginUser.setAuthorization(authorizations.get(String.valueOf(loginUser.getId()))));
+        return PageUtil.getPages(condition.getPageNum(), condition.getPageSize(), userVOList);
     }
 
     @Override
-    public void offline(CurrentUser currentUser) {
-        if (ObjectUtil.isNotNull(currentUser.getAuthorization())) {
-            String key = String.format(RedisConstant.LOGIN_INFO, currentUser.getAuthorization());
-            RedisUtil.del(key);
+    public void offline(String authorization) {
+        if (StringUtils.isBlank(authorization)) {
+            throw new KibanException(PARAM_IS_BLANK);
         }
+        CurrentUser jwtTokenUser = JwtTokenUtil.getJwtTokenUser(authorization);
+        CurrentUser currentUser = JwtTokenUtil.getCurrentUser();
+        assert currentUser != null;
+        if (currentUser.getUserId().equals(jwtTokenUser.getUserId())) {
+            throw new KibanException(CAN_NOT_OFFLINE_YOURSELF);
+        }
+        String key = String.format(RedisConstant.LOGIN_INFO, authorization);
+        RedisUtil.del(key);
     }
 
     /**
@@ -261,7 +271,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
             this.groupUserService.save(groupUser);
             groutVOS.add(this.groupConverter.toVO(group));
         }
-        userRegisterVO.setGroupVOS(groutVOS);
+        userRegisterVO.setGroupVOList(groutVOS);
     }
 
     /**
@@ -291,7 +301,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
             this.userRoleService.save(userRole);
             roleVOS.add(this.roleConverter.toVO(role));
         }
-        userRegisterVO.setRoleVOS(roleVOS);
+        userRegisterVO.setRoleVOList(roleVOS);
     }
 
 }

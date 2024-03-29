@@ -51,8 +51,11 @@ public enum CommCode implements Code {
     DATA_DELETE_WRONG(COMM_BASE + 2006, "comm.data.delete.wrong", "数据删除出错"),
     DATA_SELECT_WRONG(COMM_BASE + 2007, "comm.data.select.wrong", "数据检索出错"),
     DATA_SERIALIZE_ERROR(COMM_BASE + 2008, "comm.data.serialize.error", "序列化失败"),
-    DATA_DESERIALIZE_ERROR(COMM_BASE + 2009, "comm.data.deserialize.error", "反序列化失败");
+    DATA_DESERIALIZE_ERROR(COMM_BASE + 2009, "comm.data.deserialize.error", "反序列化失败"),
 
+    /*system系统管理相关的错误码 10002501 ~ 10003500*/
+    CAN_NOT_OFFLINE_YOURSELF(COMM_BASE + 2501, "system.can.not.offline.yourself", "不能踢自己下线");
+    
     private final Integer code;
     private final String name;
     private String message;

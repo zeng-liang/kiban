@@ -8,12 +8,12 @@ import com.king.common.model.BasePageCondition;
 import com.king.common.response.PageResult;
 import com.king.common.response.Result;
 import com.king.system.converter.UserConverter;
-import com.king.system.core.auth.jwt.CurrentUser;
 import com.king.system.domain.entity.User;
 import com.king.system.domain.service.IUserService;
 import com.king.system.dto.UserDTO;
 import com.king.system.dto.UserRegisterDTO;
 import com.king.system.dto.page.UserPageCondition;
+import com.king.system.vo.LoginUserVO;
 import com.king.system.vo.UserRegisterVO;
 import com.king.system.vo.UserVO;
 import io.swagger.annotations.Api;
@@ -91,16 +91,15 @@ public class UserController extends BaseController {
 
     @ApiOperation("当前登录用户查询")
     @PostMapping("login-user")
-    public Result<PageResult<UserVO>> findLoginUsers(@Valid @RequestBody final BasePageCondition condition) {
-        Page<User> page = this.userService.getLoginUsers(condition);
-        List<UserVO> dictionaryItemBOList = this.userConverter.toListVO(page.getRecords());
-        return Result.build(new PageResult<>(dictionaryItemBOList, page.getTotal()));
+    public Result<PageResult<LoginUserVO>> findLoginUsers(@Valid @RequestBody final BasePageCondition condition) {
+        Page<LoginUserVO> page = this.userService.getLoginUsers(condition);
+        return Result.build(new PageResult<>(page.getRecords(), page.getTotal()));
     }
 
     @ApiOperation("踢用户下线")
     @PostMapping("offline")
-    public Result<PageResult<UserVO>> offline(@Valid @RequestBody final CurrentUser currentUser) {
-        this.userService.offline(currentUser);
+    public Result<Void> offline(@Valid @RequestBody final String authorization) {
+        this.userService.offline(authorization);
         return Result.build();
     }
 }

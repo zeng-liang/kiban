@@ -4,10 +4,10 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.king.common.constants.enums.SexEnum;
 import com.king.common.model.BasePageCondition;
-import com.king.system.core.auth.jwt.CurrentUser;
 import com.king.system.domain.entity.User;
 import com.king.system.dto.UserRegisterDTO;
 import com.king.system.dto.page.UserPageCondition;
+import com.king.system.vo.LoginUserVO;
 import com.king.system.vo.UserRegisterVO;
 
 import java.time.LocalDate;
@@ -87,12 +87,12 @@ public interface IUserService extends IService<User> {
      * @param condition 分页条件
      * @return 用户
      */
-    Page<User> getLoginUsers(BasePageCondition condition);
+    Page<LoginUserVO> getLoginUsers(BasePageCondition condition);
 
     /**
      * 用户下线
      *
-     * @param currentUser 当前用户
+     * @param authorization 当前用户token
      */
-    void offline(CurrentUser currentUser);
+    void offline(String authorization);
 }
