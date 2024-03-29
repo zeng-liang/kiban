@@ -44,7 +44,7 @@ public class RoleAuthorityController extends BaseController {
     public Result<RoleAuthorityVO> save(@RequestBody RoleAuthorityDTO dto) {
         RoleAuthority model = this.roleAuthorityConverter.toModel(dto);
         this.roleAuthorityService.save(model);
-        CompletableFuture.runAsync(this.initCommonAuth::loadRoleAuthority);
+        CompletableFuture.runAsync(() -> this.initCommonAuth.loadRoleAuthority(null));
         return Result.build(this.roleAuthorityConverter.toVO(model));
     }
 
@@ -53,7 +53,7 @@ public class RoleAuthorityController extends BaseController {
     public Result<RoleAuthorityVO> update(@RequestBody RoleAuthorityDTO dto) {
         RoleAuthority model = this.roleAuthorityConverter.toModel(dto);
         this.roleAuthorityService.updateById(model);
-        CompletableFuture.runAsync(this.initCommonAuth::loadRoleAuthority);
+        CompletableFuture.runAsync(() -> this.initCommonAuth.loadRoleAuthority(null));
         return Result.build(this.roleAuthorityConverter.toVO(model));
     }
 
@@ -61,7 +61,7 @@ public class RoleAuthorityController extends BaseController {
     @DeleteMapping("{id}")
     public Result<Void> delete(@PathVariable long id) {
         this.roleAuthorityService.removeById(id);
-        CompletableFuture.runAsync(this.initCommonAuth::loadRoleAuthority);
+        CompletableFuture.runAsync(() -> this.initCommonAuth.loadRoleAuthority(null));
         return Result.build();
     }
 

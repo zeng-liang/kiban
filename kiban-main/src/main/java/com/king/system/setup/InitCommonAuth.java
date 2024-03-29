@@ -18,8 +18,10 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.annotation.Resource;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Collectors;
 
 
 /**
@@ -58,36 +60,45 @@ public class InitCommonAuth implements CommandLineRunner {
         this.initAuthority.initAuthority();
         this.initAuthority.initRoleAuthority();
         //最后等全部加载完成之后在进行关系的初始化
-        this.loadRoleAuthority();
+        this.loadRoleAuthority(null);
     }
 
 
     /**
-     * 加载角色资源的关系
-     * 将资源和页面绑定关系，存在一样的 httpMethod 和 url 是不一样的资源
-     * 1.查询所有资源
-     * 2.删除url为空的资源
-     * 3.根据资源方法和url分组
-     * 4.根据分组查找每个分组对应的角色
-     * 5.将分组结果和角色关系存到redis
+     * 根据角色和资源的关系进行绑定，此处做的是动态加载，不会全部删除key，以免造成异常
+     * 1.根据角色查找到资源
+     * 2.根据资源的请求方式进行分组
+     * 3.按照AUTHORITIES_INFO的规则，查出redis原来的结果
+     * 4.取出当前查询的结果
+     * 5.得到增加的和删除的做相应的操作
      */
-    public void loadRoleAuthority() {
-        Set<String> keys = RedisUtil.keys(RedisConstant.AUTHORITIES_INFO.substring(0, RedisConstant.AUTHORITIES_INFO.indexOf("%s")));
-        if (CollectionUtils.isNotEmpty(keys)) {
-            RedisUtil.del(keys.toArray(new String[0]));
+    public void loadRoleAuthority(List<Role> roleList) {
+        if (CollectionUtils.isEmpty(roleList)) {
+            roleList = this.roleService.list();
         }
-        List<Role> list = this.roleService.list();
-        if (CollectionUtils.isNotEmpty(list)) {
-            for (Role role : list) {
+        if (CollectionUtils.isNotEmpty(roleList)) {
+            for (Role role : roleList) {
+                //1.根据角色查找到资源
                 List<Authority> authorities = this.roleAuthorityService.selectAuthorityByRoles(Collections.singletonList(role.getId()));
                 authorities.removeIf(item -> StringUtils.isBlank(item.getUrl()));
                 if (CollectionUtils.isNotEmpty(authorities)) {
-                    for (Authority authority : authorities) {
-                        String key = String.format(RedisConstant.AUTHORITIES_INFO, role.getId(), authority.getHttpMethod());
-                        RedisUtil.sSet(key, authority.getUrl());
-                    }
+                    //2.根据资源的请求方式进行分组
+                    Map<String, List<Authority>> authorityMap = authorities.stream().collect(Collectors.groupingBy(Authority::getHttpMethod));
+                    authorityMap.forEach((method, authorityList) -> {
+                        //3.按照AUTHORITIES_INFO的规则，查出redis原来的结果
+                        String key = String.format(RedisConstant.AUTHORITIES_INFO, role.getId(), method);
+                        Set<String> redisAuthorities = RedisUtil.sGet(key);
+                        //4.取出当前查询的结果
+                        Set<String> dbAuthorities = authorityList.stream().map(Authority::getUrl).collect(Collectors.toSet());
+                        //5.得到增加的和删除的做相应的操作
+                        for (Object auth : CollectionUtils.removeAll(dbAuthorities, redisAuthorities)) {
+                            RedisUtil.sSet(key, String.valueOf(auth));
+                        }
+                        for (Object auth : CollectionUtils.removeAll(redisAuthorities, dbAuthorities)) {
+                            RedisUtil.sDel(key, String.valueOf(auth));
+                        }
+                    });
                 }
-
             }
         }
     }

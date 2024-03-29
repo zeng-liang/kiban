@@ -15,6 +15,7 @@ import com.king.system.domain.entity.User;
 import com.king.system.domain.entity.UserRole;
 import com.king.system.domain.service.*;
 import com.king.system.dto.UserLoginDTO;
+import com.king.system.setup.InitCommonAuth;
 import com.king.system.vo.SysInfoVO;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections.CollectionUtils;
@@ -29,6 +30,7 @@ import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
 import static com.king.common.constants.BizConstant.ALL_PERMISSION_ROLE;
@@ -57,6 +59,8 @@ public class AuthServiceImpl implements IAuthService {
     private UserConverter userConverter;
     @Resource
     private AuthProperties authProperties;
+    @Resource
+    private InitCommonAuth initCommonAuth;
 
     @Override
     public User register(User model) {
@@ -90,6 +94,8 @@ public class AuthServiceImpl implements IAuthService {
         if (CollectionUtils.isNotEmpty(userRoleEntities)) {
             List<Long> roleIds = userRoleEntities.stream().map(UserRole::getRoleId).collect(Collectors.toList());
             currentUser.setRoles(roleIds.stream().map(String::valueOf).collect(Collectors.toList()));
+            //每次登陆，会刷新这个用户的角色相关的资源权限
+            CompletableFuture.runAsync(() -> this.initCommonAuth.loadRoleAuthority(this.roleService.listByIds(roleIds)));
         }
         // 生成token
         currentUser.setUserId(user.getId());

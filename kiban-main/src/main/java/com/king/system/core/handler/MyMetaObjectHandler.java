@@ -1,4 +1,4 @@
-package com.king.system.handler;
+package com.king.system.core.handler;
 
 import cn.hutool.core.util.ObjectUtil;
 import com.baomidou.mybatisplus.core.handlers.MetaObjectHandler;
