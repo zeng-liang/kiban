@@ -3,13 +3,16 @@ package com.king.system.domain.service;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.king.common.model.BasePageCondition;
+import com.king.system.domain.entity.Authority;
 import com.king.system.domain.entity.User;
 import com.king.system.dto.UserRegisterDTO;
 import com.king.system.dto.page.UserPageCondition;
 import com.king.system.vo.LoginUserVO;
 import com.king.system.vo.UserRegisterVO;
 
+import javax.servlet.http.HttpServletRequest;
 import java.time.LocalDate;
+import java.util.List;
 
 
 /**
@@ -26,6 +29,14 @@ public interface IUserService extends IService<User> {
      * @return 分页数据
      */
     Page<User> page(UserPageCondition condition);
+
+    /**
+     * 根据当前用户获取其资源权限
+     *
+     * @param request 请求
+     * @return 资源权限
+     */
+    List<Authority> authorityMenus(HttpServletRequest request);
 
     /**
      * 根据账号获取用户信息

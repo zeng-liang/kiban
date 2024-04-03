@@ -14,8 +14,6 @@ import com.king.system.converter.UserConverter;
 import com.king.system.core.auth.jwt.CurrentUser;
 import com.king.system.core.auth.jwt.JwtTokenUtil;
 import com.king.system.core.properties.AuthProperties;
-import com.king.system.domain.entity.Authority;
-import com.king.system.domain.entity.RoleAuthority;
 import com.king.system.domain.entity.User;
 import com.king.system.domain.entity.UserRole;
 import com.king.system.domain.service.*;
@@ -34,12 +32,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
-
-import static com.king.common.constants.BizConstant.ALL_PERMISSION_ROLE;
 
 /**
  * 鉴权服务
@@ -226,26 +221,6 @@ public class AuthServiceImpl implements IAuthService {
         if (ObjectUtils.isEmpty(storeCode) || !storeCode.equals(code)) {
             throw new KibanException(CommCode.CAPTCHA_IS_INCORRECT);
         }
-    }
-
-    @Override
-    public List<Authority> authorityMenus(HttpServletRequest request) {
-        List<Authority> authorities = new ArrayList<>();
-        String token = JwtTokenUtil.parseToken(request);
-        CurrentUser currentUser = JwtTokenUtil.getJwtTokenUser(token);
-        if (CollectionUtils.isNotEmpty(currentUser.getRoles())) {
-            if (currentUser.getRoles().contains(ALL_PERMISSION_ROLE)) {
-                authorities = this.authorityService.selectMenusByIds(null);
-            } else {
-                List<Long> roleIds = currentUser.getRoles().stream().map(Long::parseLong).collect(Collectors.toList());
-                List<RoleAuthority> roleAuthorities = this.roleAuthorityService.selectByRoleIds(roleIds);
-                if (CollectionUtils.isNotEmpty(roleAuthorities)) {
-                    List<Long> authorityIds = roleAuthorities.stream().map(RoleAuthority::getAuthorityId).collect(Collectors.toList());
-                    authorities = this.authorityService.selectMenusByIds(authorityIds);
-                }
-            }
-        }
-        return authorities;
     }
 
     @Override

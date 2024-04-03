@@ -52,6 +52,7 @@ public class InitAuthority {
         this.authorityService.initAuthority(100503L, 1000L, "用户-查询", null, "GET", "/user/*.", null, 1, "用户-查询");
         this.authorityService.initAuthority(100504L, 1000L, "用户-修改", null, "PUT", "/user", null, 1, "用户-修改");
         this.authorityService.initAuthority(100505L, 1000L, "用户-删除", null, "DELETE", "/user/*.", null, 1, "用户-删除");
+        this.authorityService.initAuthority(100506L, 1000L, "用户-获取用户菜单", null, "GET", "/user/authority-menus", null, 1, "用户-获取用户菜单");
         //角色 101000-101499
         this.authorityService.initAuthority(101000L, 1001L, "角色-新增", null, "POST", "/role", null, 1, "角色-新增");
         this.authorityService.initAuthority(101001L, 1001L, "角色-分页查询", null, "POST", "/role/page", null, 1, "角色-分页查询");
@@ -107,6 +108,7 @@ public class InitAuthority {
         this.roleAuthorityService.initRoleAuthority(2L, 1008L);
         this.roleAuthorityService.initRoleAuthority(2L, 100000L);
         this.roleAuthorityService.initRoleAuthority(2L, 100001L);
+        this.roleAuthorityService.initRoleAuthority(2L, 100506L);
         this.roleAuthorityService.initRoleAuthority(3L, 1L);
         this.roleAuthorityService.initRoleAuthority(3L, 1000L);
         this.roleAuthorityService.initRoleAuthority(3L, 1001L);
@@ -125,6 +127,7 @@ public class InitAuthority {
         this.roleAuthorityService.initRoleAuthority(3L, 100503L);
         this.roleAuthorityService.initRoleAuthority(3L, 100504L);
         this.roleAuthorityService.initRoleAuthority(3L, 100505L);
+        this.roleAuthorityService.initRoleAuthority(3L, 100506L);
         this.roleAuthorityService.initRoleAuthority(3L, 101000L);
         this.roleAuthorityService.initRoleAuthority(3L, 101001L);
         this.roleAuthorityService.initRoleAuthority(3L, 101002L);

@@ -2,14 +2,12 @@ package com.king.system.domain.service;
 
 
 import com.king.system.core.auth.jwt.CurrentUser;
-import com.king.system.domain.entity.Authority;
 import com.king.system.domain.entity.User;
 import com.king.system.dto.LoginCaptchaDTO;
 import com.king.system.dto.UserLoginDTO;
 import com.king.system.vo.SysInfoVO;
 
 import javax.servlet.http.HttpServletRequest;
-import java.util.List;
 
 /**
  * @author ZengL
@@ -45,14 +43,6 @@ public interface IAuthService {
      * @param code    code
      */
     void validateCaptcha(String userKey, String code);
-
-    /**
-     * 根据当前用户获取其资源权限
-     *
-     * @param request 请求
-     * @return 资源权限
-     */
-    List<Authority> authorityMenus(HttpServletRequest request);
 
     /**
      * 获取系统信息

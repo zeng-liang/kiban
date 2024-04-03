@@ -6,13 +6,11 @@ import com.king.common.utils.RedisUtil;
 import com.king.system.converter.AuthorityConverter;
 import com.king.system.converter.UserConverter;
 import com.king.system.core.auth.jwt.CurrentUser;
-import com.king.system.domain.entity.Authority;
 import com.king.system.domain.entity.User;
 import com.king.system.domain.service.IAuthService;
 import com.king.system.dto.LoginCaptchaDTO;
 import com.king.system.dto.UserDTO;
 import com.king.system.dto.UserLoginDTO;
-import com.king.system.vo.AuthorityMenuVO;
 import com.king.system.vo.CaptchaVO;
 import com.king.system.vo.SysInfoVO;
 import com.king.system.vo.UserVO;
@@ -23,9 +21,7 @@ import org.springframework.web.bind.annotation.*;
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import javax.validation.Valid;
-import java.util.List;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 import static com.king.common.utils.CaptchaUtil.generateCaptchaImageCaptchaCode;
 import static com.king.common.utils.CaptchaUtil.getStringAndNumberCaptchaCode;
@@ -94,15 +90,6 @@ public class AuthController {
     public Result<Void> loginCaptcha(@Valid LoginCaptchaDTO dto) {
         this.authService.loginCaptcha(dto);
         return Result.build();
-    }
-
-    @GetMapping("authority-menus")
-    @ApiOperation("登陆鉴权-获取用户菜单")
-    public Result<List<AuthorityMenuVO>> authorityMenus(HttpServletRequest request) {
-        List<Authority> authorityList = this.authService.authorityMenus(request);
-        List<AuthorityMenuVO> authorityMenuVOList = this.authorityConverter.toListAuthorityMenu(authorityList);
-        List<AuthorityMenuVO> menus = AuthorityMenuVO.getMenus(authorityMenuVOList).stream().distinct().collect(Collectors.toList());
-        return Result.build(menus);
     }
 
     @GetMapping("account-check")
