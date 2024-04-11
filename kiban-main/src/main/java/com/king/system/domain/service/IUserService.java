@@ -10,7 +10,6 @@ import com.king.system.dto.page.UserPageCondition;
 import com.king.system.vo.LoginUserVO;
 import com.king.system.vo.UserRegisterVO;
 
-import javax.servlet.http.HttpServletRequest;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -33,10 +32,10 @@ public interface IUserService extends IService<User> {
     /**
      * 根据当前用户获取其资源权限
      *
-     * @param request 请求
+     * @param roles 角色列表
      * @return 资源权限
      */
-    List<Authority> authorityMenus(HttpServletRequest request);
+    List<Authority> authorityMenus(List<String> roles);
 
     /**
      * 根据账号获取用户信息

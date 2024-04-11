@@ -14,6 +14,7 @@ import com.king.system.converter.UserConverter;
 import com.king.system.core.auth.jwt.CurrentUser;
 import com.king.system.core.auth.jwt.JwtTokenUtil;
 import com.king.system.core.properties.AuthProperties;
+import com.king.system.domain.entity.Authority;
 import com.king.system.domain.entity.User;
 import com.king.system.domain.entity.UserRole;
 import com.king.system.domain.service.*;
@@ -21,6 +22,7 @@ import com.king.system.dto.LoginCaptchaDTO;
 import com.king.system.dto.UserLoginDTO;
 import com.king.system.setup.InitCommonAuth;
 import com.king.system.vo.SysInfoVO;
+import com.king.system.vo.UserInfoVO;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.ObjectUtils;
@@ -260,6 +262,21 @@ public class AuthServiceImpl implements IAuthService {
             default:
                 throw new KibanException(CommCode.DATA_IS_WRONG);
         }
+    }
+
+    @Override
+    public UserInfoVO userInfo(String token) {
+        CurrentUser currentUser = JwtTokenUtil.getJwtTokenUser(token);
+        UserInfoVO userInfoVO = new UserInfoVO();
+        userInfoVO.setUserId(currentUser.getUserId());
+        userInfoVO.setUserName(currentUser.getUserName());
+        userInfoVO.setAccount(currentUser.getAccount());
+        userInfoVO.setRoles(currentUser.getRoles());
+        List<Authority> authorities = this.userService.authorityMenus(userInfoVO.getRoles());
+        List<String> menusUrls = authorities.stream()
+                .map(item -> item.getType() + item.getUrl()).collect(Collectors.toList());
+        userInfoVO.setMenus(menusUrls);
+        return userInfoVO;
     }
 
     /**

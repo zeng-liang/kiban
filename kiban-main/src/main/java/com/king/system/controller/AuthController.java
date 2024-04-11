@@ -13,6 +13,7 @@ import com.king.system.dto.UserDTO;
 import com.king.system.dto.UserLoginDTO;
 import com.king.system.vo.CaptchaVO;
 import com.king.system.vo.SysInfoVO;
+import com.king.system.vo.UserInfoVO;
 import com.king.system.vo.UserVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -48,7 +49,14 @@ public class AuthController {
         return Result.build(currentUser);
     }
 
-    @GetMapping("logout")
+    @GetMapping("user-info")
+    @ApiOperation("获取用户信息")
+    public Result<UserInfoVO> userInfo(String token) {
+        UserInfoVO currentUser = this.authService.userInfo(token);
+        return Result.build(currentUser);
+    }
+
+    @PostMapping("logout")
     @ApiOperation("登陆鉴权-登出")
     public Result<String> logout(HttpServletRequest request) {
         this.authService.logout(request);

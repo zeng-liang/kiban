@@ -28,4 +28,13 @@ public class BizConstant {
      */
     public static final String ALL_PERMISSION_ROLE = "1";
 
+    /**
+     * 资源类型
+     * MENU菜单，PAGE具体页面，BUTTON按钮，INTERFACE接口
+     */
+    public static final String MENU = "MENU";
+    public static final String PAGE = "PAGE";
+    public static final String BUTTON = "BUTTON";
+    public static final String INTERFACE = "INTERFACE";
+
 }

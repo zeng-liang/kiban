@@ -9,7 +9,6 @@ import com.king.system.domain.service.IRoleAuthorityService;
 import com.king.system.domain.service.IRoleService;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections.CollectionUtils;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
@@ -22,6 +21,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
+
+import static com.king.common.constants.BizConstant.INTERFACE;
 
 
 /**
@@ -80,7 +81,7 @@ public class InitCommonAuth implements CommandLineRunner {
             for (Role role : roleList) {
                 //1.根据角色查找到资源
                 List<Authority> authorities = this.roleAuthorityService.selectAuthorityByRoles(Collections.singletonList(role.getId()));
-                authorities.removeIf(item -> StringUtils.isBlank(item.getUrl()));
+                authorities.removeIf(item -> !INTERFACE.equals(item.getType()));
                 if (CollectionUtils.isNotEmpty(authorities)) {
                     //2.根据资源的请求方式进行分组
                     Map<String, List<Authority>> authorityMap = authorities.stream().collect(Collectors.groupingBy(Authority::getHttpMethod));

@@ -39,6 +39,7 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.annotation.Resource;
 import java.time.LocalDate;
 import java.util.*;
+import java.util.stream.Collectors;
 
 import static com.king.common.constants.BizConstant.*;
 import static com.king.common.constants.enums.CommCode.*;
@@ -67,6 +68,10 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
     private RoleConverter roleConverter;
     @Resource
     private GroupConverter groupConverter;
+    @Resource
+    private IAuthorityService authorityService;
+    @Resource
+    private IRoleAuthorityService roleAuthorityService;
 
     @Override
     public Page<User> page(UserPageCondition condition) {
@@ -78,6 +83,24 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
             queryWrapper.like(User::getName, condition.getUserName());
         }
         return this.baseMapper.selectPage(page, queryWrapper);
+    }
+
+    @Override
+    public List<Authority> authorityMenus(List<String> roles) {
+        List<Authority> authorities = new ArrayList<>();
+        if (CollectionUtils.isNotEmpty(roles)) {
+            if (roles.contains(ALL_PERMISSION_ROLE)) {
+                authorities = this.authorityService.selectMenusByIds(null);
+            } else {
+                List<Long> roleIds = roles.stream().map(Long::parseLong).collect(Collectors.toList());
+                List<RoleAuthority> roleAuthorities = this.roleAuthorityService.selectByRoleIds(roleIds);
+                if (CollectionUtils.isNotEmpty(roleAuthorities)) {
+                    List<Long> authorityIds = roleAuthorities.stream().map(RoleAuthority::getAuthorityId).collect(Collectors.toList());
+                    authorities = this.authorityService.selectMenusByIds(authorityIds);
+                }
+            }
+        }
+        return authorities;
     }
 
     /**

@@ -22,15 +22,15 @@ public class RefreshComAuthJob {
     private InitCommonAuth initCommonAuth;
 
     /**
-     * 默认妹5分钟刷新一次redis的角色资源权限关系
+     * 默认每5分钟刷新一次redis的角色资源权限关系
      */
     @Scheduled(cron = "0 0/5 * * * ?")
     public void doJob() {
         try {
-            log.info("刷新一次redis的角色资源权限关系，" + " 当前时间：" + DATE_FORMAT_YMDHMS.format(new Date()));
+            log.info("定时刷新redis的角色资源权限关系，" + " 当前时间：" + DATE_FORMAT_YMDHMS.format(new Date()));
             CompletableFuture.runAsync(() -> this.initCommonAuth.loadRoleAuthority(null));
         } catch (Exception e) {
-            log.error("刷新一次redis的角色资源权限关系定时任务出错" + e.getMessage(), e);
+            log.error("定时刷新redis的角色资源权限关系定时任务出错" + e.getMessage(), e);
         }
     }
 }

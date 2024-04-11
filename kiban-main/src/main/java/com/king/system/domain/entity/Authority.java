@@ -35,7 +35,7 @@ public class Authority extends MybatisBaseEntity {
     @TableField("name")
     private String name;
 
-    @ApiModelProperty(value = "资源类型MENU、PAGE、BUTTON", notes = "MENU菜单，PAGE具体页面，BUTTON按钮")
+    @ApiModelProperty(value = "资源类型MENU、PAGE、BUTTON INTERFACE", notes = "MENU菜单，PAGE具体页面，BUTTON按钮，INTERFACE接口")
     @TableField("type")
     private String type;
 

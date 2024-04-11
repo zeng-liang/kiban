@@ -6,6 +6,7 @@ import com.king.system.domain.entity.User;
 import com.king.system.dto.LoginCaptchaDTO;
 import com.king.system.dto.UserLoginDTO;
 import com.king.system.vo.SysInfoVO;
+import com.king.system.vo.UserInfoVO;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -64,4 +65,12 @@ public interface IAuthService {
      * @param dto 参数
      */
     Boolean accountCheck(LoginCaptchaDTO dto);
+
+    /**
+     * 根据token获取用户信息
+     *
+     * @param token token
+     * @return 当前用户信息
+     */
+    UserInfoVO userInfo(String token);
 }
