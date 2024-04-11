@@ -18,7 +18,9 @@ import lombok.EqualsAndHashCode;
  */
 @EqualsAndHashCode(callSuper = true)
 @Data
+<#if swagger>
 @ApiModel("${table.comment!}VO")
+</#if>
 public class ${entity}VO extends BaseVO {
 
     private static final long serialVersionUID = -1L;
