@@ -45,6 +45,7 @@ public class ${entity} extends MybatisBaseEntity {
      */
         </#if>
     </#if>
+    @TableField("${field.annotationColumnName}")
     private ${field.propertyType} ${field.propertyName};
     </#if>
 </#list>
