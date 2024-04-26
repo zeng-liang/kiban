@@ -9,9 +9,7 @@ import com.king.common.model.BaseDTO;
 import lombok.EqualsAndHashCode;
 
 /**
- * <p>
  * ${table.comment!}前端传入DTO
- * </p>
  *
  * @author ${author}
  * @since ${date}

@@ -9,9 +9,7 @@ import com.king.common.model.BaseVO;
 import lombok.EqualsAndHashCode;
 
 /**
- * <p>
  * ${table.comment!}前端返回VO
- * </p>
  *
  * @author ${author}
  * @since ${date}

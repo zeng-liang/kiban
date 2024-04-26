@@ -9,9 +9,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.EqualsAndHashCode;
 
 /**
- * <p>
  * ${table.comment!}分页参数
- * </p>
  *
  * @author ${author}
  * @since ${date}

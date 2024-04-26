@@ -27,9 +27,7 @@ import javax.annotation.Resource;
 import javax.validation.Valid;
 
 /**
- * <p>
  * ${table.comment!}前端控制器
- * </p>
  *
  * @author ${author}
  * @since ${date}

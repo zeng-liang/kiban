@@ -7,9 +7,7 @@ import ${package.Entity}.${entity};
 import javax.annotation.Resource;
 
 /**
- * <p>
  * ${table.comment!}实体类转换器
- * </p>
  *
  * @author ${author}
  * @since ${date}

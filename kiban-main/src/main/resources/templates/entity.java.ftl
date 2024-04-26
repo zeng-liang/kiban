@@ -13,9 +13,7 @@ import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
 
 /**
- * <p>
  * ${table.comment!}实体类
- * </p>
  *
  * @author ${author}
  * @since ${date}
