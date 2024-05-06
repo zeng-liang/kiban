@@ -2,11 +2,11 @@
   <div class="sidebar-logo-container" :class="{'collapse':collapse}">
     <transition name="sidebarLogoFade">
       <router-link v-if="collapse" key="collapse" class="sidebar-logo-link" to="/">
-        <img v-if="logo" :src="logo" class="sidebar-logo">
+        <img v-if="logo" :src="logo" class="sidebar-logo" alt="logo">
         <h1 v-else class="sidebar-title">{{ title }} </h1>
       </router-link>
       <router-link v-else key="expand" class="sidebar-logo-link" to="/">
-        <img v-if="logo" :src="'../../../../public/亮.png'" class="sidebar-logo">
+        <img v-if="logo" :src="logo" class="sidebar-logo" alt="logo">
         <h1 class="sidebar-title">{{ title }} </h1>
       </router-link>
     </transition>
@@ -14,7 +14,6 @@
 </template>
 
 <script>
-import { logo } from '../../../../public/亮.png'
 
 export default {
   name: 'SidebarLogo',
@@ -27,7 +26,7 @@ export default {
   data() {
     return {
       title: 'ZL-MR-KING',
-      logo: logo
+      logo: require('../../../../public/亮.png')
     }
   }
 }
@@ -77,7 +76,7 @@ export default {
 
   &.collapse {
     .sidebar-logo {
-      margin-right: 0px;
+      margin-right: 0;
     }
   }
 }

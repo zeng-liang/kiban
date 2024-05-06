@@ -1,4 +1,4 @@
-import { getCaptcha, getInfo, login, logout, getSysInfo } from '@/api/auth/auth'
+import { getCaptcha, getInfo, getSysInfo, login, logout } from '@/api/auth/auth'
 import { getToken, removeToken, setToken } from '@/utils/auth'
 import { resetRouter } from '@/router'
 
@@ -7,7 +7,8 @@ const getDefaultState = () => {
     token: getToken(),
     name: '',
     avatar: '',
-    roles: []
+    roles: [],
+    menus: []
   }
 }
 
@@ -27,7 +28,7 @@ const mutations = {
   },
   // 头像
   SET_AVATAR: (state, avatar) => {
-    state.avatar = avatar
+    state.avatar = 'data:image/png;base64,' + avatar
   },
   // 角色
   SET_ROLES: (state, roles) => {
