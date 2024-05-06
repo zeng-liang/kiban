@@ -63,6 +63,7 @@ public interface IAuthService {
      * 账号校验 用户账户或邮箱或手机号
      *
      * @param dto 参数
+     * @return 校验结果
      */
     Boolean accountCheck(LoginCaptchaDTO dto);
 

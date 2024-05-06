@@ -39,8 +39,6 @@ public class AuthController {
     private IAuthService authService;
     @Resource
     private UserConverter userConverter;
-    @Resource
-    private AuthorityConverter authorityConverter;
 
     @PostMapping("login")
     @ApiOperation(value = "登陆鉴权-用户登陆", notes = "登陆成功返回token,测试管理员账号:admin,123456")

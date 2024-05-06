@@ -26,4 +26,7 @@ public class UserInfoVO {
 
     @ApiModelProperty("菜单")
     private List<String> menus;
+
+    @ApiModelProperty("用户头像")
+    private String avatar;
 }

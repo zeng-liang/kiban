@@ -204,7 +204,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
     @Override
     public Page<LoginUserVO> getLoginUsers(BasePageCondition condition) {
         List<Long> userIds = new ArrayList<>();
-        Map<String, String> authorizations = new HashMap<>();
+        Map<String, String> authorizations = new HashMap<>(16);
         Set<String> loginKeys = RedisUtil.keys(RedisConstant.LOGIN_INFO.substring(0, RedisConstant.LOGIN_INFO.indexOf("%s")));
         for (String loginKey : loginKeys) {
             String token = loginKey.substring(RedisConstant.LOGIN_INFO.indexOf("%s"));
