@@ -5,10 +5,10 @@ import ${package.Entity}.${entity};
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * ${table.comment!}Mapper 接口
+ * ${table.comment!}Mapper接口
  *
  * @author      ${author}
- * @description ${table.comment!}Mapper 接口
+ * @description ${table.comment!}Mapper接口
  * @since       ${date}
  */
 @Mapper
