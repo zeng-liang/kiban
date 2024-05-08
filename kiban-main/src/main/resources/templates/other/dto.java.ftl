@@ -11,9 +11,9 @@ import lombok.EqualsAndHashCode;
 /**
  * ${table.comment!}前端传入DTO
  *
- * @author      ${author}
+ * @author ${author}
  * @description ${table.comment!}前端传入DTO
- * @since       ${date}
+ * @since ${date}
  */
 @EqualsAndHashCode(callSuper = true)
 @Data

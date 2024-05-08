@@ -7,9 +7,9 @@ import ${superServiceClassPackage};
 /**
  * ${table.comment!}服务类
  *
- * @author      ${author}
+ * @author ${author}
  * @description ${table.comment!}服务类
- * @since       ${date}
+ * @since ${date}
  */
 public interface ${table.serviceName} extends ${superServiceClass}<${entity}> {
 

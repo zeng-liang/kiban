@@ -15,9 +15,9 @@ import java.util.Optional;
 /**
  * ${table.comment!}服务实现类
  *
- * @author      ${author}
+ * @author ${author}
  * @description ${table.comment!}服务实现类
- * @since       ${date}
+ * @since ${date}
  */
 @Service
 public class ${table.serviceImplName} extends ${superServiceImplClass}<${table.mapperName}, ${entity}> implements ${table.serviceName} {

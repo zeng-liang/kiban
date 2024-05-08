@@ -9,9 +9,9 @@ import javax.annotation.Resource;
 /**
  * ${table.comment!}实体类转换器
  *
- * @author      ${author}
+ * @author ${author}
  * @description ${table.comment!}实体类转换器
- * @since       ${date}
+ * @since ${date}
  */
 @Component
 public class ${entity}Converter extends BaseConverter<${entity}, ${entity}DTO, ${entity}VO> {

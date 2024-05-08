@@ -15,9 +15,9 @@ import lombok.experimental.Accessors;
 /**
  * ${table.comment!}实体类
  *
- * @author      ${author}
+ * @author ${author}
  * @description ${table.comment!}实体类
- * @since       ${date}
+ * @since ${date}
  */
 @EqualsAndHashCode(callSuper = true)
 @Data

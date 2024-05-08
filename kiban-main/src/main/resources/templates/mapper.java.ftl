@@ -7,9 +7,9 @@ import org.apache.ibatis.annotations.Mapper;
 /**
  * ${table.comment!}Mapper接口
  *
- * @author      ${author}
+ * @author ${author}
  * @description ${table.comment!}Mapper接口
- * @since       ${date}
+ * @since ${date}
  */
 @Mapper
 public interface ${table.mapperName} extends BaseMapper<${entity}> {
