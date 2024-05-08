@@ -11,8 +11,8 @@ import java.io.Serializable;
  * 响应结果
  *
  * @author ZengL
- * @since: 2022/11/4
- * @description: 响应内容
+ * @description 响应内容
+ * @since 2022/11/4
  */
 @Data
 public class Result<T> implements Serializable {

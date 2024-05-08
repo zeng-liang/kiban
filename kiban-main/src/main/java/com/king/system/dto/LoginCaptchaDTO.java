@@ -9,8 +9,8 @@ import javax.validation.constraints.NotNull;
 
 /**
  * @author: ZengL
- * @since: 2024/3/29
- * @description:
+ * @description 登陆验证码dto
+ * @since 2024/3/29
  */
 @Data
 @ApiModel("登陆验证码对象")

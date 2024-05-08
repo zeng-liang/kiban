@@ -7,8 +7,8 @@ import java.util.List;
 
 /**
  * @author: ZengL
- * @since: 2024/4/9
- * @description: 用户信息vo
+ * @description 用户信息vo
+ * @since 2024/4/9
  */
 @Data
 public class UserInfoVO {

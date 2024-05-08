@@ -7,8 +7,8 @@ import com.king.poc.dto.PocPageCondition;
 
 /**
  * @author ZengL
- * @since: 2022/12/30
- * @description:
+ * @description poc服务接口
+ * @since 2022/12/30
  */
 public interface IPocService extends IService<Poc> {
 

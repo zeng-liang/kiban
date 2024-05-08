@@ -14,8 +14,8 @@ import javax.annotation.Resource;
 
 /**
  * @author ZengL
- * @since: 2023/11/1
- * @description: 角色资源转换器
+ * @description 角色资源转换器
+ * @since 2023/11/1
  */
 @Component
 public class RoleAuthorityConverter extends BaseConverter<RoleAuthority, RoleAuthorityDTO, RoleAuthorityVO> {

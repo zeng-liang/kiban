@@ -9,8 +9,8 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 
 /**
  * @author ZengL
- * @since: 2024/1/23
- * @description: 主程序入口
+ * @description 主程序入口
+ * @since 2024/1/23
  */
 @EnableScheduling
 @SpringBootApplication

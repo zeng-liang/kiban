@@ -18,8 +18,8 @@ import java.util.Date;
 
 /**
  * @author ZengL
- * @since: 2024/1/31
- * @description:
+ * @description 用户组服务实现
+ * @since 2024/1/31
  */
 @Service
 public class GroupServiceImpl extends ServiceImpl<GroupMapper, Group> implements IGroupService {

@@ -4,8 +4,8 @@ package com.king.common.constants.enums;
  * 响应编码定义
  *
  * @author ZengL
- * @since: 2022/11/4
- * @description:
+ * @description 编码基本常量
+ * @since 2022-11-4
  */
 public interface Code {
     int COMM_BASE = 10000000;

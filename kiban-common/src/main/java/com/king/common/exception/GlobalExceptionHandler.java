@@ -22,7 +22,7 @@ import java.util.stream.Collectors;
 
 /**
  * @author ZengL
- * @description: 自定义异常处理
+ * @description 自定义异常处理
  */
 @Slf4j
 @ControllerAdvice

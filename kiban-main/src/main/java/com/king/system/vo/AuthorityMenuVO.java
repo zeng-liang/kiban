@@ -13,8 +13,8 @@ import java.util.stream.Collectors;
 
 /**
  * @author ZengL
- * @since: 2022-01-14 17:24
- * @description: 资源菜单VO
+ * @description 资源菜单VO
+ * @since 2022-01-14
  */
 @Data
 @AllArgsConstructor

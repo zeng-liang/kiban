@@ -25,8 +25,8 @@ import java.util.stream.Collectors;
 
 /**
  * @author ZengL
- * @since: 2024/1/31
- * @description:
+ * @description 角色资源服务实现
+ * @since 2024/1/31
  */
 @Service
 public class RoleAuthorityServiceImpl extends ServiceImpl<RoleAuthorityMapper, RoleAuthority> implements IRoleAuthorityService {

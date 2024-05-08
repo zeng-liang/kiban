@@ -9,8 +9,8 @@ import java.util.List;
 
 /**
  * @author ZengL
- * @since: 2022/12/30
- * @description:
+ * @description minio服务接口
+ * @since 2022/12/30
  */
 public interface IMinioObjectService extends IService<MinioObject> {
 

@@ -11,8 +11,8 @@ import java.time.LocalDate;
 
 /**
  * @author ZengL
- * @since: 2023/11/21
- * @description: 系统管理数据初始化
+ * @description 系统管理数据初始化
+ * @since 2023/11/21
  */
 @Slf4j
 @Component

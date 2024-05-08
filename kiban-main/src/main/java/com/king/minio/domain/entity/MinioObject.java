@@ -11,8 +11,8 @@ import lombok.NoArgsConstructor;
 
 /**
  * @author ZengL
- * @since: 2022/12/30
- * @description: Minio对象
+ * @description Minio对象
+ * @since 2022/12/30
  */
 @NoArgsConstructor
 @AllArgsConstructor

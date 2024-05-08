@@ -2,8 +2,8 @@ package com.king.common.constants;
 
 /**
  * @author: ZengL
- * @since: 2024/3/28
- * @description: redis的key定义常量
+ * @description redis的key定义常量
+ * @since 2024-3-28
  */
 public class RedisConstant {
     /**

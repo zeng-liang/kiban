@@ -8,8 +8,8 @@ import lombok.NoArgsConstructor;
 
 /**
  * @author: ZengL
- * @since: 2024/2/29
- * @description:
+ * @description 系统信息VO
+ * @since 2024/2/29
  */
 @Data
 @AllArgsConstructor

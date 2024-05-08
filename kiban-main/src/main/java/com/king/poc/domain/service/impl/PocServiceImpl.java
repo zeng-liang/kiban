@@ -18,8 +18,8 @@ import java.util.Date;
 
 /**
  * @author ZengL
- * @since: 2022/12/30
- * @description:
+ * @description poc服务实现
+ * @since 2022/12/30
  */
 @Slf4j
 @Service
@@ -55,7 +55,7 @@ public class PocServiceImpl extends ServiceImpl<PocMapper, Poc> implements IPocS
             model.setCreateTime(new Date());
             model.setUpdateTime(new Date());
             model.setDelFlag(DataStatusEnum.NO_DELETE_FLAG.getValue());
-            
+
             model.setCode(code);
             model.setName(name);
             this.save(model);

@@ -17,8 +17,8 @@ import java.util.Date;
 
 /**
  * @author ZengL
- * @since: 2024/1/31
- * @description:
+ * @description 用户组用户服务实现
+ * @since 2024/1/31
  */
 @Service
 public class GroupUserServiceImpl extends ServiceImpl<GroupUserMapper, GroupUser> implements IGroupUserService {

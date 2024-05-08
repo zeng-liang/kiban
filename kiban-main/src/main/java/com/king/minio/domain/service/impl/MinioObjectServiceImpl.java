@@ -17,8 +17,8 @@ import java.util.List;
 
 /**
  * @author ZengL
- * @since: 2022/12/30
- * @description:
+ * @description minio 服务实现
+ * @since 2022/12/30
  */
 @Slf4j
 @Service

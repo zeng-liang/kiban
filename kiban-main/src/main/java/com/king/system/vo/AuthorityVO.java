@@ -11,8 +11,8 @@ import org.springframework.http.HttpMethod;
 
 /**
  * @author ZengL
- * @since: 2023/11/1
- * @description: 资源VO
+ * @description 资源VO
+ * @since 2023/11/1
  */
 @EqualsAndHashCode(callSuper = true)
 @Data

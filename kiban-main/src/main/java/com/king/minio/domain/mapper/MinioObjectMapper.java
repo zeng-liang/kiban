@@ -6,8 +6,8 @@ import org.apache.ibatis.annotations.Mapper;
 
 /**
  * @author ZengL
- * @since: 2022/12/30
- * @description:
+ * @description minioMapper
+ * @since 2022/12/30
  */
 @Mapper
 public interface MinioObjectMapper extends BaseMapper<MinioObject> {

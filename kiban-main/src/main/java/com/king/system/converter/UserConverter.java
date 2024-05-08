@@ -20,8 +20,8 @@ import java.util.stream.Collectors;
 
 /**
  * @author ZengL
- * @since: 2021-12-29 16:55
- * @description:
+ * @description 用户转换器
+ * @since 2023-12-29
  */
 @Component
 public class UserConverter extends BaseConverter<User, UserDTO, UserVO> {

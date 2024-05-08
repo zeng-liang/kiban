@@ -27,14 +27,14 @@ import static com.king.common.constants.BizConstant.INTERFACE;
 
 /**
  * @author: ZengL
- * @since: 2024/3/7
- * @description: 初始化角色和权限的关系
+ * @description 初始化角色和权限的关系
+ * @since 2024/3/7
  */
 @Slf4j
 @Component
 @Order(2)
 @Transactional(rollbackFor = Exception.class)
-public class InitCommonAuth implements CommandLineRunner {
+public class InitCommonSystem implements CommandLineRunner {
 
     @Resource
     private IRoleAuthorityService roleAuthorityService;
@@ -49,10 +49,11 @@ public class InitCommonAuth implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        CompletableFuture.runAsync(this::initCommonAuth);
+        CompletableFuture.runAsync(this::initCommonSystem);
     }
 
-    private void initCommonAuth() {
+    private void initCommonSystem() {
+        log.error("开始加载initCommonSystem");
         this.initUserRoleGroup.initUser();
         this.initUserRoleGroup.initRole();
         this.initUserRoleGroup.initUserRole();
@@ -62,6 +63,7 @@ public class InitCommonAuth implements CommandLineRunner {
         this.initAuthority.initRoleAuthority();
         //最后等全部加载完成之后在进行关系的初始化
         this.loadRoleAuthority(null);
+        log.error("结束加载initCommonSystem");
     }
 
 

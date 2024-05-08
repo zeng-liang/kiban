@@ -11,7 +11,7 @@ import com.king.system.domain.entity.RoleAuthority;
 import com.king.system.domain.service.IRoleAuthorityService;
 import com.king.system.dto.RoleAuthorityDTO;
 import com.king.system.dto.page.RoleAuthorityPageCondition;
-import com.king.system.setup.InitCommonAuth;
+import com.king.system.setup.InitCommonSystem;
 import com.king.system.vo.RoleAuthorityVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -24,8 +24,8 @@ import java.util.concurrent.CompletableFuture;
 
 /**
  * @author ZengL
- * @since: 2023/11/1
- * @description: 用户角色页面
+ * @description 用户角色页面
+ * @since 2023/11/1
  */
 @RestController
 @Api(tags = "角色资源页面")
@@ -37,14 +37,14 @@ public class RoleAuthorityController extends BaseController {
     @Resource
     private IRoleAuthorityService roleAuthorityService;
     @Resource
-    private InitCommonAuth initCommonAuth;
+    private InitCommonSystem initCommonSystem;
 
     @ApiOperation("用户角色-新增")
     @PostMapping
     public Result<RoleAuthorityVO> save(@RequestBody RoleAuthorityDTO dto) {
         RoleAuthority model = this.roleAuthorityConverter.toModel(dto);
         this.roleAuthorityService.save(model);
-        CompletableFuture.runAsync(() -> this.initCommonAuth.loadRoleAuthority(null));
+        CompletableFuture.runAsync(() -> this.initCommonSystem.loadRoleAuthority(null));
         return Result.build(this.roleAuthorityConverter.toVO(model));
     }
 
@@ -53,7 +53,7 @@ public class RoleAuthorityController extends BaseController {
     public Result<RoleAuthorityVO> update(@RequestBody RoleAuthorityDTO dto) {
         RoleAuthority model = this.roleAuthorityConverter.toModel(dto);
         this.roleAuthorityService.updateById(model);
-        CompletableFuture.runAsync(() -> this.initCommonAuth.loadRoleAuthority(null));
+        CompletableFuture.runAsync(() -> this.initCommonSystem.loadRoleAuthority(null));
         return Result.build(this.roleAuthorityConverter.toVO(model));
     }
 
@@ -61,7 +61,7 @@ public class RoleAuthorityController extends BaseController {
     @DeleteMapping("{id}")
     public Result<Void> delete(@PathVariable long id) {
         this.roleAuthorityService.removeById(id);
-        CompletableFuture.runAsync(() -> this.initCommonAuth.loadRoleAuthority(null));
+        CompletableFuture.runAsync(() -> this.initCommonSystem.loadRoleAuthority(null));
         return Result.build();
     }
 

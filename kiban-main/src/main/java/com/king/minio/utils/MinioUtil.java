@@ -24,8 +24,8 @@ import static com.king.common.constants.ComConstant.SLASH;
 
 /**
  * @author ZengL
- * @since: 2022/11/4
- * @description: poc测试
+ * @description poc测试
+ * @since 2022/11/4
  */
 @Component
 @Slf4j
@@ -201,7 +201,8 @@ public class MinioUtil {
         try {
             this.getObjectStat(this.bucketName, object);
             file = new File(fileName);
-            if (!file.getParentFile().exists()) { // 如果父目录不存在，创建父目录
+            // 如果父目录不存在，创建父目录
+            if (!file.getParentFile().exists()) {
                 file.getParentFile().mkdirs();
             }
             outputStream = new FileOutputStream(file);

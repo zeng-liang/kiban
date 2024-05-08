@@ -214,8 +214,9 @@ create table if not exists `t_dictionary_type`
     `update_user` bigint             default null comment '更新者',
     `del_flag`    int                default 0 comment '是否删除 0 未删除 1已删除 2物理删除',
     `remark`      varchar(255)       default null comment '备注',
+    `parent`      bigint             default null comment '父节点',
     `code`        varchar(32) unique default null comment '节点编码,全局编码唯一,不可编辑',
-    `name`        varchar(255)       default null comment '文件名称',
+    `name`        varchar(255)       default null comment '数据节点名称',
     primary key (`id`) using btree
 ) engine = innodb comment = '数据字典节点信息';
 
@@ -231,8 +232,9 @@ create table if not exists `t_dictionary_item`
     `update_user` bigint             default null comment '更新者',
     `del_flag`    int                default 0 comment '是否删除 0 未删除 1已删除 2物理删除',
     `remark`      varchar(255)       default null comment '备注',
-    `type`        bigint not null comment '所属节点 t_dictionary_type主键',
-    `code`        varchar(32) unique default null comment '节点编码,全局编码唯一,不可编辑',
+    `parent`      bigint             default null comment '父节点',
+    `type`        bigint not null comment '所属节点t_dictionary_type主键',
+    `code`        varchar(32)        default null comment '节点编码,同类型下唯一,不可编辑',
     `name`        varchar(255)       default null comment '数据项名称',
     `sequence`    int                default 0 comment '排序',
     primary key (`id`) using btree

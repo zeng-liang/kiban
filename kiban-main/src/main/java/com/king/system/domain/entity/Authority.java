@@ -13,7 +13,7 @@ import lombok.NoArgsConstructor;
  * 权限表
  *
  * @author ZengL
- * @since 2020-04-14
+ * @since 2022-04-14
  * id 1-999 菜单
  * id 1000-9999 页面
  * id 10000-99999 按钮

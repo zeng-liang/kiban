@@ -2,8 +2,8 @@ package com.king.common.constants;
 
 /**
  * @author: ZengL
- * @since: 2024/3/29
- * @description: 通知常量
+ * @description 通知常量
+ * @since 2024-3-29
  */
 public class NoticeConstant {
 

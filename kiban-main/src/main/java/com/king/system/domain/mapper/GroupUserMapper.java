@@ -8,7 +8,7 @@ import org.apache.ibatis.annotations.Mapper;
  * 用户组用户关系表 Mapper 接口
  *
  * @author ZengL
- * @since 2020-04-14
+ * @since 2022-04-14
  */
 @Mapper
 public interface GroupUserMapper extends BaseMapper<GroupUser> {

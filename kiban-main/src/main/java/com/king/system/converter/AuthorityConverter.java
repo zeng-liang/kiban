@@ -20,8 +20,8 @@ import java.util.stream.Collectors;
 
 /**
  * @author ZengL
- * @since: 2023/11/1
- * @description: 资源权限转换器
+ * @description 资源权限转换器
+ * @since 2023/11/1
  */
 @Component
 public class AuthorityConverter extends BaseConverter<Authority, AuthorityDTO, AuthorityVO> {

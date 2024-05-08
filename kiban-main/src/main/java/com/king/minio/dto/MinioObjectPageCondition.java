@@ -8,8 +8,8 @@ import lombok.EqualsAndHashCode;
 
 /**
  * @author ZengL
- * @since: 2022/12/30
- * @description:
+ * @description minio分页参数
+ * @since 2022/12/30
  */
 @EqualsAndHashCode(callSuper = true)
 @Data

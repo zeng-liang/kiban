@@ -14,8 +14,8 @@ import javax.annotation.Resource;
 
 /**
  * @author ZengL
- * @since: 2022/11/4
- * @description:
+ * @description poc转换器
+ * @since 2022/11/4
  */
 @Component
 public class PocConverter extends BaseConverter<Poc, PocDTO, PocVO> {

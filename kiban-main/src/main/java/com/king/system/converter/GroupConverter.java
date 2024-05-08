@@ -14,8 +14,8 @@ import javax.annotation.Resource;
 
 /**
  * @author ZengL
- * @since: 2023/11/1
- * @description: 用户组转换器
+ * @description 用户组转换器
+ * @since 2023/11/1
  */
 @Component
 public class GroupConverter extends BaseConverter<Group, GroupDTO, GroupVO> {

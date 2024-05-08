@@ -17,8 +17,8 @@ import java.util.List;
 
 /**
  * @author ZengL
- * @since: 2024/1/31
- * @description:
+ * @description 用户角色服务实现
+ * @since 2024/1/31
  */
 @Service
 public class UserRoleServiceImpl extends ServiceImpl<UserRoleMapper, UserRole> implements IUserRoleService {

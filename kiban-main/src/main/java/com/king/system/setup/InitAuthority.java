@@ -12,8 +12,8 @@ import static com.king.common.constants.BizConstant.INTERFACE;
 
 /**
  * @author ZengL
- * @since: 2023/11/21
- * @description: 系统管理数据初始化
+ * @description 系统管理数据初始化
+ * @since 2023/11/21
  */
 @Slf4j
 @Component
@@ -29,7 +29,21 @@ public class InitAuthority {
      */
     public void initAuthority() {
         //1-999 菜单
+        this.initMenu();
+        //1000-9999 页面
+        this.initPage();
+        //10000-99999 按钮
+        this.initButton();
+        //100000 之后是接口，每个页面预留500接口
+        this.initInterface();
+    }
+
+    private void initMenu() {
+        //1-999 菜单
         this.authorityService.initAuthority(1L, null, "系统管理", "MENU", "GET", null, null, 1, "系统管理");
+    }
+
+    private void initPage() {
         //1000-9999 页面
         this.authorityService.initAuthority(1000L, 1L, "用户管理", "PAGE", "GET", null, null, 1, "用户管理");
         this.authorityService.initAuthority(1001L, 1L, "角色管理", "PAGE", "GET", null, null, 2, "角色管理");
@@ -40,9 +54,16 @@ public class InitAuthority {
         this.authorityService.initAuthority(1006L, 1L, "角色资源管理", "PAGE", "GET", null, null, 7, "角色资源管理");
         this.authorityService.initAuthority(1007L, 1L, "系统日志", "PAGE", "GET", null, null, 8, "系统日志");
         this.authorityService.initAuthority(1008L, 1L, "代码生成器", "PAGE", "GET", null, null, 8, "代码生成器");
-        this.authorityService.initAuthority(1009L, 1L, "登陆用户管理", "PAGE", "GET", null, null, 8, "代码生成器");
-        //10000-99999 按钮
+        this.authorityService.initAuthority(1009L, 1L, "登陆用户管理", "PAGE", "GET", null, null, 8, "登陆用户管理");
+        this.authorityService.initAuthority(1010L, 1L, "数据字典类型管理", "PAGE", "GET", null, null, 8, "数据字典类型管理");
+        this.authorityService.initAuthority(1011L, 1L, "数据字典数据管理", "PAGE", "GET", null, null, 8, "数据字典数据管理");
+    }
 
+    private void initButton() {
+        //10000-99999 按钮
+    }
+
+    private void initInterface() {
         //100000 之后是接口，每个页面预留500接口
         //代码生成器 100000-100499
         this.authorityService.initAuthority(100000L, 1008L, "代码生成器-新增", INTERFACE, "POST", "/code-gen", null, 1, "代码生成器-新增");
@@ -99,7 +120,25 @@ public class InitAuthority {
         //登陆用户管理 104500-104999
         this.authorityService.initAuthority(104500L, 1009L, "登陆用户管理-当前登录用户查询", INTERFACE, "POST", "/user/login-user", null, 1, "登陆用户管理-当前登录用户查询");
         this.authorityService.initAuthority(104501L, 1009L, "登陆用户管理-踢用户下线", INTERFACE, "POST", "/user/offline", null, 1, "登陆用户管理-踢用户下线");
+        //数据字典类型管理 105000-105499
+        this.authorityService.initAuthority(105000L, 1010L, "数据字典节点信息-新增", INTERFACE, "POST", "/dictionary-type", null, 1, "数据字典节点信息-新增");
+        this.authorityService.initAuthority(105001L, 1010L, "数据字典节点信息-修改", INTERFACE, "PUT", "/dictionary-type", null, 1, "数据字典节点信息-修改");
+        this.authorityService.initAuthority(105002L, 1010L, "数据字典节点信息-删除", INTERFACE, "DELETE", "/dictionary-type/*.", null, 1, "数据字典节点信息-删除");
+        this.authorityService.initAuthority(105003L, 1010L, "数据字典节点信息-批量删除", INTERFACE, "POST", "/dictionary-type/del/batch", null, 1, "数据字典节点信息-批量删除");
+        this.authorityService.initAuthority(105004L, 1010L, "数据字典节点信息-查询", INTERFACE, "GET", "/dictionary-type/*.", null, 1, "数据字典节点信息-查询");
+        this.authorityService.initAuthority(105005L, 1010L, "数据字典节点信息-查询所有", INTERFACE, "GET", "/dictionary-type", null, 1, "数据字典节点信息-查询所有");
+        this.authorityService.initAuthority(105006L, 1010L, "数据字典节点信息-分页查询", INTERFACE, "POST", "/dictionary-type/page", null, 1, "数据字典节点信息-分页查询");
+        //数据字典数据管理 105500-105999
+        this.authorityService.initAuthority(105500L, 1011L, "数据字典数据管理-新增", INTERFACE, "POST", "/dictionary-item", null, 1, "数据字典数据管理-新增");
+        this.authorityService.initAuthority(105501L, 1011L, "数据字典数据管理-修改", INTERFACE, "PUT", "/dictionary-item", null, 1, "数据字典数据管理-修改");
+        this.authorityService.initAuthority(105502L, 1011L, "数据字典数据管理-删除", INTERFACE, "DELETE", "/dictionary-item/*.", null, 1, "数据字典数据管理-删除");
+        this.authorityService.initAuthority(105503L, 1011L, "数据字典数据管理-批量删除", INTERFACE, "POST", "/dictionary-item/del/batch", null, 1, "数据字典数据管理-批量删除");
+        this.authorityService.initAuthority(105504L, 1011L, "数据字典数据管理-查询", INTERFACE, "GET", "/dictionary-item/*.", null, 1, "数据字典数据管理-查询");
+        this.authorityService.initAuthority(105505L, 1011L, "数据字典数据管理-查询所有", INTERFACE, "GET", "/dictionary-item", null, 1, "数据字典数据管理-查询所有");
+        this.authorityService.initAuthority(105506L, 1011L, "数据字典数据管理-分页查询", INTERFACE, "POST", "/dictionary-item/page", null, 1, "数据字典数据管理-分页查询");
+
     }
+
 
     /**
      * 初始化角色资源
@@ -164,6 +203,20 @@ public class InitAuthority {
         this.roleAuthorityService.initRoleAuthority(3L, 104004L);
         this.roleAuthorityService.initRoleAuthority(3L, 104500L);
         this.roleAuthorityService.initRoleAuthority(3L, 104501L);
+        this.roleAuthorityService.initRoleAuthority(3L, 105000L);
+        this.roleAuthorityService.initRoleAuthority(3L, 105001L);
+        this.roleAuthorityService.initRoleAuthority(3L, 105002L);
+        this.roleAuthorityService.initRoleAuthority(3L, 105003L);
+        this.roleAuthorityService.initRoleAuthority(3L, 105004L);
+        this.roleAuthorityService.initRoleAuthority(3L, 105005L);
+        this.roleAuthorityService.initRoleAuthority(3L, 105006L);
+        this.roleAuthorityService.initRoleAuthority(3L, 105500L);
+        this.roleAuthorityService.initRoleAuthority(3L, 105501L);
+        this.roleAuthorityService.initRoleAuthority(3L, 105502L);
+        this.roleAuthorityService.initRoleAuthority(3L, 105503L);
+        this.roleAuthorityService.initRoleAuthority(3L, 105504L);
+        this.roleAuthorityService.initRoleAuthority(3L, 105505L);
+        this.roleAuthorityService.initRoleAuthority(3L, 105506L);
     }
 
 }

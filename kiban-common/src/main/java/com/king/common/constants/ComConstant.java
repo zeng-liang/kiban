@@ -2,8 +2,8 @@ package com.king.common.constants;
 
 /**
  * @author: ZengL
- * @since: 2024/3/15
- * @description:
+ * @description 公共常量
+ * @since 2024-3-15
  */
 public class ComConstant {
 

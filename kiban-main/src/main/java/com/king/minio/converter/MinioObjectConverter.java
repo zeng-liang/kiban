@@ -14,8 +14,8 @@ import javax.annotation.Resource;
 
 /**
  * @author ZengL
- * @since: 2022/12/30
- * @description: minio对象转换器
+ * @description minio对象转换器
+ * @since 2022/12/30
  */
 @Component
 public class MinioObjectConverter extends BaseConverter<MinioObject, MinioObjectDTO, MinioObjectVO> {

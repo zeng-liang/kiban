@@ -2,8 +2,8 @@ package com.king.common.constants;
 
 /**
  * @author ZengL
- * @since: 2023/10/30
- * @description: 常量
+ * @description 业务常量
+ * @since 2023-10-30
  */
 public class BizConstant {
 

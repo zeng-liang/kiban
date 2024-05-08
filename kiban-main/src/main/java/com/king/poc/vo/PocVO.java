@@ -7,8 +7,8 @@ import lombok.EqualsAndHashCode;
 
 /**
  * @author ZengL
- * @since: 2022/11/4
- * @description:
+ * @description PocVO
+ * @since 2022/11/4
  */
 @EqualsAndHashCode(callSuper = true)
 @Data

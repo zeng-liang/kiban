@@ -8,8 +8,8 @@ import java.util.stream.Collectors;
 
 /**
  * @author ZengL
- * @since: 2021-11-30 9:33
- * @description: 基本类型转换model dto vo
+ * @description 基本类型转换model dto vo
+ * @since 2023-11-30
  */
 public abstract class BaseConverter<Model, DTO, VO> {
 

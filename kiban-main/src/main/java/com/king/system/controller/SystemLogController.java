@@ -22,8 +22,8 @@ import java.util.List;
 
 /**
  * @author ZengL
- * @since: 2023/11/1
- * @description: 系统日志
+ * @description 系统日志
+ * @since 2023/11/1
  */
 @RestController
 @Api(tags = "系统日志页面")

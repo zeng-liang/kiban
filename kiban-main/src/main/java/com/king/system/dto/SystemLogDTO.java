@@ -10,8 +10,8 @@ import lombok.NoArgsConstructor;
 
 /**
  * @author ZengL
- * @since: 2023/11/1
- * @description: 系统日志DTO
+ * @description 系统日志DTO
+ * @since 2023/11/1
  */
 @EqualsAndHashCode(callSuper = true)
 @Data

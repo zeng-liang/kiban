@@ -7,8 +7,8 @@ import java.util.List;
 
 /**
  * @author ZengL
- * @since: 2023/4/27
- * @description:
+ * @description minio上传dto
+ * @since 2023/4/27
  */
 @Data
 public class MinioUploadDTO {

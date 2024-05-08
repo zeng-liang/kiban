@@ -13,8 +13,8 @@ import javax.validation.constraints.NotBlank;
 
 /**
  * @author ZengL
- * @since: 2023/11/1
- * @description: 资源DTO
+ * @description 资源DTO
+ * @since 2023/11/1
  */
 @EqualsAndHashCode(callSuper = true)
 @Data

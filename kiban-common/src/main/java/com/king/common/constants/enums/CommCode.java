@@ -4,8 +4,8 @@ package com.king.common.constants.enums;
  * 常用响应编码定义
  *
  * @author ZengL
- * @since: 2022/11/4
- * @description:
+ * @description 编码常量
+ * @since 2022/11/4
  */
 public enum CommCode implements Code {
     /*系统错误码 10000000 ~ 10000500*/

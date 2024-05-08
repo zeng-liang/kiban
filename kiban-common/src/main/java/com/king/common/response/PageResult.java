@@ -11,8 +11,8 @@ import java.util.List;
  * 分页查询响应结果
  *
  * @author ZengL
- * @since: 2022/11/4
- * @description:
+ * @description 分页结果
+ * @since 2022/11/4
  */
 @Data
 @Accessors(chain = true)

@@ -6,8 +6,8 @@ import lombok.EqualsAndHashCode;
 
 /**
  * @author ZengL
- * @since: 2024/1/3
- * @description: 自定义异常
+ * @description 自定义异常
+ * @since 2024/1/3
  */
 @EqualsAndHashCode(callSuper = true)
 @Data

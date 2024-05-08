@@ -20,7 +20,7 @@ import com.king.system.domain.entity.UserRole;
 import com.king.system.domain.service.*;
 import com.king.system.dto.LoginCaptchaDTO;
 import com.king.system.dto.UserLoginDTO;
-import com.king.system.setup.InitCommonAuth;
+import com.king.system.setup.InitCommonSystem;
 import com.king.system.vo.SysInfoVO;
 import com.king.system.vo.UserInfoVO;
 import lombok.extern.slf4j.Slf4j;
@@ -63,7 +63,7 @@ public class AuthServiceImpl implements IAuthService {
     @Resource
     private AuthProperties authProperties;
     @Resource
-    private InitCommonAuth initCommonAuth;
+    private InitCommonSystem initCommonSystem;
     @Resource
     private EmailService emailService;
 
@@ -195,7 +195,7 @@ public class AuthServiceImpl implements IAuthService {
             List<Long> roleIds = userRoleEntities.stream().map(UserRole::getRoleId).collect(Collectors.toList());
             currentUser.setRoles(roleIds.stream().map(String::valueOf).collect(Collectors.toList()));
             //每次登陆，会刷新这个用户的角色相关的资源权限
-            CompletableFuture.runAsync(() -> this.initCommonAuth.loadRoleAuthority(this.roleService.listByIds(roleIds)));
+            CompletableFuture.runAsync(() -> this.initCommonSystem.loadRoleAuthority(this.roleService.listByIds(roleIds)));
         }
         // 生成token
         currentUser.setUserId(user.getId());

@@ -2,8 +2,8 @@ package com.king.common.model;
 
 /**
  * @author ZengL
- * @since: 2023/11/2
- * @description: 基础控制器
+ * @description 基础控制器
+ * @since 2023/11/2
  */
 public class BaseController {
 
