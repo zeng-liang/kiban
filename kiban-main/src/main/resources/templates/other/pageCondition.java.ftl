@@ -16,7 +16,6 @@ import lombok.EqualsAndHashCode;
  */
 @EqualsAndHashCode(callSuper = true)
 @Data
-@ApiModel("${table.comment!}分页查询条件")
 <#if swagger>
 @ApiModel("${table.comment!}分页查询条件")
 </#if>
