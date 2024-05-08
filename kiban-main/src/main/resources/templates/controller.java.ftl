@@ -29,8 +29,9 @@ import javax.validation.Valid;
 /**
  * ${table.comment!}前端控制器
  *
- * @author ${author}
- * @since ${date}
+ * @author      ${author}
+ * @description ${table.comment!}前端控制器
+ * @since       ${date}
  */
 <#if restControllerStyle>
 @RestController

@@ -11,8 +11,9 @@ import lombok.EqualsAndHashCode;
 /**
  * ${table.comment!}分页参数
  *
- * @author ${author}
- * @since ${date}
+ * @author      ${author}
+ * @description ${table.comment!}分页参数
+ * @since       ${date}
  */
 @EqualsAndHashCode(callSuper = true)
 @Data
