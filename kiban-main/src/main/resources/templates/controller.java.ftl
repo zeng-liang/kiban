@@ -78,19 +78,6 @@ public class ${table.controllerName} {
     }
 
     <#if swagger>
-    @ApiOperation("${table.comment!}-删除")
-    <#else>
-    /**
-     * ${table.comment!}-删除
-     */
-    </#if>
-    @DeleteMapping("{id}")
-    public Result<Void> delete(@PathVariable Long id) {
-        this.${table.entityPath}Service.removeById(id);
-        return Result.build();
-    }
-
-    <#if swagger>
     @ApiOperation("${table.comment!}-批量删除")
     <#else>
     /**
@@ -114,19 +101,6 @@ public class ${table.controllerName} {
     public Result<${entity}VO> findOne(@PathVariable Long id) {
         ${entity} model = this.${table.entityPath}Service.getById(id);
         return Result.build(this.${table.entityPath}Converter.toVO(model));
-    }
-
-    <#if swagger>
-    @ApiOperation("${table.comment!}-查询所有")
-    <#else>
-    /**
-     * ${table.comment!}-查询所有
-     */
-    </#if>
-    @GetMapping
-    public Result<List<${entity}VO>> findAll() {
-        List<${entity}> models = this.${table.entityPath}Service.list();
-        return Result.build(this.${table.entityPath}Converter.toListVO(models));
     }
 
     <#if swagger>
