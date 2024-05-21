@@ -35,6 +35,8 @@ logging:
   level:
     com.king: error
 
+fileStorage:
+  switch: local
 minio:
   endpoint: http://192.168.148.159:9000
   console: http://192.168.148.159:9001

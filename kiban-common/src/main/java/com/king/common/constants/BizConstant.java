@@ -37,4 +37,26 @@ public class BizConstant {
     public static final String BUTTON = "BUTTON";
     public static final String INTERFACE = "INTERFACE";
 
+    /**
+     * 文件存储方式
+     */
+    public static final Integer FILE_LOCAL_STORE_TYPE = 1;
+    public static final Integer FILE_MINIO_STORE_TYPE = 2;
+
+    /**
+     * 临时文件后缀
+     */
+    public static final String FILE_TEMP_SUFFIX = ".kibanTmp";
+
+    /**
+     * 文件签名算法
+     */
+    public final static String SHA3_ALGORITHM = "SHA3";
+
+    /**
+     * 字符串0
+     */
+    public final static String ZERO_STRING = "0";
+
+
 }

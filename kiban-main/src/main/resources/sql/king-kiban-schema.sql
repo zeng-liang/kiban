@@ -183,9 +183,30 @@ create table if not exists `t_sys_log`
 ) engine = innodb comment = '系统日志';
 
 -- ----------------------------
--- minio对象表
+-- 文件对象表
 -- ----------------------------
-create table if not exists `t_minio_object`
+create table if not exists `t_file_object`
+(
+    `id`           bigint not null auto_increment comment '主键id',
+    `create_time`  datetime(0)   default now() comment '创建日期',
+    `update_time`  datetime(0)   default now() comment '更新时间',
+    `create_user`  bigint        default null comment '创建者',
+    `update_user`  bigint        default null comment '更新者',
+    `del_flag`     int           default 0 comment '是否删除 0 未删除 1已删除 2物理删除',
+    `remark`       varchar(255)  default null comment '备注',
+    `file_md5`     varchar(255)  default null comment '文件md5',
+    `feature_md5`  varchar(255)  default null comment '文件特征md5',
+    `file_path`    varchar(1024) default null comment '文件存储路径',
+    `file_name`    varchar(255)  default null comment '文件存储名称',
+    `size`         bigint        default null comment '文件大小',
+    `storage_type` int           default null comment '文件存储类型 1本地 2minio',
+    primary key (`id`) using btree
+) engine = innodb comment = '文件对象';
+
+-- ----------------------------
+-- 文件对象关系
+-- ----------------------------
+create table if not exists `t_file_index`
 (
     `id`          bigint not null auto_increment comment '主键id',
     `create_time` datetime(0)  default now() comment '创建日期',
@@ -194,13 +215,11 @@ create table if not exists `t_minio_object`
     `update_user` bigint       default null comment '更新者',
     `del_flag`    int          default 0 comment '是否删除 0 未删除 1已删除 2物理删除',
     `remark`      varchar(255) default null comment '备注',
-    `bucket`      varchar(32)  default null comment '桶名称',
-    `object`      varchar(255) default null comment '对象名称',
-    `file_md5`    varchar(255) default null comment '文件md5',
-    `file_name`   varchar(255) default null comment '文件名称',
-    `size`        bigint       default null comment '大小',
+    `table_name`  varchar(255) default null comment '引用的表名称',
+    `table_id`    bigint       default null comment '引用的表id',
+    `file_id`     bigint       default null comment '对应的文件id',
     primary key (`id`) using btree
-) engine = innodb comment = 'minio';
+) engine = innodb comment = '文件对象关系';
 
 -- ----------------------------
 -- 数据字典节点信息表
@@ -226,17 +245,17 @@ create table if not exists `t_dictionary_type`
 create table if not exists `t_dictionary_item`
 (
     `id`          bigint not null auto_increment comment '主键id',
-    `create_time` datetime(0)        default now() comment '创建日期',
-    `update_time` datetime(0)        default now() comment '更新时间',
-    `create_user` bigint             default null comment '创建者',
-    `update_user` bigint             default null comment '更新者',
-    `del_flag`    int                default 0 comment '是否删除 0 未删除 1已删除 2物理删除',
-    `remark`      varchar(255)       default null comment '备注',
-    `parent`      bigint             default null comment '父节点',
+    `create_time` datetime(0)  default now() comment '创建日期',
+    `update_time` datetime(0)  default now() comment '更新时间',
+    `create_user` bigint       default null comment '创建者',
+    `update_user` bigint       default null comment '更新者',
+    `del_flag`    int          default 0 comment '是否删除 0 未删除 1已删除 2物理删除',
+    `remark`      varchar(255) default null comment '备注',
+    `parent`      bigint       default null comment '父节点',
     `type`        bigint not null comment '所属节点t_dictionary_type主键',
-    `code`        varchar(32)        default null comment '节点编码,同类型下唯一,不可编辑',
-    `name`        varchar(255)       default null comment '数据项名称',
-    `sequence`    int                default 0 comment '排序',
+    `code`        varchar(32)  default null comment '节点编码,同类型下唯一,不可编辑',
+    `name`        varchar(255) default null comment '数据项名称',
+    `sequence`    int          default 0 comment '排序',
     primary key (`id`) using btree
 ) engine = innodb comment = '数据字典数据项';
 

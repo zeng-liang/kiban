@@ -38,11 +38,8 @@ public class KibanException extends RuntimeException {
         this.errorMsg = commCode.getMessage();
     }
 
-    public KibanException(CommCode commCode, Throwable cause) {
-        super(commCode.getCode().toString());
-        this.errorCode = commCode.getCode();
-        this.errorName = commCode.getName();
-        this.errorMsg = commCode.getMessage();
+    public KibanException(Throwable cause) {
+        super(cause);
     }
 
     public KibanException(String errorMsg) {

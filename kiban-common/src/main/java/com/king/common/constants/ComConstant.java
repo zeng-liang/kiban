@@ -19,4 +19,8 @@ public class ComConstant {
      * 反斜杠
      */
     public static final String BACKSLASH = "\\";
+    /**
+     * zip文件后缀
+     */
+    public static final String ZIP_SUFFIX = ".zip";
 }

@@ -35,16 +35,18 @@ logging:
   level:
     com.king: info
 
-minio:
-  endpoint: http://192.168.113.137:9000
-  console: http://192.168.149.76:9001
-  accessKey: admin
-  secretKey: admin123
-  bucketName: classification-kiban
-  #  登录认证 url
-  loginUrl: /api/v1/login
-  #  minio 基础监控信息 url
-  metricsUrl: /api/v1/admin/info
+fileStorage:
+  switch: local
+  minio:
+    endpoint: http://192.168.148.168:9000
+    console: http://192.168.149.76:9001
+    accessKey: admin
+    secretKey: ws-123456
+    bucketName: classification-file-path
+    #  登录认证 url
+    loginUrl: /api/v1/login
+    #  minio 基础监控信息 url
+    metricsUrl: /api/v1/admin/info
 
 ############## xxl_job ###################
 ### xxl-job admin address list, such as "http://address" or "http://address01,http://address02"

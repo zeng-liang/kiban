@@ -22,6 +22,8 @@ import static com.king.common.constants.enums.CommCode.DATA_IS_WRONG;
 public class AESUtil {
 
     public static final String DEFAULT_PASSWORD = "432D03C02BC7182AE19E9139EB6E837B";
+    public static final int BASE_PASSWORD_LENGTH = 16;
+
 
     /**
      * 初始化秘钥
@@ -31,7 +33,7 @@ public class AESUtil {
      * @return 秘钥
      * @throws Exception 异常
      */
-    private static Cipher initAesCipher(String password, int decryptMode) throws Exception {
+    public static Cipher initAesCipher(String password, int decryptMode) throws Exception {
         if (StringUtils.isBlank(password)) {
             password = getDefaultPass();
         }
@@ -369,6 +371,30 @@ public class AESUtil {
      */
     private static String getDefaultPass() {
         return DEFAULT_PASSWORD;
+    }
+
+    /**
+     * 判断是否是经过AES加密的
+     *
+     * @param password 加密的密码
+     * @param text     文本
+     * @return 是否是加密过的  true是 false否
+     */
+    public static boolean isEncryptedWithAES(String password, String text) {
+        try {
+            if (text.length() < BASE_PASSWORD_LENGTH) {
+                return false;
+            }
+            if (text.length() % BASE_PASSWORD_LENGTH != 0) {
+                return false;
+            }
+            Cipher cipher = initAesCipher(password, Cipher.DECRYPT_MODE);
+            byte[] decryptFrom = parseHexStr2Byte(text);
+            cipher.doFinal(decryptFrom);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
 

@@ -23,6 +23,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
 import static com.king.common.constants.BizConstant.INTERFACE;
+import static com.king.common.constants.RedisConstant.FILE_STORAGE_TYPE;
 
 
 /**
@@ -54,6 +55,7 @@ public class InitCommonSystem implements CommandLineRunner {
 
     private void initCommonSystem() {
         log.error("开始加载initCommonSystem");
+        RedisUtil.set(FILE_STORAGE_TYPE, "1");
         this.initUserRoleGroup.initUser();
         this.initUserRoleGroup.initRole();
         this.initUserRoleGroup.initUserRole();
