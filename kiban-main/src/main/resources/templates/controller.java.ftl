@@ -84,7 +84,7 @@ public class ${table.controllerName} {
      * ${table.comment!}-批量删除
      */
     </#if>
-    @PostMapping("del/batch")
+    @PostMapping("del")
     public Result<Void> deleteBatch(@RequestBody List<Long> ids) {
         this.${table.entityPath}Service.removeByIds(ids);
         return Result.build();
