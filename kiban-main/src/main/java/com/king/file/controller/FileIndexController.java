@@ -50,13 +50,6 @@ public class FileIndexController {
         return Result.build(this.fileIndexConverter.toVO(model));
     }
 
-    @ApiOperation("文件对象关系-删除")
-    @DeleteMapping("{id}")
-    public Result<Void> delete(@PathVariable Long id) {
-        this.fileIndexService.removeById(id);
-        return Result.build();
-    }
-
     @ApiOperation("文件对象关系-批量删除")
     @PostMapping("del/batch")
     public Result<Void> deleteBatch(@RequestBody List<Long> ids) {
@@ -69,13 +62,6 @@ public class FileIndexController {
     public Result<FileIndexVO> findOne(@PathVariable Long id) {
         FileIndex model = this.fileIndexService.getById(id);
         return Result.build(this.fileIndexConverter.toVO(model));
-    }
-
-    @ApiOperation("文件对象关系-查询所有")
-    @GetMapping
-    public Result<List<FileIndexVO>> findAll() {
-        List<FileIndex> models = this.fileIndexService.list();
-        return Result.build(this.fileIndexConverter.toListVO(models));
     }
 
     @ApiOperation("文件对象关系-分页查询")

@@ -1,6 +1,5 @@
 package com.king.file.domain.service.impl;
 
-import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.ObjectUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -25,7 +24,6 @@ import javax.servlet.http.HttpServletResponse;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static com.king.common.constants.ComConstant.COMMA;
 import static com.king.common.constants.ComConstant.SLASH;
 import static com.king.common.constants.RedisConstant.FILE_STORAGE_TYPE;
 
@@ -58,7 +56,7 @@ public class FileObjectServiceImpl extends ServiceImpl<FileObjectMapper, FileObj
             if (ObjectUtil.isNotNull(byFeatureMd5)) {
                 return byFeatureMd5;
             }
-            String fileStoreName = this.getFileStoreName(featureMd5, file.getOriginalFilename());
+            String fileStoreName = this.getFileStoreName(featureMd5);
             this.fileHandle.write(fileStoreName, file.getInputStream());
             return this.createFileObject(fileStoreName, file, featureMd5);
         } catch (Exception e) {
@@ -70,7 +68,7 @@ public class FileObjectServiceImpl extends ServiceImpl<FileObjectMapper, FileObj
     private FileObject createFileObject(String fileStoreName, MultipartFile file, String featureMd5) {
         FileObject model = new FileObject();
         model.setFileMd5(FileSignUtil.getFileSign(file));
-        model.setFileName(featureMd5 + COMMA + FileUtil.getSuffix(file.getOriginalFilename()));
+        model.setFileName(featureMd5);
         model.setFilePath(fileStoreName);
         model.setSize(file.getSize());
         model.setFeatureMd5(featureMd5);
@@ -83,11 +81,10 @@ public class FileObjectServiceImpl extends ServiceImpl<FileObjectMapper, FileObj
      * 获取文件存储路径
      *
      * @param featureMd5 特征md5
-     * @param fileName   文件名称
      * @return 文件存储路径
      */
-    private String getFileStoreName(String featureMd5, String fileName) {
-        return SLASH + featureMd5.substring(0, 2) + SLASH + featureMd5 + COMMA + FileUtil.getSuffix(fileName);
+    private String getFileStoreName(String featureMd5) {
+        return SLASH + featureMd5.substring(0, 2) + SLASH + featureMd5;
     }
 
     @Override

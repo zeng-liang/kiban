@@ -32,10 +32,11 @@ public interface IAuthorityService extends IService<Authority> {
 
     /**
      * 初始化资源权限
+     * 按钮和接口前三位标记为页面特征
      * 1. 菜单 id 1-999
      * 2. 页面 id 1000-9999
-     * 3. 按钮 id 10000-99999
-     * 4. 接口 id 100000+ 之后是，每个页面预留500接口
+     * 3. 按钮 id 1000000-9999999
+     * 4. 接口 id 10000000+ 之后是，每个页面预留500接口
      *
      * @param id          id
      * @param parentId    父组id

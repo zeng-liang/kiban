@@ -87,13 +87,6 @@ public class FileObjectController {
         return Result.build(this.fileObjectConverter.toVO(model));
     }
 
-    @ApiOperation("文件对象-查询所有")
-    @GetMapping
-    public Result<List<FileObjectVO>> findAll() {
-        List<FileObject> models = this.fileObjectService.list();
-        return Result.build(this.fileObjectConverter.toListVO(models));
-    }
-
     @ApiOperation("文件对象-分页查询")
     @PostMapping("page")
     public Result<PageResult<FileObjectVO>> findPage(@Valid @RequestBody FileObjectPageCondition condition) {
@@ -102,7 +95,7 @@ public class FileObjectController {
         return Result.build(new PageResult<>(voList, page.getTotal()));
     }
 
-    @ApiOperation("文件对象-分页查询")
+    @ApiOperation("文件对象-导出测试")
     @GetMapping("export")
     public void export(HttpServletResponse response) {
         List<DemoExport> demoExports = new ArrayList<>();
@@ -112,6 +105,5 @@ public class FileObjectController {
         demoExports.add(demoExport);
         this.fileExportService.exportExcelData("测试样本", demoExports, response);
     }
-
 
 }
