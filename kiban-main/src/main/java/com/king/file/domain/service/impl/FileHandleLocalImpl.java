@@ -5,20 +5,15 @@ import cn.hutool.core.io.IoUtil;
 import com.king.common.constants.BizConstant;
 import com.king.common.constants.RedisConstant;
 import com.king.common.exception.KibanException;
-import com.king.common.utils.FileSignUtil;
 import com.king.common.utils.RedisUtil;
-import com.king.file.domain.entity.FileObject;
 import com.king.file.domain.entity.FileSharding;
-import com.king.file.domain.service.IFileHandle;
+import com.king.file.domain.service.IFileStorageHandle;
 import com.king.file.dto.FileInfoDTO;
 import com.king.file.dto.MulFileDownloadDTO;
 import com.king.file.utils.WonderFileUtil;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.stereotype.Service;
 import org.springframework.web.util.UriUtils;
 
 import javax.servlet.http.HttpServletResponse;
@@ -32,20 +27,13 @@ import java.util.zip.ZipOutputStream;
 
 import static com.king.common.constants.ComConstant.ZIP_SUFFIX;
 import static com.king.common.constants.DateConstant.DATE_FORMAT_YMDHMS_EMPTY;
-import static com.king.common.constants.RedisConstant.FILE_STORAGE_TYPE;
 
 
 /**
  * @author ZengL
  */
-@Service("fileHandleService")
-@ConditionalOnProperty(prefix = "fileStorage", name = "switch", havingValue = "local")
 @Slf4j
-public class FileHandleLocalImpl extends IFileHandle {
-
-    public FileHandleLocalImpl() {
-        log.error("local启动");
-    }
+public class FileHandleLocalImpl extends IFileStorageHandle {
 
     @Override
     public void write(String path, InputStream inputStream) {
@@ -214,22 +202,6 @@ public class FileHandleLocalImpl extends IFileHandle {
             log.error("获取磁盘总容量大小失败：", e);
             return 0;
         }
-    }
-
-    @Override
-    public FileObject getFileObject(String featureMd5) {
-        FileObject fileObject = new FileObject();
-        String fileStoreName = this.getFileStoreName(featureMd5);
-        File file = new File(fileStoreName);
-        String fileSign = FileSignUtil.getFileSign(fileStoreName);
-        String name = FilenameUtils.getName(fileStoreName);
-        fileObject.setFileMd5(fileSign);
-        fileObject.setFeatureMd5(featureMd5);
-        fileObject.setFilePath(fileStoreName);
-        fileObject.setFileName(name);
-        fileObject.setSize(file.length());
-        fileObject.setStorageType(Integer.parseInt(RedisUtil.get(FILE_STORAGE_TYPE)));
-        return fileObject;
     }
 
 

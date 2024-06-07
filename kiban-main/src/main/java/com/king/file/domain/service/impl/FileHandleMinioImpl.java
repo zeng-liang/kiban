@@ -10,7 +10,7 @@ import com.king.common.utils.FileSignUtil;
 import com.king.common.utils.RedisUtil;
 import com.king.file.domain.entity.FileObject;
 import com.king.file.domain.entity.FileSharding;
-import com.king.file.domain.service.IFileHandle;
+import com.king.file.domain.service.IFileStorageHandle;
 import com.king.file.dto.FileInfoDTO;
 import com.king.file.dto.MinioServer;
 import com.king.file.dto.MulFileDownloadDTO;
@@ -25,8 +25,6 @@ import org.apache.commons.io.IOUtils;
 import org.apache.commons.io.input.AutoCloseInputStream;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 import org.springframework.web.util.UriUtils;
 
@@ -50,10 +48,9 @@ import static com.king.common.constants.RedisConstant.FILE_STORAGE_TYPE;
 /**
  * @author ZengL
  */
-@Service("fileHandleService")
-@ConditionalOnProperty(prefix = "fileStorage", name = "switch", havingValue = "minio")
 @Slf4j
-public class FileHandleMinioImpl extends IFileHandle {
+public class FileHandleMinioImpl extends IFileStorageHandle {
+    
     public static final String OCTET_STREAM = "application/octet-stream";
     @Value("${fileStorage.minio.bucketName}")
     private String bucketName;
@@ -62,10 +59,6 @@ public class FileHandleMinioImpl extends IFileHandle {
     private MinioClient minioClient;
     @Resource
     private MinioMetricsUtil minioMetricsUtil;
-
-    public FileHandleMinioImpl() {
-        log.error("minio启动");
-    }
 
     @Override
     public void write(String path, InputStream inputStream) {

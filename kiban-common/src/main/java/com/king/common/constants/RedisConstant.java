@@ -7,9 +7,9 @@ package com.king.common.constants;
  */
 public class RedisConstant {
     /**
-     * 存储类型key前缀
+     * 存储类型
      */
-    public static final String FILE_STORE_TYPE = "fileStoreType:%s";
+    public static final String FILE_STORE_TYPE = "fileStoreType";
     /**
      * 验证码存储key前缀
      */

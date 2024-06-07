@@ -36,17 +36,16 @@ logging:
     com.king: error
 
 fileStorage:
-  switch: local
-minio:
-  endpoint: http://192.168.148.159:9000
-  console: http://192.168.148.159:9001
-  accessKey: admin
-  secretKey: admin123
-  bucketName: classification-kiban
-  #  登录认证 url
-  loginUrl: /api/v1/login
-  #  minio 基础监控信息 url
-  metricsUrl: /api/v1/admin/info
+  minio:
+    endpoint: http://39.99.32.246:9000
+    console: http://39.99.32.246:9001
+    accessKey: zlmrking
+    secretKey: 1qaz@WSX
+    bucketName: classification-file-path
+    #  登录认证 url
+    loginUrl: /api/v1/login
+    #  minio 基础监控信息 url
+    metricsUrl: /api/v1/admin/info
 
 ############## xxl_job ###################
 ### xxl-job admin address list, such as "http://address" or "http://address01,http://address02"

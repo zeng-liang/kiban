@@ -36,7 +36,6 @@ logging:
     com.king: info
 
 fileStorage:
-  switch: local
   minio:
     endpoint: http://192.168.148.168:9000
     console: http://192.168.149.76:9001
