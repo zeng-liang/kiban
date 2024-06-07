@@ -1,11 +1,19 @@
 package com.king.file.domain.service;
 
+import com.king.common.utils.RedisUtil;
+import com.king.file.domain.entity.FileObject;
+import com.king.file.domain.entity.FileSharding;
 import com.king.file.dto.FileInfoDTO;
-import com.king.file.dto.FileStorageDTO;
 import com.king.file.dto.MulFileDownloadDTO;
 
 import javax.servlet.http.HttpServletResponse;
 import java.io.InputStream;
+import java.util.List;
+
+import static com.king.common.constants.ComConstant.SLASH;
+import static com.king.common.constants.ComConstant.TMP_SUFFIX;
+import static com.king.common.constants.RedisConstant.FILE_TEMP_DIR;
+import static com.king.common.constants.RedisConstant.FILE_UPLOAD_DIR;
 
 
 /**
@@ -14,14 +22,6 @@ import java.io.InputStream;
  * @author ZengL
  */
 public abstract class IFileHandle {
-    /**
-     * 给目标路径写入文件，分片上传
-     *
-     * @param path              路径
-     * @param inputStream       流
-     * @param sysFileStorageDTO 分片信息
-     */
-    public abstract void writeSharding(String path, InputStream inputStream, FileStorageDTO sysFileStorageDTO);
 
     /**
      * 写入文件
@@ -56,13 +56,11 @@ public abstract class IFileHandle {
     public abstract void deleteFile(String... paths);
 
     /**
-     * 文件合并
-     * 合并+重命名文件 --合成最终状态的文件
+     * 分片文件合并
      *
-     * @param path         路径
-     * @param shardingSize 分片大小
+     * @param fileShardingList 分片信息
      */
-    public abstract void merge(String path, int shardingSize);
+    public abstract void merge(List<FileSharding> fileShardingList);
 
     /**
      * 文件完整性校验,判断文件的大小是否一致
@@ -110,4 +108,33 @@ public abstract class IFileHandle {
      * @return 空间大小b
      */
     public abstract Integer initDeskSize();
+
+    /**
+     * 获取文件签名 md5 sha3
+     *
+     * @param featureMd5 特征md5
+     * @return FileObject 文件对象
+     */
+    public abstract FileObject getFileObject(String featureMd5);
+
+    /**
+     * 获取文件存储路径
+     *
+     * @param featureMd5 特征md5
+     * @return 文件存储路径
+     */
+    public String getFileStoreName(String featureMd5) {
+        return RedisUtil.get(FILE_UPLOAD_DIR) + SLASH + featureMd5.substring(0, 2) + SLASH + featureMd5;
+    }
+
+    /**
+     * 获取分片文件存储路径
+     *
+     * @param shardingFileMd5 分片文件的MD5
+     * @return 分片文件存储路径
+     */
+    public String getTmpStoreName(String featureMd5, String shardingFileMd5) {
+        return RedisUtil.get(FILE_TEMP_DIR) + SLASH + featureMd5 + SLASH + shardingFileMd5 + TMP_SUFFIX;
+    }
+
 }

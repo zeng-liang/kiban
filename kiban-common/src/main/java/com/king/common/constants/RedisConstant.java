@@ -37,7 +37,6 @@ public class RedisConstant {
     public static final String FILE_STORAGE_TYPE = "file:fileStorageType";
     public static final String FILE_DESK_CAPACITY = "file:deskCapacity";
     public static final String FILE_UPLOAD_DIR = "file:uploadDir";
-    public static final String FILE_SHARE_DIR = "file:shareDir";
     public static final String FILE_BACKUP_DIR = "file:backupDir";
     public static final String FILE_TEMP_DIR = "file:tempDir";
     public static final String FILE_SYSTEM_DIR = "file:systemDir";

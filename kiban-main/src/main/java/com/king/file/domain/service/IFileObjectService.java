@@ -31,11 +31,11 @@ public interface IFileObjectService extends IService<FileObject> {
     /**
      * 文件上传
      *
-     * @param file       文件列表
      * @param featureMd5 特征md5
+     * @param file       文件列表
      * @return 上传结果
      */
-    FileObject upload(MultipartFile file, String featureMd5);
+    FileObject upload(String featureMd5, MultipartFile file);
 
     /**
      * 根据特征md5获取数据
@@ -91,4 +91,15 @@ public interface IFileObjectService extends IService<FileObject> {
      * @param deleteInfo 删除信息
      */
     void delete(List<FileInfoDTO> deleteInfo);
+
+    /**
+     * 文件MD5和特征MD5 进行文件保存
+     *
+     * @param fileSign      文件MD5
+     * @param featureMd5    特征MD5
+     * @param fileStoreName 文件存储路径
+     * @param length        文件大小
+     */
+    void saveByMd5(String fileSign, String featureMd5, String fileStoreName, long length);
+
 }

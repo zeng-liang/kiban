@@ -5,13 +5,16 @@ import cn.hutool.core.io.IoUtil;
 import com.king.common.constants.BizConstant;
 import com.king.common.constants.RedisConstant;
 import com.king.common.exception.KibanException;
+import com.king.common.utils.FileSignUtil;
 import com.king.common.utils.RedisUtil;
+import com.king.file.domain.entity.FileObject;
+import com.king.file.domain.entity.FileSharding;
 import com.king.file.domain.service.IFileHandle;
 import com.king.file.dto.FileInfoDTO;
-import com.king.file.dto.FileStorageDTO;
 import com.king.file.dto.MulFileDownloadDTO;
 import com.king.file.utils.WonderFileUtil;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -23,11 +26,13 @@ import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Date;
+import java.util.List;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
 import static com.king.common.constants.ComConstant.ZIP_SUFFIX;
 import static com.king.common.constants.DateConstant.DATE_FORMAT_YMDHMS_EMPTY;
+import static com.king.common.constants.RedisConstant.FILE_STORAGE_TYPE;
 
 
 /**
@@ -40,32 +45,6 @@ public class FileHandleLocalImpl extends IFileHandle {
 
     public FileHandleLocalImpl() {
         log.error("local启动");
-    }
-
-    @Override
-    public void writeSharding(String path, InputStream inputStream, FileStorageDTO sysFileStorageDTO) {
-        //上传+合并
-        RandomAccessFile randomAccessFile = null;
-        path = WonderFileUtil.formatPath(path);
-        File fileTmp = new File(path + BizConstant.FILE_TEMP_SUFFIX);
-        try {
-            //创建父路径
-            FileUtil.mkParentDirs(fileTmp);
-            randomAccessFile = new RandomAccessFile(fileTmp, "rw");
-            //1M缓冲区
-            byte[] chars = new byte[1024 * 1024];
-            randomAccessFile.seek(sysFileStorageDTO.getStart());
-            //上传
-            int len;
-            while ((len = inputStream.read(chars)) != -1) {
-                randomAccessFile.write(chars, 0, len);
-            }
-        } catch (IOException e) {
-            throw new KibanException("本地磁盘 IO写入异常");
-        } finally {
-            IoUtil.close(inputStream);
-            IoUtil.close(randomAccessFile);
-        }
     }
 
     @Override
@@ -104,14 +83,32 @@ public class FileHandleLocalImpl extends IFileHandle {
     }
 
     @Override
-    public void merge(String path, int shardingSize) {
+    public void merge(List<FileSharding> fileShardingList) {
+        //上传+合并
+        RandomAccessFile randomAccessFile = null;
+        String path = this.getFileStoreName(fileShardingList.get(0).getFeatureMd5());
         path = WonderFileUtil.formatPath(path);
-        File file = new File(path + BizConstant.FILE_TEMP_SUFFIX);
-        if (file.exists()) {
-            boolean b = file.renameTo(new File(path));
-            if (!b) {
-                log.error("本地文件合并失败");
-                throw new KibanException("文件合并异常");
+        FileInputStream inputStream = null;
+        for (FileSharding fileSharding : fileShardingList) {
+            File fileTmp = new File(fileSharding.getFilePath());
+            try {
+                //创建父路径
+                FileUtil.mkParentDirs(path);
+                randomAccessFile = new RandomAccessFile(path, "rw");
+                //1M缓冲区
+                byte[] chars = new byte[1024 * 1024];
+                randomAccessFile.seek(fileSharding.getPosition());
+                //上传
+                int len;
+                inputStream = new FileInputStream(fileTmp);
+                while ((len = inputStream.read(chars)) != -1) {
+                    randomAccessFile.write(chars, 0, len);
+                }
+            } catch (IOException e) {
+                throw new KibanException("本地磁盘 IO写入异常");
+            } finally {
+                IoUtil.close(inputStream);
+                IoUtil.close(randomAccessFile);
             }
         }
     }
@@ -217,6 +214,22 @@ public class FileHandleLocalImpl extends IFileHandle {
             log.error("获取磁盘总容量大小失败：", e);
             return 0;
         }
+    }
+
+    @Override
+    public FileObject getFileObject(String featureMd5) {
+        FileObject fileObject = new FileObject();
+        String fileStoreName = this.getFileStoreName(featureMd5);
+        File file = new File(fileStoreName);
+        String fileSign = FileSignUtil.getFileSign(fileStoreName);
+        String name = FilenameUtils.getName(fileStoreName);
+        fileObject.setFileMd5(fileSign);
+        fileObject.setFeatureMd5(featureMd5);
+        fileObject.setFilePath(fileStoreName);
+        fileObject.setFileName(name);
+        fileObject.setSize(file.length());
+        fileObject.setStorageType(Integer.parseInt(RedisUtil.get(FILE_STORAGE_TYPE)));
+        return fileObject;
     }
 
 

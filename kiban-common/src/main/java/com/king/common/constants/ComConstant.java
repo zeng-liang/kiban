@@ -23,4 +23,8 @@ public class ComConstant {
      * zip文件后缀
      */
     public static final String ZIP_SUFFIX = ".zip";
+    /**
+     * tmp文件后缀
+     */
+    public static final String TMP_SUFFIX = ".tmp";
 }

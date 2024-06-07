@@ -222,6 +222,29 @@ create table if not exists `t_file_index`
 ) engine = innodb comment = '文件对象关系';
 
 -- ----------------------------
+-- 文件分片
+-- ----------------------------
+create table if not exists `t_file_sharding`
+(
+    `id`          bigint not null auto_increment comment '主键id',
+    `create_time` datetime(0)   default now() comment '创建日期',
+    `update_time` datetime(0)   default now() comment '更新时间',
+    `create_user` bigint        default null comment '创建者',
+    `update_user` bigint        default null comment '更新者',
+    `del_flag`    int           default 0 comment '是否删除 0 未删除 1已删除 2物理删除',
+    `remark`      varchar(255)  default null comment '备注',
+    `chunk`       int           default null comment '分片索引',
+    `chunks`      int           default null comment '分片总数',
+    `position`    bigint        default null comment '从哪个坐标开始写入',
+    `file_md5`    varchar(128)  default null comment '分片MD5',
+    `feature_md5` varchar(128)  default null comment '文件特征md5，总MD5',
+    `filePath`    varchar(1024) default null comment '分片存储路径',
+    `size`        bigint        default null comment '当前分片大小',
+    `storageType` int           default null comment '文件存储类型 1本地 2minio',
+    primary key (`id`) using btree
+) engine = innodb comment = '文件分片';
+
+-- ----------------------------
 -- 数据字典节点信息表
 -- ----------------------------
 create table if not exists `t_dictionary_type`

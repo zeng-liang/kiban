@@ -16,6 +16,7 @@ import com.king.file.domain.service.IFileObjectService;
 import com.king.file.dto.FileInfoDTO;
 import com.king.file.dto.MulFileDownloadDTO;
 import com.king.file.dto.page.FileObjectPageCondition;
+import org.apache.commons.io.FilenameUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -24,7 +25,6 @@ import javax.servlet.http.HttpServletResponse;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static com.king.common.constants.ComConstant.SLASH;
 import static com.king.common.constants.RedisConstant.FILE_STORAGE_TYPE;
 
 /**
@@ -50,15 +50,15 @@ public class FileObjectServiceImpl extends ServiceImpl<FileObjectMapper, FileObj
     }
 
     @Override
-    public FileObject upload(MultipartFile file, String featureMd5) {
+    public FileObject upload(String featureMd5, MultipartFile file) {
         try {
             FileObject byFeatureMd5 = this.getByFeatureMd5(featureMd5);
             if (ObjectUtil.isNotNull(byFeatureMd5)) {
                 return byFeatureMd5;
             }
-            String fileStoreName = this.getFileStoreName(featureMd5);
-            this.fileHandle.write(fileStoreName, file.getInputStream());
-            return this.createFileObject(fileStoreName, file, featureMd5);
+            String fileStorePath = this.fileHandle.getFileStoreName(featureMd5);
+            this.fileHandle.write(fileStorePath, file.getInputStream());
+            return this.createFileObject(fileStorePath, file, featureMd5);
         } catch (Exception e) {
             this.log.error(e.getMessage(), e);
         }
@@ -77,15 +77,6 @@ public class FileObjectServiceImpl extends ServiceImpl<FileObjectMapper, FileObj
         return model;
     }
 
-    /**
-     * 获取文件存储路径
-     *
-     * @param featureMd5 特征md5
-     * @return 文件存储路径
-     */
-    private String getFileStoreName(String featureMd5) {
-        return SLASH + featureMd5.substring(0, 2) + SLASH + featureMd5;
-    }
 
     @Override
     public FileObject getByFeatureMd5(String featureMd5) {
@@ -138,4 +129,19 @@ public class FileObjectServiceImpl extends ServiceImpl<FileObjectMapper, FileObj
         List<Long> ids = deleteInfo.stream().map(FileInfoDTO::getId).collect(Collectors.toList());
         this.removeByIds(ids);
     }
+
+    @Override
+    public void saveByMd5(String fileSign, String featureMd5, String fileStoreName, long length) {
+        FileObject fileObject = new FileObject();
+        String name = FilenameUtils.getName(fileStoreName);
+        fileObject.setFileMd5(fileSign);
+        fileObject.setFeatureMd5(featureMd5);
+        fileObject.setFilePath(fileStoreName);
+        fileObject.setFileName(name);
+        fileObject.setSize(length);
+        fileObject.setStorageType(Integer.parseInt(RedisUtil.get(FILE_STORAGE_TYPE)));
+        this.save(fileObject);
+    }
+
+
 }

@@ -9,10 +9,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.bouncycastle.crypto.digests.SHA3Digest;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.InputStream;
+import java.io.*;
 import java.security.MessageDigest;
 
 import static com.king.common.constants.RedisConstant.FILE_STORAGE_TYPE;
@@ -210,11 +207,7 @@ public class FileSignUtil {
             byte[] hash = new byte[digest.getDigestSize()];
             fis.close();
             digest.doFinal(hash, 0);
-            StringBuilder sb = new StringBuilder();
-            for (byte b : hash) {
-                sb.append(String.format(HEX_FORMAT, b));
-            }
-            return sb.toString();
+            return bytesToHex(hash);
         } catch (Exception e) {
             log.error("获取文件SHA3出错！", e);
         }
@@ -239,11 +232,7 @@ public class FileSignUtil {
             byte[] hash = new byte[digest.getDigestSize()];
             fis.close();
             digest.doFinal(hash, 0);
-            StringBuilder sb = new StringBuilder();
-            for (byte b : hash) {
-                sb.append(String.format(HEX_FORMAT, b));
-            }
-            return sb.toString();
+            return bytesToHex(hash);
         } catch (Exception e) {
             log.error("获取文件流SHA3出错！", e);
         }
@@ -251,32 +240,48 @@ public class FileSignUtil {
     }
 
     /**
-     * 判断文件是否传输完毕
+     * 计算文件的一部分md5
+     * 使用文件内容和文件大小一起计算
      *
-     * @param fileName
-     * @return
-     * @throws InterruptedException
+     * @param file 文件
+     * @return 部分md5
      */
-    public static boolean checkFileWritingOn(String fileName) throws InterruptedException {
-        long oldLen = 0;
-        long newLen = 0;
-        long count = 0;
-        File file = new File(fileName);
-        while (true) {
-            newLen = file.length();
-            if (newLen == 0) {
-                Thread.sleep(500);
-                count++;
-                if (count == 10) {
-                    return false;
+    public static String getMD5OfFilePart(File file) {
+        long offset = 0;
+        long length = 10 * 1024 * 1024;
+        String fileMd5 = "";
+        try {
+            MessageDigest md = MessageDigest.getInstance("MD5");
+            try (RandomAccessFile raf = new RandomAccessFile(file, "r")) {
+                byte[] buffer = new byte[1024];
+                int read;
+                long totalRead = 0;
+
+                raf.seek(offset);
+                while (totalRead < length && (read = raf.read(buffer)) != -1) {
+                    int toRead = (int) Math.min(read, length - totalRead);
+                    md.update(buffer, 0, toRead);
+                    totalRead += toRead;
                 }
-            } else if (((newLen - oldLen) > 0)) {
-                oldLen = newLen;
-                Thread.sleep(500);
-            } else {
-                return true;
             }
+            //md.update(String.valueOf(file.length()).getBytes(StandardCharsets.UTF_8));
+            fileMd5 = bytesToHex(md.digest());
+        } catch (Exception e) {
+            log.error(e.getMessage(), e);
         }
+        return fileMd5;
+    }
+
+    private static String bytesToHex(byte[] bytes) {
+        StringBuilder sb = new StringBuilder();
+        for (byte b : bytes) {
+            sb.append(String.format(HEX_FORMAT, b));
+        }
+        return sb.toString();
+    }
+
+    public static void main(String[] args) {
+        System.out.println(getMD5OfFilePart(new File("D:\\test\\file\\kkk.png")));
     }
 
 }

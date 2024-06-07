@@ -41,33 +41,33 @@ public class InitAuthority {
 
     private void initMenu() {
         //1-999 菜单
-        this.authorityService.initAuthority(1L, null, "系统管理", MENU, "GET", null, null, 1, "系统管理");
-        this.authorityService.initAuthority(2L, null, "数据字典", MENU, "GET", null, null, 2, "数据字典");
-        this.authorityService.initAuthority(3L, null, "文件对象", MENU, "GET", null, null, 3, "文件对象");
-        this.authorityService.initAuthority(4L, null, "代码生成器", MENU, "GET", null, null, 4, "代码生成器");
+        this.authorityService.initAuthority(1L, null, "系统管理", MENU, "GET", "/system", null, 1, "系统管理");
+        this.authorityService.initAuthority(2L, null, "数据字典", MENU, "GET", "/dictionary", null, 2, "数据字典");
+        this.authorityService.initAuthority(3L, null, "文件对象", MENU, "GET", "/file", null, 3, "文件对象");
+        this.authorityService.initAuthority(4L, null, "代码生成器", MENU, "GET", "/code-gen", null, 4, "代码生成器");
     }
 
     private void initPage() {
         //1000-9999 页面
-        this.authorityService.initAuthority(1000L, 1L, "用户管理", PAGE, "GET", null, null, 1, "用户管理");
-        this.authorityService.initAuthority(1001L, 1L, "角色管理", PAGE, "GET", null, null, 2, "角色管理");
-        this.authorityService.initAuthority(1002L, 1L, "用户组管理", PAGE, "GET", null, null, 3, "用户组管理");
-        this.authorityService.initAuthority(1003L, 1L, "资源权限管理", PAGE, "GET", null, null, 4, "资源权限管理");
-        this.authorityService.initAuthority(1004L, 1L, "用户角色管理", PAGE, "GET", null, null, 5, "用户角色管理");
-        this.authorityService.initAuthority(1005L, 1L, "用户组用户管理", PAGE, "GET", null, null, 6, "用户组用户管理");
-        this.authorityService.initAuthority(1006L, 1L, "角色资源管理", PAGE, "GET", null, null, 7, "角色资源管理");
-        this.authorityService.initAuthority(1007L, 1L, "系统日志", PAGE, "GET", null, null, 8, "系统日志");
-        this.authorityService.initAuthority(1008L, 1L, "登陆用户管理", PAGE, "GET", null, null, 8, "登陆用户管理");
-        this.authorityService.initAuthority(2000L, 2L, "数据字典类型管理", PAGE, "GET", null, null, 1, "数据字典类型管理");
-        this.authorityService.initAuthority(2001L, 2L, "数据字典数据管理", PAGE, "GET", null, null, 2, "数据字典数据管理");
-        this.authorityService.initAuthority(3000L, 3L, "文件对象", PAGE, "GET", null, null, 1, "文件对象");
-        this.authorityService.initAuthority(3001L, 3L, "文件对象关系", PAGE, "GET", null, null, 2, "文件对象关系");
-        this.authorityService.initAuthority(4000L, 4L, "代码生成器", PAGE, "GET", null, null, 8, "代码生成器");
+        this.authorityService.initAuthority(1000L, 1L, "用户管理", PAGE, "GET", "/user", null, 1, "用户管理");
+        this.authorityService.initAuthority(1001L, 1L, "角色管理", PAGE, "GET", "/role", null, 2, "角色管理");
+        this.authorityService.initAuthority(1002L, 1L, "用户组管理", PAGE, "GET", "/group", null, 3, "用户组管理");
+        this.authorityService.initAuthority(1003L, 1L, "资源权限管理", PAGE, "GET", "/authority", null, 4, "资源权限管理");
+        this.authorityService.initAuthority(1004L, 1L, "用户角色管理", PAGE, "GET", "/user-group", null, 5, "用户角色管理");
+        this.authorityService.initAuthority(1005L, 1L, "用户组用户管理", PAGE, "GET", "/group-user", null, 6, "用户组用户管理");
+        this.authorityService.initAuthority(1006L, 1L, "角色资源管理", PAGE, "GET", "/role-authority", null, 7, "角色资源管理");
+        this.authorityService.initAuthority(1007L, 1L, "系统日志", PAGE, "GET", "/sys-log", null, 8, "系统日志");
+        this.authorityService.initAuthority(1008L, 1L, "登陆用户管理", PAGE, "GET", "/login-user", null, 8, "登陆用户管理");
+        this.authorityService.initAuthority(2000L, 2L, "数据字典类型管理", PAGE, "GET", "/dictionary-type", null, 1, "数据字典类型管理");
+        this.authorityService.initAuthority(2001L, 2L, "数据字典数据管理", PAGE, "GET", "/dictionary-item", null, 2, "数据字典数据管理");
+        this.authorityService.initAuthority(3000L, 3L, "文件对象", PAGE, "GET", "/file-object", null, 1, "文件对象");
+        this.authorityService.initAuthority(3001L, 3L, "文件对象关系", PAGE, "GET", "/file-index", null, 2, "文件对象关系");
+        this.authorityService.initAuthority(4000L, 4L, "代码生成器", PAGE, "GET", "/code-gen", null, 8, "代码生成器");
     }
 
     private void initButton() {
         //1000000-9999999 按钮
-        
+
     }
 
 

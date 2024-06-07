@@ -2,6 +2,7 @@ package com.king.notice.impl;
 
 import com.king.notice.EmailService;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.io.FilenameUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.mail.SimpleMailMessage;
@@ -108,7 +109,7 @@ public class EmailSendImpl implements EmailService {
             helper.setText(content, true);
 
             FileSystemResource file = new FileSystemResource(new File(filePath));
-            String fileName = filePath.substring(filePath.lastIndexOf(File.separator));
+            String fileName = FilenameUtils.getName(filePath);
             helper.addAttachment(fileName, file);
             this.mailSender.send(message);
             //日志信息

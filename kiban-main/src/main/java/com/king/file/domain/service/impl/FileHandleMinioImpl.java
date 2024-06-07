@@ -6,10 +6,12 @@ import cn.hutool.core.io.IoUtil;
 import com.king.common.constants.BizConstant;
 import com.king.common.constants.RedisConstant;
 import com.king.common.exception.KibanException;
+import com.king.common.utils.FileSignUtil;
 import com.king.common.utils.RedisUtil;
+import com.king.file.domain.entity.FileObject;
+import com.king.file.domain.entity.FileSharding;
 import com.king.file.domain.service.IFileHandle;
 import com.king.file.dto.FileInfoDTO;
-import com.king.file.dto.FileStorageDTO;
 import com.king.file.dto.MinioServer;
 import com.king.file.dto.MulFileDownloadDTO;
 import com.king.file.utils.MinioMetricsUtil;
@@ -18,6 +20,7 @@ import io.minio.*;
 import io.minio.messages.DeleteError;
 import io.minio.messages.DeleteObject;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.io.input.AutoCloseInputStream;
 import org.apache.commons.lang3.StringUtils;
@@ -41,53 +44,28 @@ import java.util.zip.ZipOutputStream;
 import static com.king.common.constants.BizConstant.ZERO_STRING;
 import static com.king.common.constants.ComConstant.ZIP_SUFFIX;
 import static com.king.common.constants.DateConstant.DATE_FORMAT_YMDHMS_EMPTY;
+import static com.king.common.constants.RedisConstant.FILE_STORAGE_TYPE;
 
 
 /**
  * @author ZengL
  */
 @Service("fileHandleService")
-@ConditionalOnProperty(prefix = "fileStorage", name = "switch", havingValue = "minIO")
+@ConditionalOnProperty(prefix = "fileStorage", name = "switch", havingValue = "minio")
 @Slf4j
 public class FileHandleMinioImpl extends IFileHandle {
+    public static final String OCTET_STREAM = "application/octet-stream";
+    @Value("${fileStorage.minio.bucketName}")
+    private String bucketName;
+
     @Resource
     private MinioClient minioClient;
     @Resource
     private MinioMetricsUtil minioMetricsUtil;
-    @Value("${fileStorage.minio.bucketName}")
-    private String bucketName;
 
     public FileHandleMinioImpl() {
         log.error("minio启动");
     }
-
-    @Override
-    public void writeSharding(String path, InputStream inputStream, FileStorageDTO sysFileStorageDTO) {
-        try {
-            path = WonderFileUtil.formatPathLinux(path);
-            long start1 = System.currentTimeMillis();
-            //上传
-            this.minioClient.putObject(PutObjectArgs.builder()
-                    .bucket(this.bucketName)
-                    .object(path + "." + sysFileStorageDTO.getIndex() + BizConstant.FILE_TEMP_SUFFIX)
-                    //partSize若为-1,则让minio自行决定包的大小
-                    .stream(inputStream, sysFileStorageDTO.getChunkSize(), -1)
-                    .contentType(sysFileStorageDTO.getContentType())
-                    .build()
-            );//临时文件
-
-
-            long start2 = System.currentTimeMillis();
-            log.info("上传[{}]耗时:[{}]", sysFileStorageDTO.getIndex(), DateUtil.formatBetween(start2 - start1));
-        } catch (Exception e) {
-
-            log.error("错误[{}]", e.getMessage(), e);
-            throw new KibanException("minio 写入文件异常");
-        } finally {
-            IoUtil.close(inputStream);
-        }
-    }
-
 
     @Override
     public void write(String path, InputStream inputStream) {
@@ -98,7 +76,7 @@ public class FileHandleMinioImpl extends IFileHandle {
             this.minioClient.putObject(PutObjectArgs.builder()
                     .bucket(this.bucketName)
                     .object(path)
-                    .contentType("application/octet-stream")
+                    .contentType(OCTET_STREAM)
                     .stream(new AutoCloseInputStream(inputStream), objectSize, -1)
                     .build()
             );
@@ -146,24 +124,20 @@ public class FileHandleMinioImpl extends IFileHandle {
     }
 
     @Override
-    public void merge(String path, int shardingSize) {
+    public void merge(List<FileSharding> fileShardingList) {
         try {
+            String path = this.getFileStoreName(fileShardingList.get(0).getFeatureMd5());
             //1.合并
             path = WonderFileUtil.formatPathLinux(path);
-
             long start2 = System.currentTimeMillis();
             List<ComposeSource> sources = new ArrayList<>();
-            List<DeleteObject> removeObj = new ArrayList<>();
-            log.info("开始合并");
-            for (int i = 1; i <= shardingSize; i++) {
+            for (FileSharding fileSharding : fileShardingList) {
                 ComposeSource source = ComposeSource.builder()
                         .bucket(this.bucketName)
-                        .object(path + "." + i + BizConstant.FILE_TEMP_SUFFIX)
+                        .object(fileSharding.getFilePath())
                         .build();
                 sources.add(source);
-                removeObj.add(new DeleteObject(path + "." + i + BizConstant.FILE_TEMP_SUFFIX));
             }
-            //合并
             ComposeObjectArgs composeObjectArgs = ComposeObjectArgs.builder()
                     .bucket(this.bucketName)
                     .object(path)
@@ -172,16 +146,6 @@ public class FileHandleMinioImpl extends IFileHandle {
             this.minioClient.composeObject(composeObjectArgs);
             long start3 = System.currentTimeMillis();
             log.info("合并耗时:[{}]", DateUtil.formatBetween(start3 - start2));
-            //2.删除 分片
-            Iterable<Result<DeleteError>> results = this.minioClient.removeObjects(RemoveObjectsArgs.builder().bucket(this.bucketName).objects(removeObj).build());
-            for (Result<DeleteError> result : results) {
-                DeleteError deleteError = result.get();
-                if (deleteError != null) {
-                    log.info("删除耗时:[{}],[{}]", deleteError.objectName(), deleteError.message());
-                }
-            }
-            long start4 = System.currentTimeMillis();
-            log.info("删除耗时:[{}]", DateUtil.formatBetween(start4 - start3));
         } catch (Exception e) {
             log.error("minio合并异常:[{}]", e.getMessage());
             throw new KibanException("minio 合并异常");
@@ -296,6 +260,26 @@ public class FileHandleMinioImpl extends IFileHandle {
             log.error("获取磁盘总容量大小失败：", e);
             return 0;
         }
+    }
+
+    @Override
+    public FileObject getFileObject(String featureMd5) {
+        FileObject fileObject = new FileObject();
+        String fileStoreName = this.getFileStoreName(featureMd5);
+        try {
+            InputStream inputStream = this.minioClient.getObject(GetObjectArgs.builder().bucket(this.bucketName).object(fileStoreName).build());
+            String fileSign = FileSignUtil.getFileSign(inputStream);
+            String name = FilenameUtils.getName(fileStoreName);
+            fileObject.setFileMd5(fileSign);
+            fileObject.setFeatureMd5(featureMd5);
+            fileObject.setFilePath(fileStoreName);
+            fileObject.setFileName(name);
+            fileObject.setSize((long) inputStream.available());
+            fileObject.setStorageType(Integer.parseInt(RedisUtil.get(FILE_STORAGE_TYPE)));
+        } catch (Exception e) {
+            log.error(e.getMessage(), e);
+        }
+        return fileObject;
     }
 
     private String getPath(String path) {

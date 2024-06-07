@@ -44,8 +44,8 @@ public class FileObjectController {
 
     @ApiOperation("文件对象-上传")
     @PostMapping("upload")
-    public Result<FileObjectVO> upload(MultipartFile file, String featureMd5) {
-        FileObject model = this.fileObjectService.upload(file, featureMd5);
+    public Result<FileObjectVO> upload(String featureMd5, MultipartFile file) {
+        FileObject model = this.fileObjectService.upload(featureMd5, file);
         return Result.build(this.fileObjectConverter.toVO(model));
     }
 
@@ -57,7 +57,7 @@ public class FileObjectController {
 
     @ApiOperation("文件对象-下载")
     @PostMapping("download")
-    public void download(FileInfoDTO fileInfoDTO, HttpServletResponse response) {
+    public void download(@RequestBody FileInfoDTO fileInfoDTO, HttpServletResponse response) {
         this.fileObjectService.download(fileInfoDTO, response);
     }
 
