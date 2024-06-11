@@ -25,6 +25,7 @@ import org.apache.commons.io.IOUtils;
 import org.apache.commons.io.input.AutoCloseInputStream;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 import org.springframework.web.util.UriUtils;
 
@@ -49,8 +50,9 @@ import static com.king.common.constants.RedisConstant.FILE_STORAGE_TYPE;
  * @author ZengL
  */
 @Slf4j
+@Service
 public class FileHandleMinioImpl extends IFileStorageHandle {
-    
+
     public static final String OCTET_STREAM = "application/octet-stream";
     @Value("${fileStorage.minio.bucketName}")
     private String bucketName;

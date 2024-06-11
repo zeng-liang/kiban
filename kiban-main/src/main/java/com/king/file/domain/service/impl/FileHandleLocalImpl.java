@@ -14,6 +14,7 @@ import com.king.file.utils.WonderFileUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.stereotype.Service;
 import org.springframework.web.util.UriUtils;
 
 import javax.servlet.http.HttpServletResponse;
@@ -33,6 +34,7 @@ import static com.king.common.constants.DateConstant.DATE_FORMAT_YMDHMS_EMPTY;
  * @author ZengL
  */
 @Slf4j
+@Service
 public class FileHandleLocalImpl extends IFileStorageHandle {
 
     @Override

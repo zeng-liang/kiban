@@ -6,7 +6,6 @@ import io.minio.MakeBucketArgs;
 import io.minio.MinioClient;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -15,7 +14,6 @@ import org.springframework.context.annotation.Configuration;
  */
 @Configuration
 @Slf4j
-@ConditionalOnProperty(prefix = "fileStorage", name = "switch", havingValue = "minio")
 public class MinioClientConfig {
 
     @Value("${fileStorage.minio.endpoint}")
