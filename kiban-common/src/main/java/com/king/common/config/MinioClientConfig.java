@@ -1,4 +1,4 @@
-package com.king.file.config;
+package com.king.common.config;
 
 import com.king.common.exception.KibanException;
 import io.minio.BucketExistsArgs;
@@ -48,4 +48,3 @@ public class MinioClientConfig {
         return minioClient;
     }
 }
-

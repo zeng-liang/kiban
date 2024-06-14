@@ -9,7 +9,7 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:3306/kiban?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=Asia/Shanghai
     username: root
-    password: root
+    password: ENC(E26C416B96708642722ECEA47CF8E1E1)
     continue-on-error: true
     schema: classpath:sql/king-kiban-schema.sql
   #    data: classpath:sql/king-kiban-data.sql
@@ -27,7 +27,7 @@ spring:
     #发送邮件的邮箱地址：改成自己的邮箱
     username: zlmsgmail@163.com
     #发送短信后它给你的授权码 填写到这里
-    password: RPAJYIUKGBIOOOCM
+    password: ENC(DFCCAFBFB7659040568E9882D826A7627514D2FC23FC7A196470FCFA48F51A91)
     #发送人，与发件邮箱一致
     from: zlmsgmail@163.com
 
@@ -101,8 +101,3 @@ auth:
 #是否启用swagger
 swagger: true
 
-flowable:
-  #关闭定时任务JOB
-  async-executor-activate: false
-  #  将databaseSchemaUpdate设置为true。当Flowable发现库与数据库表结构不一致时，会自动将数据库表结构升级至新版本。
-  database-schema-update: true
