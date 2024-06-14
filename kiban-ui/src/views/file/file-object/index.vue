@@ -7,7 +7,7 @@
     :on-error="handleError"
     :auto-upload="true"
   >
-    <el-button size="small" type="primary">点击上传</el-button>
+    <el-button type="primary">上传<i class="el-icon-upload el-icon--right"></i></el-button>
   </el-upload>
 </template>
 

@@ -3,7 +3,7 @@
     <el-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form" auto-complete="on" label-position="left">
 
       <div class="title-container">
-        <h3 class="title">欢迎访问KIBAN</h3>
+        <h3 class="title">欢迎访问 {{ systemName }}</h3>
       </div>
 
       <el-form-item prop="username">
@@ -87,6 +87,7 @@ export default {
       },
       captchaSrc: '',
       showCaptcha: false,
+      systemName: 'kiban',
       loginRules: {
         username: [{ required: true, trigger: 'blur', validator: validateUsername }],
         password: [{ required: true, trigger: 'blur', validator: validatePassword }]
@@ -106,7 +107,9 @@ export default {
   },
   mounted() {
     this.getSysInfo()
-    this.getCaptcha()
+    if (this.showCaptcha) {
+      this.getCaptcha()
+    }
   },
   methods: {
     getCaptcha() {
@@ -122,6 +125,7 @@ export default {
     getSysInfo() {
       this.$store.dispatch('user/getSysInfo').then(response => {
         this.showCaptcha = response.showCaptcha
+        this.systemName = response.systemName
       }).catch(() => {
         this.loading = false
       })

@@ -19,4 +19,7 @@ public class SysInfoVO {
 
     @ApiModelProperty("是否展示验证码")
     private Boolean showCaptcha;
+
+    @ApiModelProperty("系统名称")
+    private String systemName = "dadad ";
 }

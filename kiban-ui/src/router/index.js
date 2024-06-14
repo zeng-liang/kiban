@@ -185,9 +185,8 @@ export const asyncRoutes = [
     path: '/file',
     component: Layout,
     redirect: '/file/object',
-    name: 'File',
     meta: {
-      title: 'File',
+      title: '文件管理',
       icon: 'file',
       url: 'MENU/file'
     },
@@ -195,9 +194,8 @@ export const asyncRoutes = [
       {
         path: 'file-object',
         component: () => import('@/views/file/file-object/index'),
-        name: 'FileObject',
         meta: {
-          title: 'FileObject',
+          title: '文件对象',
           url: 'PAGE/file-object'
         }
       },
@@ -205,7 +203,7 @@ export const asyncRoutes = [
         path: 'file-index',
         component: () => import('@/views/file/file-index/index'),
         meta: {
-          title: 'FileIndex',
+          title: '文件关系',
           url: 'PAGE/file-index'
         }
       }

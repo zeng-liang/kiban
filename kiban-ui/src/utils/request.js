@@ -1,19 +1,22 @@
 import axios from 'axios'
-import { MessageBox, Message } from 'element-ui'
+import {Message, MessageBox} from 'element-ui'
 import store from '@/store'
-import { getToken } from '@/utils/auth'
+import {getToken} from '@/utils/auth'
 
-// create an axios instance
+// 登陆失效等相关的错误列表
+const errorList = [10001001, 10001002, 10001003, 10001004, 10001005, 10001006, 10001007, 10001008, 10001009, 10001010, 10001011, 10001012, 10001013, 10001014]
+const successCode = 10000000
+// 创建axios实例
 const service = axios.create({
   baseURL: process.env.VUE_APP_BASE_API, // url = base url + request url
   // withCredentials: true, // send cookies when cross-domain requests
   timeout: 5000 // request timeout
 })
 
-// request interceptor
+// 请求拦截器
 service.interceptors.request.use(
   config => {
-    // do something before request is sent
+    // 在发送请求之前做某事
 
     if (store.getters.token) {
       // let each request carry token
@@ -24,7 +27,7 @@ service.interceptors.request.use(
     return config
   },
   error => {
-    // do something with request error
+    // 做一些请求错误
     console.log(error) // for debug
     return Promise.reject(error)
   }
@@ -33,32 +36,31 @@ service.interceptors.request.use(
 // response interceptor
 service.interceptors.response.use(
   /**
-   * If you want to get http information such as headers or status
-   * Please return  response => response
-  */
+   * 如果你想获得http信息，如标题或状态
+   * 请返回响应 => 响应
+   */
 
   /**
-   * Determine the request status by custom code
-   * Here is just an example
-   * You can also judge the status by HTTP Status Code
+   * 通过自定义代码确定请求状态
+   * 这里只是一个例子
+   * 您也可以通过HTTP状态码判断状态
    */
   response => {
     const res = response.data
 
-    // if the custom code is not 20000, it is judged as an error.
-    if (res.code !== 10000000) {
+    // 如果自定义代码未10000000，则判断为错误。
+    if (res.code !== successCode) {
       Message({
-        message: res.message || 'Error',
+        message: res.message || '请求错误',
         type: 'error',
         duration: 5 * 1000
       })
 
-      // 50008: Illegal token; 50012: Other clients logged in; 50014: Token expired;
-      if (res.code === 50008 || res.code === 50012 || res.code === 50014) {
+      if (errorList.includes(res.code)) {
         // to re-login
-        MessageBox.confirm('You have been logged out, you can cancel to stay on this page, or log in again', 'Confirm logout', {
-          confirmButtonText: 'Re-Login',
-          cancelButtonText: 'Cancel',
+        MessageBox.confirm('登陆已经失效，请确认留在此页还是重新登陆', '登陆失效', {
+          confirmButtonText: '重新登陆',
+          cancelButtonText: '留在此页',
           type: 'warning'
         }).then(() => {
           store.dispatch('user/resetToken').then(() => {
@@ -66,7 +68,7 @@ service.interceptors.response.use(
           })
         })
       }
-      return Promise.reject(new Error(res.message || 'Error'))
+      return Promise.reject(new Error(res.message || '请求错误'))
     } else {
       return res
     }

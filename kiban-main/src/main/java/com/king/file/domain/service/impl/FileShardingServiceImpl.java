@@ -127,6 +127,7 @@ public class FileShardingServiceImpl extends ServiceImpl<FileShardingMapper, Fil
     public List<FileSharding> getByFeatureMd5(String featureMd5) {
         LambdaQueryWrapper<FileSharding> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(FileSharding::getFeatureMd5, featureMd5);
+        queryWrapper.orderByAsc(FileSharding::getChunk);
         return this.list(queryWrapper);
     }
 

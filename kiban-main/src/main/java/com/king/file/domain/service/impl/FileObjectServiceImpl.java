@@ -17,6 +17,7 @@ import com.king.file.dto.FileInfoDTO;
 import com.king.file.dto.MulFileDownloadDTO;
 import com.king.file.dto.page.FileObjectPageCondition;
 import org.apache.commons.io.FilenameUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -44,6 +45,9 @@ public class FileObjectServiceImpl extends ServiceImpl<FileObjectMapper, FileObj
     public Page<FileObject> page(FileObjectPageCondition condition) {
         Page<FileObject> page = new Page<>(condition.getPageNum(), condition.getPageSize());
         LambdaQueryWrapper<FileObject> queryWrapper = new LambdaQueryWrapper<>();
+        if (StringUtils.isNotBlank(condition.getFileName())) {
+            queryWrapper.like(FileObject::getFileName, condition.getFileName());
+        }
         PageUtilPlus.setOrderOne(queryWrapper, condition.getField(), SortEnum.DESC.getValue().equalsIgnoreCase(condition.getOrder()), FileObject.class);
         queryWrapper.eq(FileObject::getDelFlag, DataStatusEnum.NO_DELETE_FLAG.getValue());
         return this.baseMapper.selectPage(page, queryWrapper);
