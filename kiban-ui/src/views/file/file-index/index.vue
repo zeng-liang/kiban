@@ -65,7 +65,7 @@
       v-show="total>0"
       :total="total"
       :page.sync="listQuery.pageNum"
-      :limit.sync="listQuery.pageNum"
+      :limit.sync="listQuery.pageSize"
       prev-text="上一页"
       next-text="下一页"
       @pagination="getList"/>
