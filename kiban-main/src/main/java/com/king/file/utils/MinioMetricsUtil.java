@@ -27,15 +27,15 @@ import java.util.concurrent.TimeUnit;
 @Component
 public class MinioMetricsUtil {
 
-    @Value("${fileStorage.minio.console}")
+    @Value("${s3.console}")
     private String console;
-    @Value("${fileStorage.minio.accessKey}")
+    @Value("${s3.accessKey}")
     private String accessKey;
-    @Value("${fileStorage.minio.secretKey}")
+    @Value("${s3.secretKey}")
     private String secretKey;
-    @Value("${fileStorage.minio.loginUrl}")
+    @Value("${s3.loginUrl}")
     private String loginUrl;
-    @Value("${fileStorage.minio.metricsUrl}")
+    @Value("${s3.metricsUrl}")
     private String metricsUrl;
 
 

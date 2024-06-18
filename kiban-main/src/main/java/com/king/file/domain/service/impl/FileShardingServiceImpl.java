@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
-import static com.king.common.constants.RedisConstant.FILE_STORAGE_TYPE;
+import static com.king.common.constants.RedisConstant.FILE_STORE_TYPE;
 
 /**
  * 文件分片服务实现类
@@ -60,7 +60,7 @@ public class FileShardingServiceImpl extends ServiceImpl<FileShardingMapper, Fil
         String tmpStoreName = this.fileHandle.getTmpStoreName(featureMd5, fileMd5);
         long fileSize = file.getSize();
 
-        FileSharding fileSharding = new FileSharding(chunk, chunks, start, fileMd5, featureMd5, tmpStoreName, fileSize, Integer.parseInt(RedisUtil.get(FILE_STORAGE_TYPE)));
+        FileSharding fileSharding = new FileSharding(chunk, chunks, start, fileMd5, featureMd5, tmpStoreName, fileSize, Integer.parseInt(RedisUtil.get(FILE_STORE_TYPE)));
         FileSharding byParam = this.getByParam(fileSharding);
         if (ObjectUtil.isNotEmpty(byParam)) {
             shardingUploadVO.setUploadResult(true);

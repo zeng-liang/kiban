@@ -13,7 +13,7 @@ spring:
     continue-on-error: true
     schema: classpath:sql/king-kiban-schema.sql
   #    data: classpath:sql/king-kiban-data.sql
-  # 配置文件上传大小限制（minio文件上传）
+  # 配置文件上传大小限制（云存储s3文件上传）
   servlet:
     multipart:
       max-file-size: -1
@@ -35,17 +35,16 @@ logging:
   level:
     com.king: error
 
-fileStorage:
-  minio:
-    endpoint: http://39.99.32.246:9000
-    console: http://39.99.32.246:9001
-    accessKey: zlmrking
-    secretKey: ENC(97D50D30BF596259B3A125D29FB63434)
-    bucketName: classification-file-path
-    #  登录认证 url
-    loginUrl: /api/v1/login
-    #  minio 基础监控信息 url
-    metricsUrl: /api/v1/admin/info
+s3:
+  endpoint: http://39.99.32.246:9000
+  console: http://39.99.32.246:9001
+  accessKey: zlmrking
+  secretKey: ENC(97D50D30BF596259B3A125D29FB63434)
+  bucketName: classification-file-path
+  #  登录认证 url
+  loginUrl: /api/v1/login
+  #  minio 基础监控信息 url
+  metricsUrl: /api/v1/admin/info
 
 ############## xxl_job ###################
 ### xxl-job admin address list, such as "http://address" or "http://address01,http://address02"

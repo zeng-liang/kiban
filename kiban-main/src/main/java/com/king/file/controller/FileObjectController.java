@@ -87,6 +87,12 @@ public class FileObjectController {
         return Result.build(this.fileObjectConverter.toVO(model));
     }
 
+    @ApiOperation("文件对象-查询")
+    @GetMapping("init-desk-size")
+    public Result<Integer> initDeskSize() {
+        return Result.build(this.fileObjectService.initDeskSize());
+    }
+
     @ApiOperation("文件对象-分页查询")
     @PostMapping("page")
     public Result<PageResult<FileObjectVO>> findPage(@Valid @RequestBody FileObjectPageCondition condition) {

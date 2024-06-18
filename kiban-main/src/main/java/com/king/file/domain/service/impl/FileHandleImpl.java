@@ -16,7 +16,7 @@ import java.io.InputStream;
 import java.util.List;
 
 import static com.king.common.constants.BizConstant.FILE_LOCAL_STORE_TYPE;
-import static com.king.common.constants.BizConstant.FILE_MINIO_STORE_TYPE;
+import static com.king.common.constants.BizConstant.FILE_S3_STORE_TYPE;
 import static com.king.common.constants.RedisConstant.FILE_STORE_TYPE;
 
 /**
@@ -31,8 +31,8 @@ public class FileHandleImpl implements IFileHandle {
         String storageKey = RedisUtil.get(FILE_STORE_TYPE);
         if (StringUtils.isNotBlank(storageKey) && FILE_LOCAL_STORE_TYPE.equals(storageKey)) {
             return SpringContextHolder.getBean(FileHandleLocalImpl.class);
-        } else if (StringUtils.isNotBlank(storageKey) && FILE_MINIO_STORE_TYPE.equals(storageKey)) {
-            return SpringContextHolder.getBean(FileHandleMinioImpl.class);
+        } else if (StringUtils.isNotBlank(storageKey) && FILE_S3_STORE_TYPE.equals(storageKey)) {
+            return SpringContextHolder.getBean(FileHandleS3Impl.class);
         } else {
             return SpringContextHolder.getBean(FileHandleLocalImpl.class);
         }

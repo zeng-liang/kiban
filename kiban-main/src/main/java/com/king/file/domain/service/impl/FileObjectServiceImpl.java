@@ -26,7 +26,7 @@ import javax.servlet.http.HttpServletResponse;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static com.king.common.constants.RedisConstant.FILE_STORAGE_TYPE;
+import static com.king.common.constants.RedisConstant.FILE_STORE_TYPE;
 
 /**
  * 文件对象服务实现类
@@ -76,7 +76,7 @@ public class FileObjectServiceImpl extends ServiceImpl<FileObjectMapper, FileObj
         model.setFilePath(fileStoreName);
         model.setSize(file.getSize());
         model.setFeatureMd5(featureMd5);
-        model.setStorageType(Integer.parseInt(RedisUtil.get(FILE_STORAGE_TYPE)));
+        model.setStorageType(Integer.parseInt(RedisUtil.get(FILE_STORE_TYPE)));
         this.save(model);
         return model;
     }
@@ -143,8 +143,13 @@ public class FileObjectServiceImpl extends ServiceImpl<FileObjectMapper, FileObj
         fileObject.setFilePath(fileStoreName);
         fileObject.setFileName(name);
         fileObject.setSize(length);
-        fileObject.setStorageType(Integer.parseInt(RedisUtil.get(FILE_STORAGE_TYPE)));
+        fileObject.setStorageType(Integer.parseInt(RedisUtil.get(FILE_STORE_TYPE)));
         this.save(fileObject);
+    }
+
+    @Override
+    public Integer initDeskSize() {
+        return this.fileHandle.initDeskSize();
     }
 
 }

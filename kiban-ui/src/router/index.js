@@ -124,44 +124,6 @@ export const asyncRoutes = [
               url: 'MENU/system/menu1-1'
             }
           },
-          {
-            path: 'menu1-2',
-            component: () => import('@/views/nested/menu1/menu1-2'),
-            name: 'Menu1-2',
-            meta: {
-              title: 'Menu1-2',
-              url: 'MENU/system/menu1-2'
-            },
-            children: [
-              {
-                path: 'menu1-2-1',
-                component: () => import('@/views/nested/menu1/menu1-2/menu1-2-1'),
-                name: 'Menu1-2-1',
-                meta: {
-                  title: 'Menu1-2-1',
-                  url: 'MENU/system/menu1-2-1'
-                }
-              },
-              {
-                path: 'menu1-2-2',
-                component: () => import('@/views/nested/menu1/menu1-2/menu1-2-2'),
-                name: 'Menu1-2-2',
-                meta: {
-                  title: 'Menu1-2-2',
-                  url: 'MENU/system'
-                }
-              }
-            ]
-          },
-          {
-            path: 'menu1-3',
-            component: () => import('@/views/nested/menu1/menu1-3'),
-            name: 'Menu1-3',
-            meta: {
-              title: 'Menu1-3',
-              url: 'MENU/system'
-            }
-          }
         ]
       },
       {
@@ -172,14 +134,6 @@ export const asyncRoutes = [
           url: 'MENU/system'
         }
       },
-      {
-        path: 'menu3',
-        component: () => import('@/views/nested/menu2/index'),
-        meta: {
-          title: 'menu3',
-          url: 'MENU/system'
-        }
-      }
     ]
   }, {
     path: '/file',

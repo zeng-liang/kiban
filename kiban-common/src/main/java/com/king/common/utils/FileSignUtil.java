@@ -6,13 +6,12 @@ import com.google.common.io.Files;
 import com.king.common.constants.BizConstant;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
-import org.bouncycastle.crypto.digests.SHA3Digest;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.*;
 import java.security.MessageDigest;
 
-import static com.king.common.constants.RedisConstant.FILE_STORAGE_TYPE;
+import static com.king.common.constants.RedisConstant.FILE_SIGN_TYPE;
 
 
 /**
@@ -57,7 +56,7 @@ public class FileSignUtil {
             log.warn("获取文件不存在！");
             return "";
         }
-        if (BizConstant.SHA3_ALGORITHM.equals(RedisUtil.get(FILE_STORAGE_TYPE))) {
+        if (BizConstant.SHA3_ALGORITHM.equals(RedisUtil.get(FILE_SIGN_TYPE))) {
             try {
                 return getSha3ByFileStream(file.getInputStream());
             } catch (IOException e) {
@@ -132,7 +131,7 @@ public class FileSignUtil {
                 log.warn("获取文件路径不存在！，当前文件：{}", path);
                 return "";
             }
-            if (BizConstant.SHA3_ALGORITHM.equals(RedisUtil.get(FILE_STORAGE_TYPE))) {
+            if (BizConstant.SHA3_ALGORITHM.equals(RedisUtil.get(FILE_SIGN_TYPE))) {
                 md5 = getSha3ByFile(file);
             } else {
                 md5 = getMd5ByFile(new File(path));
@@ -152,7 +151,7 @@ public class FileSignUtil {
     public static String getFileSign(InputStream inputStream) {
         String md5 = "";
         try {
-            if (BizConstant.SHA3_ALGORITHM.equals(RedisUtil.get(FILE_STORAGE_TYPE))) {
+            if (BizConstant.SHA3_ALGORITHM.equals(RedisUtil.get(FILE_SIGN_TYPE))) {
                 md5 = getSha3ByFileStream(inputStream);
             } else {
                 md5 = getMd5ByFileStream(inputStream);
@@ -196,17 +195,14 @@ public class FileSignUtil {
      */
     private static String getSha3ByFile(File file) {
         try {
-            SHA3Digest digest = new SHA3Digest(256);
+            MessageDigest digest = MessageDigest.getInstance("SHA3-256");
             FileInputStream fis = new FileInputStream(file);
-            byte[] buffer = new byte[BUFFER_SIZE];
-            int bytesRead;
-
-            while ((bytesRead = fis.read(buffer)) != -1) {
-                digest.update(buffer, 0, bytesRead);
+            byte[] buffer = new byte[1024];
+            int read = 0;
+            while ((read = fis.read(buffer)) != -1) {
+                digest.update(buffer, 0, read);
             }
-            byte[] hash = new byte[digest.getDigestSize()];
-            fis.close();
-            digest.doFinal(hash, 0);
+            byte[] hash = digest.digest();
             return bytesToHex(hash);
         } catch (Exception e) {
             log.error("获取文件SHA3出错！", e);
@@ -222,16 +218,13 @@ public class FileSignUtil {
      */
     private static String getSha3ByFileStream(InputStream fis) {
         try {
-            SHA3Digest digest = new SHA3Digest(256);
-            byte[] buffer = new byte[BUFFER_SIZE];
-            int bytesRead;
-
-            while ((bytesRead = fis.read(buffer)) != -1) {
-                digest.update(buffer, 0, bytesRead);
+            MessageDigest digest = MessageDigest.getInstance("SHA3-256");
+            byte[] buffer = new byte[1024];
+            int read = 0;
+            while ((read = fis.read(buffer)) != -1) {
+                digest.update(buffer, 0, read);
             }
-            byte[] hash = new byte[digest.getDigestSize()];
-            fis.close();
-            digest.doFinal(hash, 0);
+            byte[] hash = digest.digest();
             return bytesToHex(hash);
         } catch (Exception e) {
             log.error("获取文件流SHA3出错！", e);

@@ -48,7 +48,7 @@ public class FileObject extends MybatisBaseEntity {
     @JsonSerialize(using = ToStringSerializer.class)
     private Long size;
 
-    @ApiModelProperty("文件存储类型 1本地 2minio")
+    @ApiModelProperty("文件存储类型 1本地 2云存储s3")
     @TableField("storage_type")
     private Integer storageType;
 }

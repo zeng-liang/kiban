@@ -41,7 +41,7 @@ public class BizConstant {
      * 文件存储方式
      */
     public static final String FILE_LOCAL_STORE_TYPE = "1";
-    public static final String FILE_MINIO_STORE_TYPE = "2";
+    public static final String FILE_S3_STORE_TYPE = "2";
 
     /**
      * 临时文件后缀

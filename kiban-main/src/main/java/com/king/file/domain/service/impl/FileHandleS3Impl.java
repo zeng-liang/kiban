@@ -3,6 +3,12 @@ package com.king.file.domain.service.impl;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.io.IoUtil;
+import com.amazonaws.services.s3.AmazonS3;
+import com.amazonaws.services.s3.model.DeleteObjectsRequest;
+import com.amazonaws.services.s3.model.DeleteObjectsResult;
+import com.amazonaws.services.s3.model.ObjectMetadata;
+import com.amazonaws.services.s3.model.S3Object;
+import com.king.common.config.S3Properties;
 import com.king.common.constants.BizConstant;
 import com.king.common.constants.RedisConstant;
 import com.king.common.exception.KibanException;
@@ -16,34 +22,27 @@ import com.king.file.dto.MinioServer;
 import com.king.file.dto.MulFileDownloadDTO;
 import com.king.file.utils.MinioMetricsUtil;
 import com.king.file.utils.WonderFileUtil;
-import io.minio.*;
-import io.minio.messages.DeleteError;
-import io.minio.messages.DeleteObject;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.io.IOUtils;
-import org.apache.commons.io.input.AutoCloseInputStream;
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.stereotype.Service;
-import org.springframework.util.CollectionUtils;
 import org.springframework.web.util.UriUtils;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletResponse;
-import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.Arrays;
+import java.io.*;
 import java.util.Date;
 import java.util.List;
-import java.util.stream.Collectors;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
 import static com.king.common.constants.BizConstant.ZERO_STRING;
 import static com.king.common.constants.ComConstant.ZIP_SUFFIX;
 import static com.king.common.constants.DateConstant.DATE_FORMAT_YMDHMS_EMPTY;
-import static com.king.common.constants.RedisConstant.FILE_STORAGE_TYPE;
+import static com.king.common.constants.RedisConstant.FILE_STORE_TYPE;
 
 
 /**
@@ -51,33 +50,32 @@ import static com.king.common.constants.RedisConstant.FILE_STORAGE_TYPE;
  */
 @Slf4j
 @Service
-public class FileHandleMinioImpl extends IFileStorageHandle {
+@ConditionalOnClass(S3Properties.class)
+public class FileHandleS3Impl extends IFileStorageHandle {
 
     public static final String OCTET_STREAM = "application/octet-stream";
-    @Value("${fileStorage.minio.bucketName}")
-    private String bucketName;
 
     @Resource
-    private MinioClient minioClient;
-    @Resource
     private MinioMetricsUtil minioMetricsUtil;
+    @Resource
+    private S3Properties s3Properties;
+    @Resource
+    private AmazonS3 amazonS3;
 
     @Override
     public void write(String path, InputStream inputStream) {
         try {
             path = WonderFileUtil.formatPathLinux(path);
-            int objectSize = inputStream.available();
-            //上传
-            this.minioClient.putObject(PutObjectArgs.builder()
-                    .bucket(this.bucketName)
-                    .object(path)
-                    .contentType(OCTET_STREAM)
-                    .stream(new AutoCloseInputStream(inputStream), objectSize, -1)
-                    .build()
-            );
+            ObjectMetadata objectMetadata = new ObjectMetadata();
+            objectMetadata.setContentLength(inputStream.available());
+            objectMetadata.setContentType(OCTET_STREAM);
+            byte[] bytes = IOUtils.toByteArray(inputStream);
+            ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bytes);
+            // 上传
+            this.amazonS3.putObject(this.s3Properties.getBucketName(), path, byteArrayInputStream, objectMetadata);
         } catch (Exception e) {
             log.error("错误[{}]", e.getMessage());
-            throw new KibanException("minio 写入文件异常");
+            throw new KibanException("云存储s3 写入文件异常");
         } finally {
             IoUtil.close(inputStream);
         }
@@ -86,10 +84,9 @@ public class FileHandleMinioImpl extends IFileStorageHandle {
     @Override
     public InputStream getInputStream(String path) {
         path = WonderFileUtil.formatPathLinux(path);
-        path = this.getPath(path);
         try {
-            GetObjectArgs.Builder builder = GetObjectArgs.builder().bucket(this.bucketName).object(path);
-            return this.minioClient.getObject(builder.build());
+            S3Object object = this.amazonS3.getObject(this.s3Properties.getBucketName(), path);
+            return object.getObjectContent();
         } catch (Exception e) {
             throw new KibanException("获取流失败");
         }
@@ -104,47 +101,56 @@ public class FileHandleMinioImpl extends IFileStorageHandle {
 
     @Override
     public void deleteFile(String... paths) {
-        List<String> objects = Arrays.asList(paths);
-        List<DeleteObject> dos = objects.stream().map(DeleteObject::new).collect(Collectors.toList());
-        Iterable<Result<DeleteError>> results = this.minioClient.removeObjects(RemoveObjectsArgs.builder().bucket(this.bucketName).objects(dos).build());
-        for (Result<DeleteError> result : results) {
-            DeleteError error = null;
+        DeleteObjectsRequest dor = new DeleteObjectsRequest(this.s3Properties.getBucketName())
+                .withKeys(paths);
+        DeleteObjectsResult deleteObjectsResult = this.amazonS3.deleteObjects(dor);
+        List<DeleteObjectsResult.DeletedObject> deletedObjects = deleteObjectsResult.getDeletedObjects();
+        for (DeleteObjectsResult.DeletedObject result : deletedObjects) {
             try {
-                error = result.get();
+                result.getKey();
             } catch (Exception e) {
                 log.error(e.getMessage(), e);
             }
-            System.out.println("Error in deleting object " + error.objectName() + "; " + error.message());
+            System.out.println("Error in deleting object " + result.getKey() + "; " + result.getVersionId());
         }
     }
 
     @Override
     public void merge(List<FileSharding> fileShardingList) {
-        try {
-            String path = this.getFileStoreName(fileShardingList.get(0).getFeatureMd5());
-            //1.合并
-            path = WonderFileUtil.formatPathLinux(path);
-            long start2 = System.currentTimeMillis();
-            List<ComposeSource> sources = new ArrayList<>();
-            for (FileSharding fileSharding : fileShardingList) {
-                ComposeSource source = ComposeSource.builder()
-                        .bucket(this.bucketName)
-                        .object(fileSharding.getFilePath())
-                        .build();
-                sources.add(source);
+        long start2 = System.currentTimeMillis();
+        //合并
+        RandomAccessFile randomAccessFile = null;
+        String path = this.getFileStoreName(fileShardingList.get(0).getFeatureMd5());
+        path = WonderFileUtil.formatPath(path);
+        for (FileSharding fileSharding : fileShardingList) {
+            InputStream inputStream = this.getInputStream(fileSharding.getFilePath());
+            try {
+                //创建父路径
+                FileUtil.mkParentDirs(path);
+                randomAccessFile = new RandomAccessFile(path, "rw");
+                //1M缓冲区
+                byte[] chars = new byte[1024 * 1024];
+                randomAccessFile.seek(fileSharding.getPosition());
+                //上传
+                int len;
+                while ((len = inputStream.read(chars)) != -1) {
+                    randomAccessFile.write(chars, 0, len);
+                }
+            } catch (IOException e) {
+                throw new KibanException("本地磁盘 IO写入异常");
+            } finally {
+                IoUtil.close(inputStream);
+                IoUtil.close(randomAccessFile);
             }
-            ComposeObjectArgs composeObjectArgs = ComposeObjectArgs.builder()
-                    .bucket(this.bucketName)
-                    .object(path)
-                    .sources(sources)
-                    .build();
-            this.minioClient.composeObject(composeObjectArgs);
-            long start3 = System.currentTimeMillis();
-            log.info("合并耗时:[{}]", DateUtil.formatBetween(start3 - start2));
-        } catch (Exception e) {
-            log.error("minio合并异常:[{}]", e.getMessage());
-            throw new KibanException("minio 合并异常");
         }
+        try (InputStream inputStream = new FileInputStream(path)) {
+            this.write(path, inputStream);
+            this.deleteFile();
+        } catch (Exception e) {
+            log.error(e.getMessage(), e);
+        }
+        long start3 = System.currentTimeMillis();
+        log.info("合并耗时:[{}]", DateUtil.formatBetween(start3 - start2));
     }
 
     /**
@@ -165,9 +171,7 @@ public class FileHandleMinioImpl extends IFileStorageHandle {
             response.addHeader("Access-Control-Expose-Headers", "Content-Disposition");
             response.setContentType("application/octet-stream");
             response.setHeader("Content-Disposition", "attachment;fileName=\"" + UriUtils.encode(fileName, "UTF-8") + "\"");
-
-            GetObjectArgs.Builder builder = GetObjectArgs.builder().bucket(this.bucketName).object(fileInfoDTO.getFilePath());
-            InputStream inputStream = this.minioClient.getObject(builder.build());
+            InputStream inputStream = this.getInputStream(fileInfoDTO.getFilePath());
             byte[] buffer = new byte[1024 * 1024];
             int byteRead;
             while ((byteRead = inputStream.read(buffer)) != -1) {
@@ -195,7 +199,7 @@ public class FileHandleMinioImpl extends IFileStorageHandle {
         try (ZipOutputStream zipOutputStream = new ZipOutputStream(response.getOutputStream())) {
             for (FileInfoDTO download : mulFileDownloadDTO.getFileDownload()) {
                 // 读取文件内容
-                try (InputStream inputStream = this.minioClient.getObject(GetObjectArgs.builder().bucket(this.bucketName).object(download.getFilePath()).build())) {
+                try (InputStream inputStream = this.getInputStream(download.getFilePath())) {
                     // 添加ZIP条目
                     String fileName = download.getFileName();
                     zipOutputStream.putNextEntry(new ZipEntry(fileName));
@@ -213,8 +217,7 @@ public class FileHandleMinioImpl extends IFileStorageHandle {
     public boolean exists(String path) {
         boolean exists = false;
         try {
-            this.minioClient.statObject(StatObjectArgs.builder().bucket(this.bucketName).object(path).build());
-            exists = true;
+            exists = this.amazonS3.doesObjectExist(this.s3Properties.getBucketName(), path);
         } catch (Exception e) {
             log.error(e.getMessage(), e);
         }
@@ -262,7 +265,7 @@ public class FileHandleMinioImpl extends IFileStorageHandle {
         FileObject fileObject = new FileObject();
         String fileStoreName = this.getFileStoreName(featureMd5);
         try {
-            InputStream inputStream = this.minioClient.getObject(GetObjectArgs.builder().bucket(this.bucketName).object(fileStoreName).build());
+            InputStream inputStream = this.getInputStream(fileStoreName);
             String fileSign = FileSignUtil.getFileSign(inputStream);
             String name = FilenameUtils.getName(fileStoreName);
             fileObject.setFileMd5(fileSign);
@@ -270,31 +273,11 @@ public class FileHandleMinioImpl extends IFileStorageHandle {
             fileObject.setFilePath(fileStoreName);
             fileObject.setFileName(name);
             fileObject.setSize((long) inputStream.available());
-            fileObject.setStorageType(Integer.parseInt(RedisUtil.get(FILE_STORAGE_TYPE)));
+            fileObject.setStorageType(Integer.parseInt(RedisUtil.get(FILE_STORE_TYPE)));
         } catch (Exception e) {
             log.error(e.getMessage(), e);
         }
         return fileObject;
-    }
-
-    private String getPath(String path) {
-        boolean exists = false;
-        try {
-            this.minioClient.statObject(StatObjectArgs.builder().bucket(this.bucketName).object(path).build());
-            exists = true;
-        } catch (Exception e) {
-            log.error(e.getMessage(), e);
-        }
-        if (!exists) {
-            try {
-                String temp = path.replaceAll(RedisUtil.get(RedisConstant.FILE_UPLOAD_DIR), "");
-                this.minioClient.statObject(StatObjectArgs.builder().bucket(this.bucketName).object(temp).build());
-                path = temp;
-            } catch (Exception e) {
-                log.error(e.getMessage(), e);
-            }
-        }
-        return path;
     }
 
 }

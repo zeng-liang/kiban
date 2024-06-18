@@ -74,7 +74,7 @@ public class FileHandleLocalImpl extends IFileStorageHandle {
 
     @Override
     public void merge(List<FileSharding> fileShardingList) {
-        //上传+合并
+        //合并
         RandomAccessFile randomAccessFile = null;
         String path = this.getFileStoreName(fileShardingList.get(0).getFeatureMd5());
         path = WonderFileUtil.formatPath(path);

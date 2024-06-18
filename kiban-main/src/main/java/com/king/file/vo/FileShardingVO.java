@@ -41,6 +41,6 @@ public class FileShardingVO extends BaseVO {
     @ApiModelProperty("当前分片大小")
     private Long size;
 
-    @ApiModelProperty("文件存储类型 1本地 2minio")
+    @ApiModelProperty("文件存储类型 1本地 2云存储s3")
     private Integer storageType;
 }

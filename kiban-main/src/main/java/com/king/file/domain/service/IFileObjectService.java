@@ -102,4 +102,10 @@ public interface IFileObjectService extends IService<FileObject> {
      */
     void saveByMd5(String fileSign, String featureMd5, String fileStoreName, long length);
 
+    /**
+     * 获取磁盘大小
+     *
+     * @return 磁盘大小
+     */
+    Integer initDeskSize();
 }

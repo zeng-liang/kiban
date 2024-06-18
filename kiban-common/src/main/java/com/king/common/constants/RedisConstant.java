@@ -7,10 +7,6 @@ package com.king.common.constants;
  */
 public class RedisConstant {
     /**
-     * 存储类型
-     */
-    public static final String FILE_STORE_TYPE = "fileStoreType";
-    /**
      * 验证码存储key前缀
      */
     public static final String CAPTCHA_INFO = "captchaInfo:%s";
@@ -34,7 +30,8 @@ public class RedisConstant {
     /**
      * 文件存储相关key
      */
-    public static final String FILE_STORAGE_TYPE = "file:fileStorageType";
+    public static final String FILE_SIGN_TYPE = "file:fileSignType";
+    public static final String FILE_STORE_TYPE = "file:fileStoreType";
     public static final String FILE_DESK_CAPACITY = "file:deskCapacity";
     public static final String FILE_UPLOAD_DIR = "file:uploadDir";
     public static final String FILE_BACKUP_DIR = "file:backupDir";

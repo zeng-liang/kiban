@@ -22,7 +22,14 @@ import java.util.concurrent.CompletableFuture;
 @Transactional(rollbackFor = Exception.class)
 public class InitCommonFileParam implements CommandLineRunner {
 
-    private static final String FILE_STORAGE_TYPE = "1";
+    /**
+     * MD5、SHA3
+     */
+    private static final String FILE_SIGN_TYPE = "MD5";
+    /**
+     * 1 local 2 s3
+     */
+    private static final String FILE_STORE_TYPE = "1";
     private static final String FILE_DESK_CAPACITY = "0";
     private static final String FILE_UPLOAD_DIR = "/opt/kiban/upload";
     private static final String FILE_BACKUP_DIR = "/opt/kiban/backup";
@@ -41,12 +48,28 @@ public class InitCommonFileParam implements CommandLineRunner {
     }
 
     private void filePaths() {
-        RedisUtil.set(RedisConstant.FILE_STORAGE_TYPE, FILE_STORAGE_TYPE);
-        RedisUtil.set(RedisConstant.FILE_DESK_CAPACITY, FILE_DESK_CAPACITY);
-        RedisUtil.set(RedisConstant.FILE_UPLOAD_DIR, FILE_UPLOAD_DIR);
-        RedisUtil.set(RedisConstant.FILE_BACKUP_DIR, FILE_BACKUP_DIR);
-        RedisUtil.set(RedisConstant.FILE_TEMP_DIR, FILE_TEMP_DIR);
-        RedisUtil.set(RedisConstant.FILE_SYSTEM_DIR, FILE_SYSTEM_DIR);
+        if (!RedisUtil.exist(RedisConstant.FILE_SIGN_TYPE)) {
+            RedisUtil.set(RedisConstant.FILE_SIGN_TYPE, FILE_SIGN_TYPE);
+        }
+        if (!RedisUtil.exist(RedisConstant.FILE_STORE_TYPE)) {
+            RedisUtil.set(RedisConstant.FILE_STORE_TYPE, FILE_STORE_TYPE);
+        }
+        if (!RedisUtil.exist(RedisConstant.FILE_DESK_CAPACITY)) {
+            RedisUtil.set(RedisConstant.FILE_DESK_CAPACITY, FILE_DESK_CAPACITY);
+        }
+        if (!RedisUtil.exist(RedisConstant.FILE_UPLOAD_DIR)) {
+            RedisUtil.set(RedisConstant.FILE_UPLOAD_DIR, FILE_UPLOAD_DIR);
+        }
+        if (!RedisUtil.exist(RedisConstant.FILE_BACKUP_DIR)) {
+            RedisUtil.set(RedisConstant.FILE_BACKUP_DIR, FILE_BACKUP_DIR);
+        }
+        if (!RedisUtil.exist(RedisConstant.FILE_TEMP_DIR)) {
+            RedisUtil.set(RedisConstant.FILE_TEMP_DIR, FILE_TEMP_DIR);
+        }
+        if (!RedisUtil.exist(RedisConstant.FILE_SYSTEM_DIR)) {
+            RedisUtil.set(RedisConstant.FILE_SYSTEM_DIR, FILE_SYSTEM_DIR);
+        }
+
     }
 
 

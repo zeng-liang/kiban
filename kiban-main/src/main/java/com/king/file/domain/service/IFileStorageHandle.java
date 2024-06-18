@@ -128,7 +128,7 @@ public abstract class IFileStorageHandle {
         fileObject.setFilePath(fileStoreName);
         fileObject.setFileName(name);
         fileObject.setSize(file.length());
-        fileObject.setStorageType(Integer.parseInt(RedisUtil.get(FILE_STORAGE_TYPE)));
+        fileObject.setStorageType(Integer.parseInt(RedisUtil.get(FILE_STORE_TYPE)));
         return fileObject;
     }
 

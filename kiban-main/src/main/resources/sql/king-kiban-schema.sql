@@ -199,7 +199,7 @@ create table if not exists `t_file_object`
     `file_path`    varchar(1024) default null comment '文件存储路径',
     `file_name`    varchar(255)  default null comment '文件存储名称',
     `size`         bigint        default null comment '文件大小',
-    `storage_type` int           default null comment '文件存储类型 1本地 2minio',
+    `storage_type` int           default null comment '文件存储类型 1本地 2云存储s3',
     primary key (`id`) using btree
 ) engine = innodb comment = '文件对象';
 
@@ -240,7 +240,7 @@ create table if not exists `t_file_sharding`
     `feature_md5` varchar(128)  default null comment '文件特征md5，总MD5',
     `filePath`    varchar(1024) default null comment '分片存储路径',
     `size`        bigint        default null comment '当前分片大小',
-    `storageType` int           default null comment '文件存储类型 1本地 2minio',
+    `storageType` int           default null comment '文件存储类型 1本地 2云存储s3',
     primary key (`id`) using btree
 ) engine = innodb comment = '文件分片';
 
