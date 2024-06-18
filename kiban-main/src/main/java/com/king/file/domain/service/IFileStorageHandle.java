@@ -109,7 +109,7 @@ public abstract class IFileStorageHandle {
      *
      * @return 空间大小b
      */
-    public abstract Integer initDeskSize();
+    public abstract Long initDeskSize();
 
     /**
      * 获取文件签名 md5 sha3

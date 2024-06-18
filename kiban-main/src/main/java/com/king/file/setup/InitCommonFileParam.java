@@ -1,7 +1,9 @@
 package com.king.file.setup;
 
+import cn.hutool.core.util.ObjectUtil;
 import com.king.common.constants.RedisConstant;
 import com.king.common.utils.RedisUtil;
+import com.king.file.domain.service.IFileHandle;
 import com.king.file.utils.MinioMetricsUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.CommandLineRunner;
@@ -41,6 +43,10 @@ public class InitCommonFileParam implements CommandLineRunner {
     @Resource
     private MinioMetricsUtil minioMetricsUtil;
 
+    @Resource
+    private IFileHandle fileHandle;
+
+
     @Override
     public void run(String... args) {
         CompletableFuture.runAsync(this::initCommonFileParam);
@@ -60,7 +66,10 @@ public class InitCommonFileParam implements CommandLineRunner {
             RedisUtil.set(RedisConstant.FILE_STORE_TYPE, FILE_STORE_TYPE);
         }
         if (!RedisUtil.exist(RedisConstant.FILE_DESK_CAPACITY)) {
-            Long minioTotalApace = this.minioMetricsUtil.getMinioTotalApace();
+            Long minioTotalApace = this.fileHandle.initDeskSize();
+            if (ObjectUtil.isEmpty(minioTotalApace)) {
+                minioTotalApace = Long.parseLong(FILE_DESK_CAPACITY);
+            }
             RedisUtil.set(RedisConstant.FILE_DESK_CAPACITY, String.valueOf(minioTotalApace));
         }
         if (!RedisUtil.exist(RedisConstant.FILE_UPLOAD_DIR)) {

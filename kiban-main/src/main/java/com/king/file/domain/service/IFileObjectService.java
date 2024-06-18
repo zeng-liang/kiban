@@ -107,5 +107,5 @@ public interface IFileObjectService extends IService<FileObject> {
      *
      * @return 磁盘大小
      */
-    Integer initDeskSize();
+    Long initDeskSize();
 }

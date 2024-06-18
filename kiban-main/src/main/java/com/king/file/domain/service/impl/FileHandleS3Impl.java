@@ -233,9 +233,8 @@ public class FileHandleS3Impl extends IFileStorageHandle {
     }
 
     @Override
-    public Integer initDeskSize() {
+    public Long initDeskSize() {
         Long totalSpace;
-        int totalGb;
         try {
             String desk = RedisUtil.get(RedisConstant.FILE_DESK_CAPACITY);
             if (null != desk && !ZERO_STRING.equals(desk)) {
@@ -244,17 +243,15 @@ public class FileHandleS3Impl extends IFileStorageHandle {
                 log.info("######开始获取minio文件存储最大容量");
                 totalSpace = this.minioMetricsUtil.getMinioTotalApace();
                 if (ObjectUtil.isEmpty(totalSpace)) {
-                    return 0;
+                    return 0L;
                 }
                 RedisUtil.set(RedisConstant.FILE_DESK_CAPACITY, String.valueOf(totalSpace));
             }
             // 考虑到Minio的存储效率可能会达到50%，所以这里除以2
-            long gbLong = (totalSpace / 1024 / 1024 / 1024) / 2;
-            totalGb = Integer.parseInt(Long.toString(gbLong));
-            return totalGb;
+            return totalSpace / 2;
         } catch (Exception e) {
             log.error("获取磁盘总容量大小失败：", e);
-            return 0;
+            return 0L;
         }
     }
 

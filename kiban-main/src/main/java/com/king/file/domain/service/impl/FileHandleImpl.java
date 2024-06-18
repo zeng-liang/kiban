@@ -89,7 +89,7 @@ public class FileHandleImpl implements IFileHandle {
     }
 
     @Override
-    public Integer initDeskSize() {
+    public Long initDeskSize() {
         return this.build().initDeskSize();
     }
 

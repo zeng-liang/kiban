@@ -89,7 +89,7 @@ public class FileObjectController {
 
     @ApiOperation("文件对象-查询")
     @GetMapping("init-desk-size")
-    public Result<Integer> initDeskSize() {
+    public Result<Long> initDeskSize() {
         return Result.build(this.fileObjectService.initDeskSize());
     }
 

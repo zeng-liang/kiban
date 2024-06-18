@@ -148,7 +148,7 @@ public class FileObjectServiceImpl extends ServiceImpl<FileObjectMapper, FileObj
     }
 
     @Override
-    public Integer initDeskSize() {
+    public Long initDeskSize() {
         return this.fileHandle.initDeskSize();
     }
 

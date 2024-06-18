@@ -182,10 +182,9 @@ public class FileHandleLocalImpl extends IFileStorageHandle {
     }
 
     @Override
-    public Integer initDeskSize() {
+    public Long initDeskSize() {
         try {
             Long totalSpace;
-            int totalGb;
             String desk = RedisUtil.get(RedisConstant.FILE_DESK_CAPACITY);
             if (null != desk) {
                 totalSpace = Long.parseLong(desk);
@@ -197,12 +196,10 @@ public class FileHandleLocalImpl extends IFileStorageHandle {
                 totalSpace = uploadFile.getTotalSpace();
                 RedisUtil.set(RedisConstant.FILE_DESK_CAPACITY, String.valueOf(totalSpace));
             }
-            long gbLong = totalSpace / 1024 / 1024 / 1024;
-            totalGb = Integer.parseInt(Long.toString(gbLong));
-            return totalGb;
+            return totalSpace;
         } catch (Exception e) {
             log.error("获取磁盘总容量大小失败：", e);
-            return 0;
+            return 0L;
         }
     }
 

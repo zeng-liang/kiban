@@ -101,7 +101,7 @@ public interface IFileHandle {
      *
      * @return 空间大小b
      */
-    Integer initDeskSize();
+    Long initDeskSize();
 
     /**
      * 获取文件签名 md5 sha3
