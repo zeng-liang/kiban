@@ -2,12 +2,14 @@ package com.king.file.setup;
 
 import com.king.common.constants.RedisConstant;
 import com.king.common.utils.RedisUtil;
+import com.king.file.utils.MinioMetricsUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.annotation.Resource;
 import java.util.concurrent.CompletableFuture;
 
 
@@ -36,6 +38,9 @@ public class InitCommonFileParam implements CommandLineRunner {
     private static final String FILE_TEMP_DIR = "/opt/kiban/tmp";
     private static final String FILE_SYSTEM_DIR = "/opt/kiban/system";
 
+    @Resource
+    private MinioMetricsUtil minioMetricsUtil;
+
     @Override
     public void run(String... args) {
         CompletableFuture.runAsync(this::initCommonFileParam);
@@ -55,7 +60,8 @@ public class InitCommonFileParam implements CommandLineRunner {
             RedisUtil.set(RedisConstant.FILE_STORE_TYPE, FILE_STORE_TYPE);
         }
         if (!RedisUtil.exist(RedisConstant.FILE_DESK_CAPACITY)) {
-            RedisUtil.set(RedisConstant.FILE_DESK_CAPACITY, FILE_DESK_CAPACITY);
+            Long minioTotalApace = this.minioMetricsUtil.getMinioTotalApace();
+            RedisUtil.set(RedisConstant.FILE_DESK_CAPACITY, String.valueOf(minioTotalApace));
         }
         if (!RedisUtil.exist(RedisConstant.FILE_UPLOAD_DIR)) {
             RedisUtil.set(RedisConstant.FILE_UPLOAD_DIR, FILE_UPLOAD_DIR);

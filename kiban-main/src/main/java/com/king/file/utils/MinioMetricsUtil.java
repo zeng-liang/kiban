@@ -38,6 +38,39 @@ public class MinioMetricsUtil {
     @Value("${s3.metricsUrl}")
     private String metricsUrl;
 
+    /**
+     * 获取 minio 总存储空间
+     */
+    public Long getMinioTotalApace() {
+        List<MinioServer> serverList = this.getMinioServers();
+        if (CollectionUtils.isEmpty(serverList)) {
+            return 0L;
+        }
+        return serverList.stream().mapToLong(server -> server.getDrives().get(0).getTotalSpace()).sum();
+    }
+
+    /**
+     * 获取 minio 已使用存储空间
+     */
+    public Long getMinioUsedApace() {
+        List<MinioServer> serverList = this.getMinioServers();
+        if (CollectionUtils.isEmpty(serverList)) {
+            return 0L;
+        }
+        return serverList.stream().mapToLong(server -> server.getDrives().get(0).getUsedSpace()).sum();
+    }
+
+    /**
+     * 获取 minio 空闲存储空间
+     */
+    public Long getMinioAvailableApace() {
+        List<MinioServer> serverList = this.getMinioServers();
+        if (CollectionUtils.isEmpty(serverList)) {
+            return 0L;
+        }
+        return serverList.stream().mapToLong(server -> server.getDrives().get(0).getAvailableSpace()).sum();
+    }
+
 
     /**
      * 获取 minio 基本存储指标信息
@@ -45,7 +78,7 @@ public class MinioMetricsUtil {
      *
      * @return 返回minio 监控指标信息
      */
-    public MinioMetrics getMinioMetrics() {
+    private MinioMetrics getMinioMetrics() {
         Request metricsRequest = new Request.Builder()
                 .url(this.console + this.metricsUrl)
                 .addHeader("Cookie", this.getMinioToken())
@@ -68,14 +101,14 @@ public class MinioMetricsUtil {
     /**
      * 获取 minio 服务节点信息
      */
-    public List<MinioServer> getMinioServers() {
+    private List<MinioServer> getMinioServers() {
         return this.getMinioMetrics().getServers();
     }
 
     /**
      * 获取请求 token
      */
-    public String getMinioToken() {
+    private String getMinioToken() {
 
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("secretKey", this.secretKey);
@@ -111,7 +144,7 @@ public class MinioMetricsUtil {
      * @param request 包含请求地址和参数信息
      * @return 返回请求响应结果
      */
-    public Response execute(Request request) {
+    private Response execute(Request request) {
         Response response = null;
         try {
             response = this.getDefaultOkHttpClient()
@@ -127,20 +160,9 @@ public class MinioMetricsUtil {
     /**
      * 获取 默认 OkHttpClient
      */
-    public OkHttpClient getDefaultOkHttpClient() {
+    private OkHttpClient getDefaultOkHttpClient() {
         return HttpUtils.newDefaultHttpClient(TimeUnit.MINUTES.toMillis(5),
                 TimeUnit.MINUTES.toMillis(5), TimeUnit.MINUTES.toMillis(5));
     }
 
-
-    /**
-     * 获取 minio 总存储空间
-     */
-    public Long getMinioTotalApace() {
-        List<MinioServer> serverList = this.getMinioServers();
-        if (CollectionUtils.isEmpty(serverList)) {
-            return 0L;
-        }
-        return serverList.stream().mapToLong(server -> server.getDrives().get(0).getTotalSpace()).sum();
-    }
 }

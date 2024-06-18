@@ -3,6 +3,7 @@ package com.king.file.domain.service.impl;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.io.IoUtil;
+import cn.hutool.core.util.ObjectUtil;
 import com.amazonaws.services.s3.AmazonS3;
 import com.amazonaws.services.s3.model.DeleteObjectsRequest;
 import com.amazonaws.services.s3.model.DeleteObjectsResult;
@@ -18,12 +19,10 @@ import com.king.file.domain.entity.FileObject;
 import com.king.file.domain.entity.FileSharding;
 import com.king.file.domain.service.IFileStorageHandle;
 import com.king.file.dto.FileInfoDTO;
-import com.king.file.dto.MinioServer;
 import com.king.file.dto.MulFileDownloadDTO;
 import com.king.file.utils.MinioMetricsUtil;
 import com.king.file.utils.WonderFileUtil;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -243,11 +242,10 @@ public class FileHandleS3Impl extends IFileStorageHandle {
                 totalSpace = Long.parseLong(desk);
             } else {
                 log.info("######开始获取minio文件存储最大容量");
-                List<MinioServer> serverList = this.minioMetricsUtil.getMinioServers();
-                if (CollectionUtils.isEmpty(serverList)) {
+                totalSpace = this.minioMetricsUtil.getMinioTotalApace();
+                if (ObjectUtil.isEmpty(totalSpace)) {
                     return 0;
                 }
-                totalSpace = serverList.stream().mapToLong(server -> server.getDrives().get(0).getTotalSpace()).sum();
                 RedisUtil.set(RedisConstant.FILE_DESK_CAPACITY, String.valueOf(totalSpace));
             }
             // 考虑到Minio的存储效率可能会达到50%，所以这里除以2
