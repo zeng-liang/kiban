@@ -122,11 +122,7 @@ public class ShiroRealm extends AuthorizingRealm {
             String authorityKey = String.format(RedisConstant.AUTHORITIES_INFO, role, method);
             Set<String> authorities = RedisUtil.sGet(authorityKey);
             if (CollectionUtils.isNotEmpty(authorities)) {
-                for (String authority : authorities) {
-                    if (UrlUtil.urlMatch(authority, url)) {
-                        return true;
-                    }
-                }
+                return UrlUtil.urlMatch(authorities, url);
             }
         }
         return false;
