@@ -1,24 +1,30 @@
 package com.king.file.utils;
 
+import cn.hutool.core.util.ObjectUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.king.file.dto.MinioMetrics;
 import com.king.file.dto.MinioServer;
-import io.minio.http.HttpUtils;
 import lombok.extern.slf4j.Slf4j;
-import okhttp3.*;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.http.client.methods.CloseableHttpResponse;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.client.methods.HttpPost;
+import org.apache.http.client.methods.HttpUriRequest;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.impl.client.CloseableHttpClient;
+import org.apache.http.impl.client.HttpClients;
+import org.apache.http.util.EntityUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.util.CollectionUtils;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.Objects;
-import java.util.concurrent.TimeUnit;
 
 
 /**
  * 该工具类主要用于获取 minio 存储的相关监控信息，可通过
- * {@link #getMinioMetrics()} 获取基本指标信息
+ * {@link #getInfo(String)} ()} 获取基本指标信息
  *
  * @author ZengL
  * @date 2023-05-12 13:00
@@ -73,70 +79,58 @@ public class MinioMetricsUtil {
 
 
     /**
-     * 获取 minio 基本存储指标信息
-     * 返回结果示例：
-     *
-     * @return 返回minio 监控指标信息
+     * 获取 minio 服务节点信息
      */
-    private MinioMetrics getMinioMetrics() {
-        Request metricsRequest = new Request.Builder()
-                .url(this.console + this.metricsUrl)
-                .addHeader("Cookie", this.getMinioToken())
-                .build();
+    private List<MinioServer> getMinioServers() {
+        String token = this.login();
+        return this.getInfo(token).getServers();
+    }
 
-        Response response = this.execute(metricsRequest);
-        if (response == null) {
-            return null;
-        }
+
+    private MinioMetrics getInfo(String token) {
         MinioMetrics metrics = null;
         try {
-            String body = Objects.requireNonNull(response.body()).string();
-            metrics = JSONObject.parseObject(body, MinioMetrics.class);
-        } catch (IOException e) {
-            log.error("处理minio metrics 响应结果出错！", e);
+
+            // 创建登录请求
+            HttpGet getRequest = new HttpGet(this.console + this.metricsUrl);
+            // 设置请求的内容类型为JSON
+            getRequest.setHeader("Cookie", token);
+            CloseableHttpResponse response = execute(getRequest);
+            String responseBody = EntityUtils.toString(response.getEntity());
+            System.err.println(responseBody);
+            metrics = JSONObject.parseObject(responseBody, MinioMetrics.class);
+        } catch (Exception e) {
+            log.error(e.getMessage(), e);
         }
         return metrics;
     }
 
-    /**
-     * 获取 minio 服务节点信息
-     */
-    private List<MinioServer> getMinioServers() {
-        return this.getMinioMetrics().getServers();
-    }
-
-    /**
-     * 获取请求 token
-     */
-    private String getMinioToken() {
-
-        JSONObject jsonObject = new JSONObject();
-        jsonObject.put("secretKey", this.secretKey);
-        jsonObject.put("accessKey", this.accessKey);
-        String credentials = jsonObject.toString();
-
-        RequestBody requestBody = RequestBody.create(MediaType.parse("application/json"), credentials);
-
-        Request loginRequest = new Request.Builder()
-                .url(this.console + this.loginUrl)
-                .post(requestBody)
-                .build();
-        String token = "";
+    private String login() {
         try {
-            Response response = this.execute(loginRequest);
-            if (response == null) {
-                return "";
+            // 创建登录请求
+            HttpPost loginRequest = new HttpPost(this.console + this.loginUrl);
+            // 设置请求的内容类型为JSON
+            loginRequest.setHeader("Content-Type", "application/json");
+            // 创建登录请求的JSON数据
+            JSONObject jsonData = new JSONObject();
+            jsonData.put("secretKey", this.secretKey);
+            jsonData.put("accessKey", this.accessKey);
+            String credentials = jsonData.toString();
+            // 设置请求体
+            StringEntity requestEntity = new StringEntity(credentials);
+            loginRequest.setEntity(requestEntity);
+            // 获取并打印响应内容
+            CloseableHttpResponse response = execute(loginRequest);
+            String responseBody = response.getHeaders("Set-Cookie")[0].toString();
+            if (StringUtils.isNotBlank(responseBody)) {
+                System.err.println(responseBody.split(": ")[1]);
+                return responseBody.split(": ")[1];
             }
-            String headerCookie = response.headers().get("Set-Cookie");
-            assert headerCookie != null;
-            String[] cookies = headerCookie.split(";");
-            token = cookies[0];
         } catch (Exception e) {
-            log.error("获取minio token 出错！", e);
+            log.error(e.getMessage(), e);
         }
-        return token;
+        return null;
     }
-
 
     /**
      * 执行 指定 request 请求
@@ -144,25 +138,28 @@ public class MinioMetricsUtil {
      * @param request 包含请求地址和参数信息
      * @return 返回请求响应结果
      */
-    private Response execute(Request request) {
-        Response response = null;
+    public static CloseableHttpResponse execute(HttpUriRequest request) {
+        // 创建HttpClient实例
+        CloseableHttpClient httpClient = HttpClients.createDefault();
         try {
-            response = this.getDefaultOkHttpClient()
-                    .newCall(request)
-                    .execute();
+            // 发送登录请求
+            CloseableHttpResponse response = httpClient.execute(request);
+
+            if (ObjectUtil.isNotNull(response)) {
+                return response;
+            }
+            // 关闭响应
+            response.close();
         } catch (IOException e) {
-            log.error("获取minio token 出错！", e);
+            e.printStackTrace();
+        } finally {
+            try {
+                httpClient.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
-        return response;
-    }
-
-
-    /**
-     * 获取 默认 OkHttpClient
-     */
-    private OkHttpClient getDefaultOkHttpClient() {
-        return HttpUtils.newDefaultHttpClient(TimeUnit.MINUTES.toMillis(5),
-                TimeUnit.MINUTES.toMillis(5), TimeUnit.MINUTES.toMillis(5));
+        return null;
     }
 
 }
