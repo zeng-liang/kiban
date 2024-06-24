@@ -9,8 +9,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
+ * @author ZengL
  * @description 值班信息导出实体类
- * @author: ZengL
  * @since 2024/1/3
  */
 @Data

@@ -7,7 +7,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * @author: ZengL
+ * @author ZengL
  * @description 系统信息VO
  * @since 2024/2/29
  */

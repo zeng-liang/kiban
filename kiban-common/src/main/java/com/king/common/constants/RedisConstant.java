@@ -1,7 +1,7 @@
 package com.king.common.constants;
 
 /**
- * @author: ZengL
+ * @author ZengL
  * @description redis的key定义常量
  * @since 2024-3-28
  */

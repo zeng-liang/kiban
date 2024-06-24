@@ -1,7 +1,7 @@
 package com.king.common.constants;
 
 /**
- * @author: ZengL
+ * @author ZengL
  * @description 通知常量
  * @since 2024-3-29
  */

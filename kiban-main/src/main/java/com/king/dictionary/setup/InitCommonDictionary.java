@@ -13,7 +13,7 @@ import java.util.concurrent.CompletableFuture;
 /**
  * 初始化角色和权限的关系
  *
- * @author: ZengL
+ * @author ZengL
  * @description 初始化角色和权限的关系
  * @since 2024/3/7
  */

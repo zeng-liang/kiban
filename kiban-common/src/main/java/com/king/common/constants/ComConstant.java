@@ -1,7 +1,7 @@
 package com.king.common.constants;
 
 /**
- * @author: ZengL
+ * @author ZengL
  * @description 公共常量
  * @since 2024-3-15
  */

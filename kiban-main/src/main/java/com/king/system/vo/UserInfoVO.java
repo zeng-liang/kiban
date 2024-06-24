@@ -6,7 +6,7 @@ import lombok.Data;
 import java.util.List;
 
 /**
- * @author: ZengL
+ * @author ZengL
  * @description 用户信息vo
  * @since 2024/4/9
  */

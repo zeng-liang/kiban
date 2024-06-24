@@ -8,7 +8,7 @@ import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
 /**
- * @author: ZengL
+ * @author ZengL
  * @description 登陆验证码dto
  * @since 2024/3/29
  */

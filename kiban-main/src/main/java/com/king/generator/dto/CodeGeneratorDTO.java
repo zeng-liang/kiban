@@ -15,7 +15,7 @@ import static com.king.common.constants.ComConstant.COMMA;
 import static com.king.common.constants.ComConstant.SLASH;
 
 /**
- * @author: ZengL
+ * @author ZengL
  * @description 代码生成器参数
  * @since 2024/2/23
  */
