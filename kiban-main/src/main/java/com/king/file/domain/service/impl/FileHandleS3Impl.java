@@ -77,6 +77,7 @@ public class FileHandleS3Impl extends IFileStorageHandle {
             throw new KibanException("云存储s3 写入文件异常");
         } finally {
             IoUtil.close(inputStream);
+            this.deleteFile(path);
         }
     }
 
@@ -119,7 +120,8 @@ public class FileHandleS3Impl extends IFileStorageHandle {
         long start2 = System.currentTimeMillis();
         //合并
         RandomAccessFile randomAccessFile = null;
-        String path = this.getFileStoreName(fileShardingList.get(0).getFeatureMd5());
+        String featureMd5 = fileShardingList.get(0).getFeatureMd5();
+        String path = this.getFileStoreName(featureMd5);
         path = WonderFileUtil.formatPath(path);
         for (FileSharding fileSharding : fileShardingList) {
             InputStream inputStream = this.getInputStream(fileSharding.getFilePath());
@@ -142,11 +144,16 @@ public class FileHandleS3Impl extends IFileStorageHandle {
                 IoUtil.close(randomAccessFile);
             }
         }
+        if (this.checkFileMd5(featureMd5, path)) {
+            this.deleteFile(path);
+            return;
+        }
         try (InputStream inputStream = new FileInputStream(path)) {
             this.write(path, inputStream);
-            this.deleteFile();
         } catch (Exception e) {
             log.error(e.getMessage(), e);
+        } finally {
+            this.deleteFile(path);
         }
         long start3 = System.currentTimeMillis();
         log.info("合并耗时:[{}]", DateUtil.formatBetween(start3 - start2));

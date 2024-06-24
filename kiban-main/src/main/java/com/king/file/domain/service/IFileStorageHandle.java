@@ -6,7 +6,9 @@ import com.king.file.domain.entity.FileObject;
 import com.king.file.domain.entity.FileSharding;
 import com.king.file.dto.FileInfoDTO;
 import com.king.file.dto.MulFileDownloadDTO;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.io.FilenameUtils;
+import org.apache.commons.lang3.StringUtils;
 
 import javax.servlet.http.HttpServletResponse;
 import java.io.File;
@@ -23,6 +25,7 @@ import static com.king.common.constants.RedisConstant.*;
  *
  * @author ZengL
  */
+@Slf4j
 public abstract class IFileStorageHandle {
 
     /**
@@ -150,5 +153,21 @@ public abstract class IFileStorageHandle {
      */
     public String getTmpStoreName(String featureMd5, String shardingFileMd5) {
         return RedisUtil.get(FILE_TEMP_DIR) + SLASH + featureMd5 + SLASH + shardingFileMd5 + TMP_SUFFIX;
+    }
+
+    /**
+     * 计算文件的特征MD5
+     *
+     * @param featureMd5 传递的特征MD5
+     * @param path       文件
+     */
+    public boolean checkFileMd5(String featureMd5, String path) {
+        try {
+            String fileSign = FileSignUtil.getMD5OfFilePart(new File(path));
+            return StringUtils.isBlank(fileSign) || !fileSign.equals(featureMd5);
+        } catch (Exception e) {
+            log.error(e.getMessage(), e);
+            return true;
+        }
     }
 }

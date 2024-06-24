@@ -13,32 +13,29 @@
 
 <script>
 
-import {computeFileMD5} from "@/utils/calculete-md5";
+import {computeChunkMD5, computeFileMD5} from "@/utils/calculete-md5";
 
 export default {
   methods: {
     // 计算文件的MD5
     handleSuccess(response, file, fileList) {
       // 所有分片上传成功后的回调
-      console.log('All chunks uploaded successfully')
+      console.log('已成功上传所有块')
     },
     beforeUpload(response, file, fileList) {
       // 所有分片上传成功后的回调
-      console.log('All chunks uploaded successfully')
+      console.log('已成功上传所有块')
     },
     handleError(err, file, fileList) {
       // 上传出错的回调
-      console.error('Upload error', err)
+      console.error('上传错误', err)
     },
     httpRequest(options) {
       const file = options.file
       const chunkSize = 100 * 1024 * 1024
-      let readFile = file
-      if (file.size > chunkSize) {
-        readFile = file.slice(0, chunkSize)
-      }
 
-      computeFileMD5(readFile, file.size).then(totalMD5 => {
+      computeFileMD5(file).then(totalMD5 => {
+        console.log('特征MD5为：' + totalMD5)
         const featureMd5 = totalMD5
         let offset = 0
         const chunks = Math.ceil(file.size / chunkSize)
@@ -46,7 +43,8 @@ export default {
 
         function uploadChunk() {
           const slice = file.slice(offset, offset + chunkSize)
-          computeFileMD5(slice,0).then(chunkMd5 => {
+          computeChunkMD5(slice).then(chunkMd5 => {
+            console.log('分片MD5为：' + chunkMd5)
             const chunkMd5Value = chunkMd5
             const formData = new FormData()
             formData.append('file', slice)
@@ -56,7 +54,6 @@ export default {
             formData.append('featureMd5', featureMd5)
 
             this.$store.dispatch('file/shardingUpload', formData).then(response => {
-              console.log('Chunk upload success', response)
               if (chunk < chunks - 1) {
                 offset = (chunk + 1) * chunkSize
                 chunk++
@@ -65,28 +62,29 @@ export default {
                 this.manualUpload(featureMd5)
               }
             }).catch(error => {
-              console.error('Chunk upload error', error)
+              console.error('Chunk上传错误', error)
             })
           }).catch(error => {
-            console.error('Compute MD5 error', error)
+            console.error('计算MD5错误', error)
           })
         }
 
         uploadChunk.call(this)
       }).catch(error => {
-        console.error('Compute MD5 error', error)
+        console.error('计算MD5错误', error)
       })
 
       return false
-    }, manualUpload(featureMd5) {
+    },
+    manualUpload(featureMd5) {
       const formData = new FormData()
       formData.append('featureMd5', featureMd5)
       this.$store.dispatch('file/shardingMerge', formData).then(response => {
         // 处理上传成功的逻辑
-        console.log('Upload success:', response.data)
+        console.log('上传成功:', response.data)
       }).catch(error => {
         // 处理上传失败的逻辑
-        console.error('Upload failed:', error)
+        console.error('上传失败:', error)
       })
     }
   }

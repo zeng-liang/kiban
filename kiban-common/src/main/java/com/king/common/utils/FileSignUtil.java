@@ -9,6 +9,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 
 import static com.king.common.constants.RedisConstant.FILE_SIGN_TYPE;
@@ -245,6 +246,10 @@ public class FileSignUtil {
         String fileMd5 = "";
         try {
             MessageDigest md = MessageDigest.getInstance("MD5");
+            // 将文件长度转换为字节并添加到哈希计算中
+            String fileLengthString = String.valueOf(file.length());
+            byte[] fileLengthBytes = fileLengthString.getBytes(StandardCharsets.UTF_8);
+            md.update(fileLengthBytes);
             try (RandomAccessFile raf = new RandomAccessFile(file, "r")) {
                 byte[] buffer = new byte[1024];
                 int read;
@@ -257,7 +262,6 @@ public class FileSignUtil {
                     totalRead += toRead;
                 }
             }
-            //md.update(String.valueOf(file.length()).getBytes(StandardCharsets.UTF_8));
             fileMd5 = bytesToHex(md.digest());
         } catch (Exception e) {
             log.error(e.getMessage(), e);
@@ -273,8 +277,12 @@ public class FileSignUtil {
         return sb.toString();
     }
 
+    public static String getChunkMd5(MultipartFile file) {
+        return getMD5(file);
+    }
+
     public static void main(String[] args) {
-        System.out.println(getMD5OfFilePart(new File("D:\\test\\file\\kkk.png")));
+        System.out.println(getMD5OfFilePart(new File("D:\\test\\file\\OCR文件扫描超时文件.pdf")));
     }
 
 }

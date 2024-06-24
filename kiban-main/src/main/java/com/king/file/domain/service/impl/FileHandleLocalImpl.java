@@ -76,7 +76,8 @@ public class FileHandleLocalImpl extends IFileStorageHandle {
     public void merge(List<FileSharding> fileShardingList) {
         //合并
         RandomAccessFile randomAccessFile = null;
-        String path = this.getFileStoreName(fileShardingList.get(0).getFeatureMd5());
+        String featureMd5 = fileShardingList.get(0).getFeatureMd5();
+        String path = this.getFileStoreName(featureMd5);
         path = WonderFileUtil.formatPath(path);
         FileInputStream inputStream = null;
         for (FileSharding fileSharding : fileShardingList) {
@@ -95,11 +96,15 @@ public class FileHandleLocalImpl extends IFileStorageHandle {
                     randomAccessFile.write(chars, 0, len);
                 }
             } catch (IOException e) {
+                this.deleteFile(path);
                 throw new KibanException("本地磁盘 IO写入异常");
             } finally {
                 IoUtil.close(inputStream);
                 IoUtil.close(randomAccessFile);
             }
+        }
+        if (this.checkFileMd5(featureMd5, path)) {
+            this.deleteFile(path);
         }
     }
 
@@ -202,6 +207,5 @@ public class FileHandleLocalImpl extends IFileStorageHandle {
             return 0L;
         }
     }
-
 
 }

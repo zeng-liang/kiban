@@ -4,6 +4,8 @@ import cn.hutool.core.io.unit.DataSizeUtil;
 import cn.hutool.core.util.ObjectUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.king.common.exception.KibanException;
+import com.king.common.utils.FileSignUtil;
 import com.king.common.utils.RedisUtil;
 import com.king.file.domain.entity.FileObject;
 import com.king.file.domain.entity.FileSharding;
@@ -67,6 +69,7 @@ public class FileShardingServiceImpl extends ServiceImpl<FileShardingMapper, Fil
             shardingUploadVO.setUploadMessage(2);
             return shardingUploadVO;
         }
+        this.checkChunkFileMd5(fileMd5, file);
         //分片上传
         try {
             this.fileHandle.write(tmpStoreName, file.getInputStream());
@@ -83,6 +86,19 @@ public class FileShardingServiceImpl extends ServiceImpl<FileShardingMapper, Fil
             this.log.error(ioException.getMessage(), ioException);
             shardingUploadVO.setUploadResult(false);
             return shardingUploadVO;
+        }
+    }
+
+    /**
+     * 校验分片文件的MD是否一致
+     *
+     * @param fileMd5 上传的MD5
+     * @param file    文件
+     */
+    private void checkChunkFileMd5(String fileMd5, MultipartFile file) {
+        String fileSign = FileSignUtil.getChunkMd5(file);
+        if (StringUtils.isBlank(fileSign) || !fileSign.equals(fileMd5)) {
+            throw new KibanException("MD5校验失败，请重新上传");
         }
     }
 
