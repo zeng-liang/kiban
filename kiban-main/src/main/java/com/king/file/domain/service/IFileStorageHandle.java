@@ -163,7 +163,7 @@ public abstract class IFileStorageHandle {
      */
     public boolean checkFileMd5(String featureMd5, String path) {
         try {
-            String fileSign = FileSignUtil.getMD5OfFilePart(new File(path));
+            String fileSign = FileSignUtil.getFeatureMd5(new File(path));
             return StringUtils.isBlank(fileSign) || !fileSign.equals(featureMd5);
         } catch (Exception e) {
             log.error(e.getMessage(), e);

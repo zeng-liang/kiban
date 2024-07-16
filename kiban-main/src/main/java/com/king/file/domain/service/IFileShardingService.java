@@ -2,6 +2,7 @@ package com.king.file.domain.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.king.file.domain.entity.FileSharding;
+import com.king.file.vo.ShardingInitFileVO;
 import com.king.file.vo.ShardingMergeVO;
 import com.king.file.vo.ShardingUploadVO;
 import org.springframework.web.multipart.MultipartFile;
@@ -15,6 +16,15 @@ import org.springframework.web.multipart.MultipartFile;
  */
 public interface IFileShardingService extends IService<FileSharding> {
 
+
+    /**
+     * 文件初始化
+     *
+     * @param totalSharding 总分片数
+     * @param featureMd5    特征MD5
+     * @return 初始化信息
+     */
+    ShardingInitFileVO initFile(int totalSharding, String featureMd5);
 
     /**
      * 分片上传

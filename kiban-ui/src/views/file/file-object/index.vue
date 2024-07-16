@@ -33,12 +33,18 @@ export default {
     httpRequest(options) {
       const file = options.file
       const chunkSize = 100 * 1024 * 1024
-
-      computeFileMD5(file).then(totalMD5 => {
+      const readSize = 10 * 1024 * 1024
+      let readFile = file;
+      if (file.size > readSize) {
+        readFile = file.slice(0, readSize)
+      }
+      computeFileMD5(readFile,file.size).then(totalMD5 => {
         console.log('特征MD5为：' + totalMD5)
         const featureMd5 = totalMD5
-        let offset = 0
         const chunks = Math.ceil(file.size / chunkSize)
+        this.initFile(chunks,featureMd5)
+
+        let offset = 0
         let chunk = 0
 
         function uploadChunk() {
@@ -59,7 +65,7 @@ export default {
                 chunk++
                 uploadChunk.call(this)
               } else {
-                this.manualUpload(featureMd5)
+                this.shardingMerge(featureMd5)
               }
             }).catch(error => {
               console.error('Chunk上传错误', error)
@@ -68,7 +74,6 @@ export default {
             console.error('计算MD5错误', error)
           })
         }
-
         uploadChunk.call(this)
       }).catch(error => {
         console.error('计算MD5错误', error)
@@ -76,10 +81,22 @@ export default {
 
       return false
     },
-    manualUpload(featureMd5) {
+    shardingMerge(featureMd5) {
       const formData = new FormData()
       formData.append('featureMd5', featureMd5)
       this.$store.dispatch('file/shardingMerge', formData).then(response => {
+        // 处理上传成功的逻辑
+        console.log('上传成功:', response.data)
+      }).catch(error => {
+        // 处理上传失败的逻辑
+        console.error('上传失败:', error)
+      })
+    },
+    initFile(chunks,featureMd5) {
+      const formData = new FormData()
+      formData.append('totalSharding', chunks)
+      formData.append('featureMd5', featureMd5)
+      this.$store.dispatch('file/initFile', formData).then(response => {
         // 处理上传成功的逻辑
         console.log('上传成功:', response.data)
       }).catch(error => {

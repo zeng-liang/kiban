@@ -1,5 +1,6 @@
 package com.king.file.domain.service.impl;
 
+import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.io.unit.DataSizeUtil;
 import cn.hutool.core.util.ObjectUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
@@ -13,6 +14,7 @@ import com.king.file.domain.mapper.FileShardingMapper;
 import com.king.file.domain.service.IFileHandle;
 import com.king.file.domain.service.IFileObjectService;
 import com.king.file.domain.service.IFileShardingService;
+import com.king.file.vo.ShardingInitFileVO;
 import com.king.file.vo.ShardingMergeVO;
 import com.king.file.vo.ShardingUploadVO;
 import org.apache.commons.lang3.StringUtils;
@@ -46,6 +48,37 @@ public class FileShardingServiceImpl extends ServiceImpl<FileShardingMapper, Fil
     private IFileObjectService fileObjectService;
     @Resource
     private IFileHandle fileHandle;
+
+    @Override
+    public ShardingInitFileVO initFile(int totalSharding, String featureMd5) {
+        ShardingInitFileVO shardingInitFileVO = new ShardingInitFileVO();
+        //文件秒传
+        FileObject byFeatureMd5 = this.fileObjectService.getByFeatureMd5(featureMd5);
+        if (ObjectUtil.isNotNull(byFeatureMd5)) {
+            shardingInitFileVO.setUploadMessage(1);
+            return shardingInitFileVO;
+        }
+        List<FileSharding> fileShardingList = this.getByFeatureMd5(featureMd5);
+        //正常上传
+        if (CollectionUtil.isEmpty(fileShardingList)) {
+            shardingInitFileVO.setUploadMessage(3);
+            shardingInitFileVO.setChunk(0);
+            shardingInitFileVO.setOffset(0L);
+            return shardingInitFileVO;
+        }
+        //分片已全部上传完成，后续合并
+        if (totalSharding == fileShardingList.size()) {
+            shardingInitFileVO.setUploadMessage(4);
+            return shardingInitFileVO;
+        }
+        //断点续传 指定开始的分片和开始的节点
+        int chunk = fileShardingList.size() + 1;
+        long start = (chunk * SHARDING_SIZE);
+        shardingInitFileVO.setUploadMessage(2);
+        shardingInitFileVO.setChunk(chunk);
+        shardingInitFileVO.setOffset(start);
+        return shardingInitFileVO;
+    }
 
     @Override
     public ShardingUploadVO shardingUpload(int chunk, int chunks, String fileMd5, String featureMd5, MultipartFile file) {

@@ -234,13 +234,14 @@ public class FileSignUtil {
     }
 
     /**
-     * 计算文件的一部分md5
+     * 获取文件的特征MD5
+     * 计算文件的一部分md5 10M
      * 使用文件内容和文件大小一起计算
      *
      * @param file 文件
      * @return 部分md5
      */
-    public static String getMD5OfFilePart(File file) {
+    public static String getFeatureMd5(File file) {
         long offset = 0;
         long length = 10 * 1024 * 1024;
         String fileMd5 = "";
@@ -282,7 +283,7 @@ public class FileSignUtil {
     }
 
     public static void main(String[] args) {
-        System.out.println(getMD5OfFilePart(new File("D:\\test\\file\\OCR文件扫描超时文件.pdf")));
+        System.out.println(getFeatureMd5(new File("D:\\test\\file\\OCR文件扫描超时文件.pdf")));
     }
 
 }

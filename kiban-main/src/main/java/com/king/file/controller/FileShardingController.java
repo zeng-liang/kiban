@@ -2,6 +2,7 @@ package com.king.file.controller;
 
 import com.king.common.response.Result;
 import com.king.file.domain.service.IFileShardingService;
+import com.king.file.vo.ShardingInitFileVO;
 import com.king.file.vo.ShardingMergeVO;
 import com.king.file.vo.ShardingUploadVO;
 import io.swagger.annotations.Api;
@@ -27,6 +28,13 @@ public class FileShardingController {
 
     @Resource
     private IFileShardingService fileShardingService;
+
+    @ApiOperation("文件对象-分片上传、断点续传、秒传")
+    @PostMapping("init-file")
+    public Result<ShardingInitFileVO> initFile(int totalSharding, String featureMd5) {
+        ShardingInitFileVO shardingUploadVO = this.fileShardingService.initFile(totalSharding, featureMd5);
+        return Result.build(shardingUploadVO);
+    }
 
     @ApiOperation("文件对象-分片上传、断点续传、秒传")
     @PostMapping("sharding-upload")

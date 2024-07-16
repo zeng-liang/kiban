@@ -1,18 +1,11 @@
 import SparkMD5 from 'spark-md5'
 
-export function computeFileMD5(file) {
-  const readSize = 10 * 1024 * 1024
+export function computeFileMD5(file, fileSize) {
   return new Promise((resolve, reject) => {
     const fileReader = new FileReader()
     const spark = new SparkMD5.ArrayBuffer()
-    let readFile
-    if (file.size > readSize) {
-      readFile = file.slice(0, readSize)
-    } else {
-      readFile = file
-    }
     // 将文件长度转换为字符串并添加到MD5计算中
-    const fileLengthString = file.size.toString();
+    const fileLengthString = fileSize.toString();
     const fileLengthBytes = new TextEncoder().encode(fileLengthString);
     spark.append(fileLengthBytes);
     fileReader.onload = (e) => {
@@ -24,7 +17,7 @@ export function computeFileMD5(file) {
     fileReader.onerror = (e) => {
       reject(e)
     }
-    fileReader.readAsArrayBuffer(readFile)
+    fileReader.readAsArrayBuffer(file)
   })
 }
 
