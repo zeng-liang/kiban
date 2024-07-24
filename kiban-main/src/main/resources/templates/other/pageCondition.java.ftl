@@ -1,3 +1,4 @@
+package ${package.Parent}.dto.page;
 
 <#list table.importPackages as pkg>
 import ${pkg};

@@ -1,4 +1,4 @@
-package ${package.Service};
+package ${package.Mapper};
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import ${package.Entity}.${entity};

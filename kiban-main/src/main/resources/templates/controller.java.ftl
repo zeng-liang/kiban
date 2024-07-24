@@ -21,6 +21,9 @@ import ${superControllerClassPackage};
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 </#if>
+import ${package.Parent}.dto.${entity}DTO;
+import ${package.Parent}.vo.${entity}VO;
+import ${package.Parent}.converter.${entity}Converter;
 
 import java.util.List;
 import javax.annotation.Resource;

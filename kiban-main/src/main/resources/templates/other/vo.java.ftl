@@ -1,3 +1,4 @@
+package ${package.Parent}.vo;
 
 <#list table.importPackages as pkg>
 import ${pkg};
