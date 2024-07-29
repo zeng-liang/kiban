@@ -77,7 +77,7 @@ public class FileObjectController {
     @PostMapping("del")
     public Result<Void> deleteBatch(@RequestBody List<FileInfoDTO> deleteInfo) {
         this.fileObjectService.delete(deleteInfo);
-        return Result.build();
+        return Result.success();
     }
 
     @ApiOperation("文件对象-查询")

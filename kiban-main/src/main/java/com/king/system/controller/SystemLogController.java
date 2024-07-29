@@ -55,7 +55,7 @@ public class SystemLogController extends BaseController {
     @DeleteMapping("{id}")
     public Result<Void> delete(@PathVariable long id) {
         this.systemLogService.removeById(id);
-        return Result.build();
+        return Result.success();
     }
 
     @ApiOperation("系统日志-查询")

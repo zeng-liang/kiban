@@ -55,7 +55,7 @@ public class GroupUserController extends BaseController {
     @DeleteMapping("{id}")
     public Result<Void> delete(@PathVariable long id) {
         this.groupUserService.removeById(id);
-        return Result.build();
+        return Result.success();
     }
 
     @ApiOperation("用户组用户-查询")

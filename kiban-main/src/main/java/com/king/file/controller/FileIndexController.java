@@ -54,7 +54,7 @@ public class FileIndexController {
     @PostMapping("del/batch")
     public Result<Void> deleteBatch(@RequestBody List<Long> ids) {
         this.fileIndexService.removeByIds(ids);
-        return Result.build();
+        return Result.success();
     }
 
     @ApiOperation("文件对象关系-查询")

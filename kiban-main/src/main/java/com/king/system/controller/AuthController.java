@@ -3,7 +3,6 @@ package com.king.system.controller;
 import com.king.common.constants.RedisConstant;
 import com.king.common.response.Result;
 import com.king.common.utils.RedisUtil;
-import com.king.system.converter.AuthorityConverter;
 import com.king.system.converter.UserConverter;
 import com.king.system.core.auth.jwt.CurrentUser;
 import com.king.system.domain.entity.User;
@@ -95,7 +94,7 @@ public class AuthController {
     @ApiOperation("登陆鉴权-获取登陆验证码密码")
     public Result<Void> loginCaptcha(@Valid LoginCaptchaDTO dto) {
         this.authService.loginCaptcha(dto);
-        return Result.build();
+        return Result.success();
     }
 
     @GetMapping("account-check")

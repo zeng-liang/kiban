@@ -55,7 +55,7 @@ public class UserRoleController extends BaseController {
     @DeleteMapping("{id}")
     public Result<Void> delete(@PathVariable long id) {
         this.userRoleService.removeById(id);
-        return Result.build();
+        return Result.success();
     }
 
     @ApiOperation("用户角色-查询")

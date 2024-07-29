@@ -43,8 +43,12 @@ public class Result<T> implements Serializable {
         this.msg = msg;
     }
 
-    public static <T> Result<T> build() {
+    public static <T> Result<T> success() {
         return new Result<>(CommCode.SUCCESS);
+    }
+
+    public static <T> Result<T> fail() {
+        return new Result<>(CommCode.ERROR);
     }
 
     public static <T> Result<T> build(Code code) {

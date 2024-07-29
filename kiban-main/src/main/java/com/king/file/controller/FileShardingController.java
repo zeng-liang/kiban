@@ -54,6 +54,6 @@ public class FileShardingController {
     @PostMapping("sharding-delete")
     public Result<Void> shardingDelete(String featureMd5) {
         this.fileShardingService.shardingDelete(featureMd5);
-        return Result.build();
+        return Result.success();
     }
 }

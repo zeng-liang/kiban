@@ -62,7 +62,7 @@ public class RoleAuthorityController extends BaseController {
     public Result<Void> delete(@PathVariable long id) {
         this.roleAuthorityService.removeById(id);
         CompletableFuture.runAsync(() -> this.initCommonSystem.loadRoleAuthority(null));
-        return Result.build();
+        return Result.success();
     }
 
     @ApiOperation("用户角色-查询")

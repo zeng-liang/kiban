@@ -68,7 +68,7 @@ public class UserController extends BaseController {
     @DeleteMapping("{id}")
     public Result<Void> delete(@Valid @PathVariable long id) {
         this.userService.delete(id);
-        return Result.build();
+        return Result.success();
     }
 
     @ApiOperation("用户-查询")
@@ -100,6 +100,6 @@ public class UserController extends BaseController {
     @PostMapping("offline")
     public Result<Void> offline(@Valid @RequestBody final String authorization) {
         this.userService.offline(authorization);
-        return Result.build();
+        return Result.success();
     }
 }

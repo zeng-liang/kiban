@@ -54,14 +54,14 @@ public class DictionaryItemController {
     @DeleteMapping("{id}")
     public Result<Void> delete(@PathVariable Long id) {
         this.dictionaryItemService.removeById(id);
-        return Result.build();
+        return Result.success();
     }
 
     @ApiOperation("数据字典数据项表-批量删除")
     @PostMapping("del/batch")
     public Result<Void> deleteBatch(@RequestBody List<Long> ids) {
         this.dictionaryItemService.removeByIds(ids);
-        return Result.build();
+        return Result.success();
     }
 
     @ApiOperation("数据字典数据项表-查询")

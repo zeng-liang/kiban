@@ -24,7 +24,7 @@ public class GenController {
     public Result<Void> test() {
         CodeGeneratorDTO dto = new CodeGeneratorDTO();
         CodeGeneratorUtil.execute(dto);
-        return Result.build();
+        return Result.success();
     }
 
     @ApiOperation("代码生成器-新增")

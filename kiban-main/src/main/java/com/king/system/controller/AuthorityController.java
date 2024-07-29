@@ -57,7 +57,7 @@ public class AuthorityController extends BaseController {
     @DeleteMapping("{id}")
     public Result<Void> delete(@PathVariable long id) {
         this.authorityService.removeById(id);
-        return Result.build();
+        return Result.success();
     }
 
     @ApiOperation("用户组-查询")

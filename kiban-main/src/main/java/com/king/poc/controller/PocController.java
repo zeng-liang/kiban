@@ -65,7 +65,7 @@ public class PocController {
     @DeleteMapping("{id}")
     public Result<Void> delete(@PathVariable long id) {
         this.pocService.removeById(id);
-        return Result.build();
+        return Result.success();
     }
 
     @ApiOperation("poc-查询")
@@ -107,7 +107,7 @@ public class PocController {
             response.setHeader("Content-Disposition", "attachment;fileName=\"" + UriUtils.encode("fileNameabc基本信息", "UTF-8") + "\"");
             AESUtil.decryptFile(file.getInputStream(), response.getOutputStream(), null);
         }
-        return Result.build();
+        return Result.success();
     }
 
     @ApiOperation("poc-文件加密")
@@ -131,7 +131,7 @@ public class PocController {
             response.setHeader("Content-Disposition", "attachment;fileName=\"" + UriUtils.encode("fileNameabc基本信息", "UTF-8") + "\"");
             AESUtil.encryptFile(file.getInputStream(), response.getOutputStream(), null);
         }
-        return Result.build();
+        return Result.success();
     }
 
 }
