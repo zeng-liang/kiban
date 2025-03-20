@@ -9,7 +9,7 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:3306/kiban?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=Asia/Shanghai
     username: root
-    password: root
+    password: 123456
     continue-on-error: true
     schema: classpath:sql/king-kiban-schema.sql
   #    data: classpath:sql/king-kiban-data.sql
@@ -86,7 +86,15 @@ auth:
     - /swagger-ui.html/**
 
 #是否启用swagger
-swagger: true
+swagger:
+  enable: false
+  title: Spring Boot 集成 Swagger2 测试接口文档
+  description: API 描述
+  version: 1.0
+  contact:
+    name: zlmrking
+    url: http://zengliang.online
+    email: zlmrking@163.com
 
 flowable:
   #关闭定时任务JOB

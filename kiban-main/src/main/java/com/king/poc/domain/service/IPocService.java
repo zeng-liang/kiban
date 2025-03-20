@@ -4,6 +4,9 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.king.poc.domain.entity.Poc;
 import com.king.poc.dto.PocPageCondition;
+import com.king.poc.vo.PregnancyVO;
+
+import java.time.LocalDate;
 
 /**
  * @author ZengL
@@ -38,4 +41,11 @@ public interface IPocService extends IService<Poc> {
      */
     void initPocData(Long id, String code, String name);
 
+    /**
+     * 计算怀孕周期
+     *
+     * @param lastMenstruation 最后一次月经时间
+     * @return 怀孕周期
+     */
+    PregnancyVO calculatePregnancy(LocalDate lastMenstruation);
 }
