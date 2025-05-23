@@ -7,9 +7,9 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * @author: ZengL
- * @since: 2024/2/29
- * @description:
+ * @author ZengL
+ * @description 系统信息VO
+ * @since 2024/2/29
  */
 @Data
 @AllArgsConstructor
@@ -19,4 +19,7 @@ public class SysInfoVO {
 
     @ApiModelProperty("是否展示验证码")
     private Boolean showCaptcha;
+
+    @ApiModelProperty("系统名称")
+    private String systemName = "dadad ";
 }

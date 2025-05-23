@@ -8,8 +8,8 @@ import java.util.stream.Collectors;
 
 /**
  * @author ZengL
- * @since: 2021-11-30 9:33
- * @description:
+ * @description 非自增数据库转换器
+ * @since 2022-11-30
  */
 public abstract class BaseAssignIdConverter<Model, DTO, VO> {
 
@@ -45,5 +45,5 @@ public abstract class BaseAssignIdConverter<Model, DTO, VO> {
         }
         return modelList.stream().map(this::toVO).collect(Collectors.toList());
     }
-    
+
 }

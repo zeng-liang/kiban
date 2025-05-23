@@ -2,8 +2,8 @@ package com.king.common.constants;
 
 /**
  * @author ZengL
- * @since: 2023/10/30
- * @description: 常量
+ * @description 业务常量
+ * @since 2023-10-30
  */
 public class BizConstant {
 
@@ -16,7 +16,7 @@ public class BizConstant {
      */
     public static final Long REGULAR_USERS_GROUP = 1L;
     /**
-     * 用户默认密码
+     * 用户默认密码 账户+
      */
     public static final String USERS_DEFAULT_PASSWORD = "123456";
     /**
@@ -24,24 +24,39 @@ public class BizConstant {
      */
     public static final Long UNKNOWN_USER_ID = 0L;
     /**
-     * 存储类型key前缀
-     */
-    public static final String FILE_STORE_TYPE = "fileStoreType:%s";
-    /**
-     * 验证码存储key前缀
-     */
-    public static final String CAPTCHA_INFO = "captchaInfo:%s";
-    /**
-     * 用户token存储key前缀
-     */
-    public static final String LOGIN_INFO = "loginInfo:%s";
-    /**
-     * 资源权限存储key前缀
-     */
-    public static final String AUTHORITIES_INFO = "authorityInfo:%s";
-    /**
      * 所有权限标识，开发者角色
      */
     public static final String ALL_PERMISSION_ROLE = "1";
+
+    /**
+     * 资源类型
+     * MENU菜单，PAGE具体页面，BUTTON按钮，INTERFACE接口
+     */
+    public static final String MENU = "MENU";
+    public static final String PAGE = "PAGE";
+    public static final String BUTTON = "BUTTON";
+    public static final String INTERFACE = "INTERFACE";
+
+    /**
+     * 文件存储方式
+     */
+    public static final String FILE_LOCAL_STORE_TYPE = "1";
+    public static final String FILE_S3_STORE_TYPE = "2";
+
+    /**
+     * 临时文件后缀
+     */
+    public static final String FILE_TEMP_SUFFIX = ".kibanTmp";
+
+    /**
+     * 文件签名算法
+     */
+    public final static String SHA3_ALGORITHM = "SHA3";
+
+    /**
+     * 字符串0
+     */
+    public final static String ZERO_STRING = "0";
+
 
 }

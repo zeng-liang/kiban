@@ -7,28 +7,40 @@ spring:
   datasource:
     initialization-mode: always
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/kiban?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=Asia/Shanghai
+    url: jdbc:mysql://localhost:3306/kiban?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=Asia/Shanghai
     username: root
-    password: 123456
+    password: ENC(E26C416B96708642722ECEA47CF8E1E1)
     continue-on-error: true
     schema: classpath:sql/king-kiban-schema.sql
   #    data: classpath:sql/king-kiban-data.sql
-  # 配置文件上传大小限制（minio文件上传）
+  # 配置文件上传大小限制（云存储s3文件上传）
   servlet:
     multipart:
       max-file-size: -1
       max-request-size: -1
+  #邮箱配置
+  mail:
+    #平台地址，这里用的是qq邮箱，使用其他邮箱请更换
+    host: smtp.163.com
+    #端口号
+    port: 25
+    #发送邮件的邮箱地址：改成自己的邮箱
+    username: zlmsgmail@163.com
+    #发送短信后它给你的授权码 填写到这里
+    password: ENC(DFCCAFBFB7659040568E9882D826A7627514D2FC23FC7A196470FCFA48F51A91)
+    #发送人，与发件邮箱一致
+    from: zlmsgmail@163.com
 
 logging:
   level:
     com.king: info
 
-minio:
-  endpoint: http://192.168.113.137:9000
-  console: http://192.168.149.76:9001
-  accessKey: admin
-  secretKey: admin123
-  bucketName: classification-kiban
+s3:
+  endpoint: http://39.99.32.246:9000
+  console: http://39.99.32.246:9001
+  accessKey: zlmrking
+  secretKey: ENC(97D50D30BF596259B3A125D29FB63434)
+  bucketName: classification-file-path
   #  登录认证 url
   loginUrl: /api/v1/login
   #  minio 基础监控信息 url
@@ -96,8 +108,3 @@ swagger:
     url: http://zengliang.online
     email: zlmrking@163.com
 
-flowable:
-  #关闭定时任务JOB
-  async-executor-activate: false
-  #  将databaseSchemaUpdate设置为true。当Flowable发现库与数据库表结构不一致时，会自动将数据库表结构升级至新版本。
-  database-schema-update: true

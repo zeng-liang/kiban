@@ -5,11 +5,10 @@ import ${package.Entity}.${entity};
 import ${superServiceClassPackage};
 
 /**
- * <p>
  * ${table.comment!}服务类
- * </p>
  *
  * @author ${author}
+ * @description ${table.comment!}服务类
  * @since ${date}
  */
 public interface ${table.serviceName} extends ${superServiceClass}<${entity}> {

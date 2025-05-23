@@ -7,15 +7,12 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
-import org.hibernate.validator.constraints.Length;
 import org.springframework.http.HttpMethod;
-
-import javax.validation.constraints.NotBlank;
 
 /**
  * @author ZengL
- * @since: 2023/11/1
- * @description: 资源VO
+ * @description 资源VO
+ * @since 2023/11/1
  */
 @EqualsAndHashCode(callSuper = true)
 @Data
@@ -28,9 +25,7 @@ public class AuthorityVO extends BaseVO {
     @ApiModelProperty("父级资源")
     private Long parent;
 
-    @NotBlank(message = "资源名称不能为空")
-    @Length(min = 1, max = 32, message = "资源名称长度不合法")
-    @ApiModelProperty(value = "资源名称", required = true)
+    @ApiModelProperty("资源名称")
     private String name;
 
     @ApiModelProperty(value = "资源类型MENU、PAGE、BUTTON", notes = "MENU表示菜单，PAGE表示具体页面，BUTTON表示按钮")

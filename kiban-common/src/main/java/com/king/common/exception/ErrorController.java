@@ -14,7 +14,7 @@ import javax.servlet.http.HttpServletRequest;
 @RestController
 public class ErrorController {
 
-    @ApiOperation("内部错误")
+    @ApiOperation("内部错误-异常抛出")
     @RequestMapping("error/throw")
     public void rethrow(HttpServletRequest request) throws Exception {
         Exception attribute = (Exception) request.getAttribute("filter.error");

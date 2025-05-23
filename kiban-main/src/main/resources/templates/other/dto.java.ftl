@@ -1,3 +1,4 @@
+package ${package.Parent}.dto;
 
 <#list table.importPackages as pkg>
 import ${pkg};
@@ -9,16 +10,17 @@ import com.king.common.model.BaseDTO;
 import lombok.EqualsAndHashCode;
 
 /**
- * <p>
  * ${table.comment!}前端传入DTO
- * </p>
  *
  * @author ${author}
+ * @description ${table.comment!}前端传入DTO
  * @since ${date}
  */
 @EqualsAndHashCode(callSuper = true)
 @Data
+<#if swagger>
 @ApiModel("${table.comment!}DTO")
+</#if>
 public class ${entity}DTO extends BaseDTO {
 
     private static final long serialVersionUID = -1L;

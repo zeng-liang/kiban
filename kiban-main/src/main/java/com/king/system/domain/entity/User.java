@@ -3,7 +3,6 @@ package com.king.system.domain.entity;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.king.common.constants.enums.SexEnum;
 import com.king.common.model.MybatisBaseEntity;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
@@ -18,7 +17,7 @@ import java.time.LocalDate;
  * 用户表
  *
  * @author ZengL
- * @since 2020-04-14
+ * @since 2022-04-14
  */
 @NoArgsConstructor
 @AllArgsConstructor
@@ -42,7 +41,7 @@ public class User extends MybatisBaseEntity {
 
     @ApiModelProperty("性别")
     @TableField("sex")
-    private SexEnum sex;
+    private String sex;
 
     @ApiModelProperty("生日")
     @TableField("birth")

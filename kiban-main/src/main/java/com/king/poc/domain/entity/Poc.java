@@ -11,8 +11,8 @@ import lombok.NoArgsConstructor;
 
 /**
  * @author ZengL
- * @since: 2022/11/4
- * @description:
+ * @description poc实体
+ * @since 2022/11/4
  */
 @NoArgsConstructor
 @AllArgsConstructor

@@ -7,8 +7,8 @@ import java.util.List;
 
 /**
  * @author ZengL
- * @since: 2024/1/25
- * @description: 树构建工具
+ * @description 树构建工具
+ * @since 2024/1/25
  */
 public class TreeUtil {
     /**

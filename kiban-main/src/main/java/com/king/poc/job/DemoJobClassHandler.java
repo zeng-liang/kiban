@@ -8,8 +8,8 @@ import org.springframework.stereotype.Component;
 
 /**
  * @author ZengL
- * @since: 2023/5/15
- * @description: JobHandler
+ * @description JobHandler
+ * @since 2023/5/15
  */
 @Component
 @Slf4j

@@ -11,13 +11,13 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import static com.king.common.constants.CommonConstant.COMMA;
-import static com.king.common.constants.CommonConstant.SLASH;
+import static com.king.common.constants.ComConstant.COMMA;
+import static com.king.common.constants.ComConstant.SLASH;
 
 /**
- * @author: ZengL
- * @since: 2024/2/23
- * @description: 代码生成器参数
+ * @author ZengL
+ * @description 代码生成器参数
+ * @since 2024/2/23
  */
 @Data
 @AllArgsConstructor
@@ -31,7 +31,6 @@ public class CodeGeneratorDTO {
     private static final List<String> DEFAULT_TABLES = new ArrayList<>();
     private static final List<String> DEFAULT_TABLE_PREFIX = new ArrayList<>(Collections.singletonList("t_"));
     private static final String DEFAULT_AUTHOR = "ZengL";
-    private static final boolean DEFAULT_FILE_OVERRIDE = true;
     private static final boolean DEFAULT_ENABLE_SWAGGER = true;
     private static final boolean DEFAULT_OPEN_DIR = true;
     private static final String DEFAULT_OUTPUT_DIR = "D:\\kiban";
@@ -75,9 +74,6 @@ public class CodeGeneratorDTO {
 
     @ApiModelProperty("作者 eg:ZengL")
     private String author;
-
-    @ApiModelProperty("生成文件时候否覆盖 eg:true")
-    private Boolean fileOverride;
 
     @ApiModelProperty("是否开启swagger eg:true")
     private Boolean enableSwagger;
@@ -131,7 +127,6 @@ public class CodeGeneratorDTO {
         this.tables = DEFAULT_TABLES;
         this.tablePrefix = DEFAULT_TABLE_PREFIX;
         this.author = DEFAULT_AUTHOR;
-        this.fileOverride = DEFAULT_FILE_OVERRIDE;
         this.enableSwagger = DEFAULT_ENABLE_SWAGGER;
         this.openDir = DEFAULT_OPEN_DIR;
         this.outputDir = DEFAULT_OUTPUT_DIR;
@@ -213,13 +208,6 @@ public class CodeGeneratorDTO {
         return DEFAULT_AUTHOR;
     }
 
-    public Boolean getFileOverride() {
-        if (ObjectUtil.isNotNull(this.fileOverride)) {
-            return this.fileOverride;
-        }
-        return DEFAULT_FILE_OVERRIDE;
-    }
-
     public Boolean getEnableSwagger() {
         if (ObjectUtil.isNotNull(this.enableSwagger)) {
             return this.enableSwagger;
@@ -234,7 +222,7 @@ public class CodeGeneratorDTO {
         return DEFAULT_OPEN_DIR;
     }
 
-    public String parentPackage() {
+    public String getParentPackage() {
         if (ObjectUtil.isNotNull(this.parentPackage)) {
             return this.parentPackage;
         }

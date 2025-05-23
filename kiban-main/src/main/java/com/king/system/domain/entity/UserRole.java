@@ -13,7 +13,7 @@ import lombok.NoArgsConstructor;
  * 用户角色关系表
  *
  * @author ZengL
- * @since 2020-04-14
+ * @since 2022-04-14
  */
 @NoArgsConstructor
 @AllArgsConstructor

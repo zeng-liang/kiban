@@ -2,6 +2,8 @@ package com.king.system.domain.service;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.king.system.domain.entity.Authority;
+import com.king.system.domain.entity.Role;
 import com.king.system.domain.entity.RoleAuthority;
 import com.king.system.dto.page.RoleAuthorityPageCondition;
 
@@ -54,4 +56,20 @@ public interface IRoleAuthorityService extends IService<RoleAuthority> {
      * @return 资源角色关系
      */
     List<RoleAuthority> selectByAuthorityIds(List<Long> authorityIds);
+
+    /**
+     * 根据角色id查询资源
+     *
+     * @param roleIds 角色ids
+     * @return 资源
+     */
+    List<Authority> selectAuthorityByRoles(List<Long> roleIds);
+
+    /**
+     * 根据资源id角色
+     *
+     * @param authorityIds 资源ids
+     * @return 角色
+     */
+    List<Role> selectRolesByAuthorityIds(List<Long> authorityIds);
 }

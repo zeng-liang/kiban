@@ -1,8 +1,8 @@
 package com.king.common.response;
 
 import com.alibaba.fastjson.annotation.JSONField;
-import com.king.common.constants.Code;
-import com.king.common.constants.CommCode;
+import com.king.common.constants.enums.Code;
+import com.king.common.constants.enums.CommCode;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -11,8 +11,8 @@ import java.io.Serializable;
  * 响应结果
  *
  * @author ZengL
- * @since: 2022/11/4
- * @description: 响应内容
+ * @description 响应内容
+ * @since 2022/11/4
  */
 @Data
 public class Result<T> implements Serializable {
@@ -43,8 +43,12 @@ public class Result<T> implements Serializable {
         this.msg = msg;
     }
 
-    public static <T> Result<T> build() {
+    public static <T> Result<T> success() {
         return new Result<>(CommCode.SUCCESS);
+    }
+
+    public static <T> Result<T> fail() {
+        return new Result<>(CommCode.ERROR);
     }
 
     public static <T> Result<T> build(Code code) {

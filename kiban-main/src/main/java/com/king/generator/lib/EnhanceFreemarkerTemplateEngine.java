@@ -1,8 +1,8 @@
 package com.king.generator.lib;
 
-import com.baomidou.mybatisplus.generator.config.OutputFile;
 import com.baomidou.mybatisplus.generator.config.po.TableInfo;
 import com.baomidou.mybatisplus.generator.engine.FreemarkerTemplateEngine;
+import org.apache.commons.io.FilenameUtils;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
@@ -21,14 +21,11 @@ public class EnhanceFreemarkerTemplateEngine extends FreemarkerTemplateEngine {
         // objectMap 里的key可以在ftl文件中直接引用
         // https://copyfuture.com/blogs-details/20210404114118659h
         String entityName = tableInfo.getEntityName();
-        String otherPath = this.getPathInfo(OutputFile.other);
         customFile.forEach((key, value) -> {
             // 拼接路径
-            int index = key.lastIndexOf("/");
-            String path = key.substring(0, index);
-            String name = key.substring(index + 1);
-            String fileName = String.format(path + File.separator + entityName + "%s", name);
-            System.out.println(fileName);
+            String path = FilenameUtils.getFullPath(key);
+            String name = FilenameUtils.getName(key);
+            String fileName = String.format(path + entityName + "%s", name);
             this.outputFile(new File(fileName), objectMap, value, true);
         });
     }

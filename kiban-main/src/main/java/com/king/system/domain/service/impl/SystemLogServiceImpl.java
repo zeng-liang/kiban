@@ -17,8 +17,8 @@ import org.springframework.stereotype.Service;
 
 /**
  * @author ZengL
- * @since: 2024/1/31
- * @description: 系统日志
+ * @description 系统日志
+ * @since 2024/1/31
  */
 @Service
 public class SystemLogServiceImpl extends ServiceImpl<SystemLogMapper, SystemLog> implements ISystemLogService {

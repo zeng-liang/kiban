@@ -13,8 +13,8 @@ import java.util.concurrent.CompletableFuture;
 
 /**
  * @author ZengL
- * @since: 2023/11/21
- * @description: poc数据初始化
+ * @description poc数据初始化
+ * @since 2023-11-21
  */
 @Slf4j
 @Component

@@ -6,8 +6,8 @@ import org.apache.ibatis.annotations.Mapper;
 
 /**
  * @author ZengL
- * @since: 2022/11/4
- * @description:
+ * @description PocMapper
+ * @since 2022/11/4
  */
 @Mapper
 public interface PocMapper extends BaseMapper<Poc> {

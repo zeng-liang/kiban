@@ -18,8 +18,8 @@ import springfox.documentation.swagger2.annotations.EnableSwagger2;
 
 /**
  * @author ZengL
- * @since: 2022/11/4
- * @description: swagger配置
+ * @description swagger配置
+ * @since 2022/11/4
  */
 @Slf4j
 @Configuration

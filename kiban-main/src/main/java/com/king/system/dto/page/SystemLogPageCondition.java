@@ -8,8 +8,8 @@ import lombok.EqualsAndHashCode;
 
 /**
  * @author ZengL
- * @since: 2023/11/1
- * @description: 系统日志分页查询条件
+ * @description 系统日志分页查询条件
+ * @since 2023/11/1
  */
 @EqualsAndHashCode(callSuper = true)
 @Data

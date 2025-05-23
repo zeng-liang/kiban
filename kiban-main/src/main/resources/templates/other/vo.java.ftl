@@ -1,3 +1,4 @@
+package ${package.Parent}.vo;
 
 <#list table.importPackages as pkg>
 import ${pkg};
@@ -9,16 +10,17 @@ import com.king.common.model.BaseVO;
 import lombok.EqualsAndHashCode;
 
 /**
- * <p>
  * ${table.comment!}前端返回VO
- * </p>
  *
  * @author ${author}
+ * @description ${table.comment!}前端返回VO
  * @since ${date}
  */
 @EqualsAndHashCode(callSuper = true)
 @Data
+<#if swagger>
 @ApiModel("${table.comment!}VO")
+</#if>
 public class ${entity}VO extends BaseVO {
 
     private static final long serialVersionUID = -1L;

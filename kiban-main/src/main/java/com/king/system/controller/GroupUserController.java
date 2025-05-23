@@ -1,7 +1,7 @@
 package com.king.system.controller;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.king.common.constants.CommCode;
+import com.king.common.constants.enums.CommCode;
 import com.king.common.exception.KibanException;
 import com.king.common.model.BaseController;
 import com.king.common.response.PageResult;
@@ -22,8 +22,8 @@ import java.util.List;
 
 /**
  * @author ZengL
- * @since: 2023/11/1
- * @description: 用户组用户页面
+ * @description 用户组用户页面
+ * @since 2023/11/1
  */
 @RestController
 @Api(tags = "用户组用户页面")
@@ -35,7 +35,7 @@ public class GroupUserController extends BaseController {
     @Resource
     private IGroupUserService groupUserService;
 
-    @ApiOperation("新增")
+    @ApiOperation("用户组用户-新增")
     @PostMapping
     public Result<GroupUserVO> save(@RequestBody GroupUserDTO dto) {
         GroupUser model = this.groupUserConverter.toModel(dto);
@@ -43,7 +43,7 @@ public class GroupUserController extends BaseController {
         return Result.build(this.groupUserConverter.toVO(model));
     }
 
-    @ApiOperation("修改")
+    @ApiOperation("用户组用户-修改")
     @PutMapping
     public Result<GroupUserVO> update(@RequestBody GroupUserDTO dto) {
         GroupUser model = this.groupUserConverter.toModel(dto);
@@ -51,14 +51,14 @@ public class GroupUserController extends BaseController {
         return Result.build(this.groupUserConverter.toVO(model));
     }
 
-    @ApiOperation("删除")
+    @ApiOperation("用户组用户-删除")
     @DeleteMapping("{id}")
     public Result<Void> delete(@PathVariable long id) {
         this.groupUserService.removeById(id);
-        return Result.build();
+        return Result.success();
     }
 
-    @ApiOperation("查询")
+    @ApiOperation("用户组用户-查询")
     @GetMapping("{id}")
     public Result<GroupUserVO> findById(@PathVariable long id) {
         GroupUser model = this.groupUserService.getById(id);
@@ -68,7 +68,7 @@ public class GroupUserController extends BaseController {
         return Result.build(this.groupUserConverter.toVO(model));
     }
 
-    @ApiOperation("分页查询")
+    @ApiOperation("用户组用户-分页查询")
     @PostMapping("page")
     public Result<PageResult<GroupUserVO>> findPage(@RequestBody final GroupUserPageCondition condition) {
         Page<GroupUser> page = this.groupUserService.page(condition);

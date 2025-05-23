@@ -19,11 +19,13 @@ import java.util.List;
 @ApiModel("用户添加VO")
 public class UserRegisterVO {
 
-    @ApiModelProperty(value = "用户信息", required = true)
+    @ApiModelProperty("用户信息")
     private UserVO userVO;
-    @ApiModelProperty(value = "角色信息")
-    private List<RoleVO> roleVOS;
-    @ApiModelProperty(value = "用户组信息")
-    private List<GroupVO> groupVOS;
+
+    @ApiModelProperty("角色信息")
+    private List<RoleVO> roleVOList;
+
+    @ApiModelProperty("用户组信息")
+    private List<GroupVO> groupVOList;
 
 }

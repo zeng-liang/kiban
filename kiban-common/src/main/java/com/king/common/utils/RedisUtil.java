@@ -9,10 +9,7 @@ import org.springframework.util.CollectionUtils;
 
 import javax.annotation.PostConstruct;
 import javax.annotation.Resource;
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -138,7 +135,7 @@ public class RedisUtil {
         if (key != null) {
             return redisTemplate.opsForValue().get(key);
         }
-        return null;
+        return "";
     }
 
     /**
@@ -366,7 +363,7 @@ public class RedisUtil {
             return redisTemplate.opsForSet().members(key);
         } catch (Exception e) {
             e.printStackTrace();
-            return null;
+            return new HashSet<>();
         }
     }
 
@@ -445,7 +442,7 @@ public class RedisUtil {
      * @param values 值 可以是多个
      * @return 移除的个数
      */
-    public static long setRemove(String key, Object... values) {
+    public static long sDel(String key, Object... values) {
         try {
             return redisTemplate.opsForSet().remove(key, values);
         } catch (Exception e) {
@@ -504,7 +501,7 @@ public class RedisUtil {
             return redisTemplate.opsForList().range(key, start, end);
         } catch (Exception e) {
             e.printStackTrace();
-            return null;
+            return new ArrayList<>();
         }
     }
 

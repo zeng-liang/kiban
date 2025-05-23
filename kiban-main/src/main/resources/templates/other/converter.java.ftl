@@ -1,17 +1,17 @@
+package ${package.Parent}.converter;
 
 import com.king.common.model.BaseConverter;
 import org.springframework.stereotype.Component;
 import org.springframework.beans.BeanUtils;
 import ${package.Entity}.${entity};
-
-import javax.annotation.Resource;
+import ${package.Parent}.dto.${entity}DTO;
+import ${package.Parent}.vo.${entity}VO;
 
 /**
- * <p>
  * ${table.comment!}实体类转换器
- * </p>
  *
  * @author ${author}
+ * @description ${table.comment!}实体类转换器
  * @since ${date}
  */
 @Component

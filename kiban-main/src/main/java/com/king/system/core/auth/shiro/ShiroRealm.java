@@ -1,7 +1,7 @@
 package com.king.system.core.auth.shiro;
 
-import com.king.common.constants.BizConstant;
-import com.king.common.constants.CommCode;
+import com.king.common.constants.RedisConstant;
+import com.king.common.constants.enums.CommCode;
 import com.king.common.exception.KibanException;
 import com.king.common.utils.RedisUtil;
 import com.king.common.utils.UrlUtil;
@@ -20,12 +20,11 @@ import org.apache.shiro.realm.AuthorizingRealm;
 import org.apache.shiro.subject.PrincipalCollection;
 import org.springframework.stereotype.Service;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 
 import static com.king.common.constants.BizConstant.ALL_PERMISSION_ROLE;
-import static com.king.common.constants.BizConstant.AUTHORITIES_INFO;
+import static com.king.common.constants.ComConstant.SLASH;
 
 
 /**
@@ -51,7 +50,7 @@ public class ShiroRealm extends AuthorizingRealm {
     protected AuthenticationInfo doGetAuthenticationInfo(AuthenticationToken auth) throws UnauthorizedException {
         String token = auth.getCredentials().toString();
         // 开始认证，要AccessToken认证通过
-        String tokenValue = RedisUtil.get(String.format(BizConstant.LOGIN_INFO, token));
+        String tokenValue = RedisUtil.get(String.format(RedisConstant.LOGIN_INFO, token));
         if (StringUtils.isNotBlank(tokenValue) && JwtTokenUtil.verify(tokenValue)) {
             return new SimpleAuthenticationInfo(token, token, this.getName());
         }
@@ -96,7 +95,7 @@ public class ShiroRealm extends AuthorizingRealm {
     @Override
     public boolean isPermitted(PrincipalCollection principals, String permission) {
         CurrentUser currentUser = JwtTokenUtil.getJwtTokenUser(principals.toString());
-        if (!this.hasRoleAuthority(currentUser, permission) && !super.isPermitted(principals, permission)) {
+        if (!this.hasRoleAuthority(currentUser, permission)) {
             throw new KibanException(CommCode.USER_NO_PERMISSION);
         }
         return true;
@@ -117,17 +116,13 @@ public class ShiroRealm extends AuthorizingRealm {
         if (CollectionUtils.isEmpty(roles)) {
             return false;
         }
-        String pattern = permission.substring(0, permission.lastIndexOf("/") + 1);
-        String patternKey = String.format(AUTHORITIES_INFO, pattern);
-        Set<String> keys = RedisUtil.keys(patternKey);
-        if (CollectionUtils.isNotEmpty(keys)) {
-            for (String key : keys) {
-                String auth = RedisUtil.get(key);
-                List<String> authRoles = Arrays.asList(auth.split(","));
-                String replace = key.replace(AUTHORITIES_INFO.substring(0, AUTHORITIES_INFO.indexOf("%s")), "");
-                if (UrlUtil.urlMatch(replace, permission) && CollectionUtils.containsAny(roles, authRoles)) {
-                    return true;
-                }
+        String method = permission.substring(0, permission.indexOf(SLASH));
+        String url = permission.substring(permission.indexOf(SLASH));
+        for (String role : roles) {
+            String authorityKey = String.format(RedisConstant.AUTHORITIES_INFO, role, method);
+            Set<String> authorities = RedisUtil.sGet(authorityKey);
+            if (CollectionUtils.isNotEmpty(authorities)) {
+                return UrlUtil.urlMatch(authorities, url);
             }
         }
         return false;

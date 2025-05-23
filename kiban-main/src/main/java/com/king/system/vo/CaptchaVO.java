@@ -8,7 +8,8 @@ import lombok.NoArgsConstructor;
 
 /**
  * @author ZengL
- * @since: 2023/12/8
+ * @description 验证码VO
+ * @since 2023/12/8
  */
 @Data
 @AllArgsConstructor

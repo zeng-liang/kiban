@@ -1,13 +1,13 @@
 package com.king.common.exception;
 
-import com.king.common.constants.CommCode;
+import com.king.common.constants.enums.CommCode;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 /**
  * @author ZengL
- * @since: 2024/1/3
- * @description: 自定义异常
+ * @description 自定义异常
+ * @since 2024/1/3
  */
 @EqualsAndHashCode(callSuper = true)
 @Data
@@ -38,11 +38,8 @@ public class KibanException extends RuntimeException {
         this.errorMsg = commCode.getMessage();
     }
 
-    public KibanException(CommCode commCode, Throwable cause) {
-        super(commCode.getCode().toString());
-        this.errorCode = commCode.getCode();
-        this.errorName = commCode.getName();
-        this.errorMsg = commCode.getMessage();
+    public KibanException(Throwable cause) {
+        super(cause);
     }
 
     public KibanException(String errorMsg) {

@@ -1,7 +1,7 @@
 package com.king.system.controller;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.king.common.constants.CommCode;
+import com.king.common.constants.enums.CommCode;
 import com.king.common.exception.KibanException;
 import com.king.common.model.BaseController;
 import com.king.common.response.PageResult;
@@ -23,8 +23,8 @@ import java.util.List;
 
 /**
  * @author ZengL
- * @since: 2023/11/1
- * @description: 角色页面
+ * @description 角色页面
+ * @since 2023/11/1
  */
 @RestController
 @Api(tags = "角色页面")
@@ -36,7 +36,7 @@ public class RoleController extends BaseController {
     @Resource
     private IRoleService roleService;
 
-    @ApiOperation("新增")
+    @ApiOperation("角色-新增")
     @PostMapping
     public Result<RoleVO> save(@RequestBody RoleDTO dto) {
         Role model = this.roleInfoConverter.toModel(dto);
@@ -44,7 +44,7 @@ public class RoleController extends BaseController {
         return Result.build(this.roleInfoConverter.toVO(model));
     }
 
-    @ApiOperation("修改")
+    @ApiOperation("角色-修改")
     @PutMapping
     public Result<RoleVO> update(@RequestBody RoleDTO dto) {
         Role model = this.roleInfoConverter.toModel(dto);
@@ -52,14 +52,14 @@ public class RoleController extends BaseController {
         return Result.build(this.roleInfoConverter.toVO(model));
     }
 
-    @ApiOperation("删除")
+    @ApiOperation("角色-删除")
     @DeleteMapping("{id}")
     public Result<Void> delete(@PathVariable long id) {
         this.roleService.removeById(id);
-        return Result.build();
+        return Result.success();
     }
 
-    @ApiOperation("查询")
+    @ApiOperation("角色-查询")
     @GetMapping("{id}")
     public Result<RoleVO> findById(@PathVariable long id) {
         Role model = this.roleService.getById(id);
@@ -69,7 +69,7 @@ public class RoleController extends BaseController {
         return Result.build(this.roleInfoConverter.toVO(model));
     }
 
-    @ApiOperation("分页查询")
+    @ApiOperation("角色-分页查询")
     @PostMapping("page")
     public Result<PageResult<RoleVO>> findPage(@RequestBody @Valid final RolePageCondition condition) {
         Page<Role> page = this.roleService.page(condition);

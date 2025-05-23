@@ -10,24 +10,24 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.Valid;
 
 /**
- * @author: ZengL
- * @since: 2022/11/4
- * @description:
+ * @author ZengL
+ * @description 代码生成器控制器
+ * @since 2022/11/4
  */
 @RestController
 @Api(tags = "代码生成器页面")
 @RequestMapping("code-gen")
 public class GenController {
 
-    @ApiOperation("测试")
+    @ApiOperation("代码生成器-测试")
     @GetMapping("test")
     public Result<Void> test() {
         CodeGeneratorDTO dto = new CodeGeneratorDTO();
         CodeGeneratorUtil.execute(dto);
-        return Result.build();
+        return Result.success();
     }
 
-    @ApiOperation("新增")
+    @ApiOperation("代码生成器-新增")
     @PostMapping
     public Result<String> save(@Valid @RequestBody CodeGeneratorDTO dto) {
         CodeGeneratorUtil.execute(dto);

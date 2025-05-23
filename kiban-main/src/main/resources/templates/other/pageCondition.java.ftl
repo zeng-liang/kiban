@@ -1,3 +1,4 @@
+package ${package.Parent}.dto.page;
 
 <#list table.importPackages as pkg>
 import ${pkg};
@@ -9,16 +10,17 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.EqualsAndHashCode;
 
 /**
- * <p>
  * ${table.comment!}分页参数
- * </p>
  *
  * @author ${author}
+ * @description ${table.comment!}分页参数
  * @since ${date}
  */
 @EqualsAndHashCode(callSuper = true)
 @Data
+<#if swagger>
 @ApiModel("${table.comment!}分页查询条件")
+</#if>
 public class ${entity}PageCondition extends BasePageCondition {
 
     private static final long serialVersionUID = -1L;

@@ -13,7 +13,7 @@ import lombok.NoArgsConstructor;
  * 权限表
  *
  * @author ZengL
- * @since 2020-04-14
+ * @since 2022-04-14
  * id 1-999 菜单
  * id 1000-9999 页面
  * id 10000-99999 按钮
@@ -35,7 +35,7 @@ public class Authority extends MybatisBaseEntity {
     @TableField("name")
     private String name;
 
-    @ApiModelProperty(value = "资源类型MENU、PAGE、BUTTON", notes = "MENU菜单，PAGE具体页面，BUTTON按钮")
+    @ApiModelProperty(value = "资源类型MENU、PAGE、BUTTON INTERFACE", notes = "MENU菜单，PAGE具体页面，BUTTON按钮，INTERFACE接口")
     @TableField("type")
     private String type;
 

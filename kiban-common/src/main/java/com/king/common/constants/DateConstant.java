@@ -3,9 +3,9 @@ package com.king.common.constants;
 import java.text.SimpleDateFormat;
 
 /**
- * @author: ZengL
- * @since: 2024/2/27
- * @description: 时间格式常量
+ * @author ZengL
+ * @description 时间格式常量
+ * @since 2024-2-27
  */
 public class DateConstant {
     /**

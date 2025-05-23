@@ -13,11 +13,10 @@ import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
 
 /**
- * <p>
  * ${table.comment!}实体类
- * </p>
  *
  * @author ${author}
+ * @description ${table.comment!}实体类
  * @since ${date}
  */
 @EqualsAndHashCode(callSuper = true)
@@ -45,6 +44,7 @@ public class ${entity} extends MybatisBaseEntity {
      */
         </#if>
     </#if>
+    @TableField("${field.annotationColumnName}")
     private ${field.propertyType} ${field.propertyName};
     </#if>
 </#list>

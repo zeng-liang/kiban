@@ -86,6 +86,9 @@ public class SystemLogAspect {
         // 记录执行时间
         long startTime = System.currentTimeMillis();
         Result result = (Result) joinPoint.proceed(joinPoint.getArgs());
+        if (ObjectUtil.isEmpty(result)) {
+            result = new Result(0, "未知", "未知");
+        }
         long endTime = System.currentTimeMillis();
         long totalTime = endTime - startTime;
         // 插入系统日志表
@@ -123,7 +126,7 @@ public class SystemLogAspect {
                 return currentUser;
             }
         } catch (Exception e) {
-            log.error(e.getMessage(), e);
+            log.error("用户信息不存在返回默认值");
         }
         return null;
     }

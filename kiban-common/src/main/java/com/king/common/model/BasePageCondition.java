@@ -8,7 +8,7 @@ import java.io.Serializable;
 
 /**
  * @author ZengL
- * @since: 2022/7/5
+ * @since 2022/7/5
  */
 @Data
 @ToString

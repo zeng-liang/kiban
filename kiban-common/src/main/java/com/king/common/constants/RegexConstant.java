@@ -43,9 +43,13 @@ public class RegexConstant {
      */
     public static final String REGEX_ZH = "^[\\u4e00-\\u9fa5]+$";
     /**
-     * 正则：用户名，取值范围为a-z,A-Z,0-9,"_",汉字，不能以"_"结尾,用户名必须是4-20位
+     * 正则：用户名，取值范围以字母开头，包含字母数字下划线和连字符4-20位且不以_和-结尾
      */
-    public static final String REGEX_USERNAME = "^[\\w\\u4e00-\\u9fa5]{4,20}(?<!_)$";
+    public static final String REGEX_USERNAME = "^[A-Za-z][A-za-z0-9_-]{3,19}(?<!_)(?<!-)$";
+    /**
+     * 正则：密码强度，取值范围6-20位，包含数字和字母
+     */
+    public static final String REGEX_PASSWORD = "^(?![0-9]+$)(?![a-zA-Z]+$)[0-9A-Za-z]{6,20}$";
     /**
      * 正则：yyyy-MM-dd格式的日期校验，已考虑平闰年
      */
@@ -98,4 +102,8 @@ public class RegexConstant {
      * 正则：负浮点数
      */
     public static final String REGEX_NEGATIVE_FLOAT = "^-[1-9]\\d*\\.\\d*|-0\\.\\d*[1-9]\\d*$";
+    /**
+     * 正则：性别 M男 F女
+     */
+    public static final String REGEX_SEX = "^(M|F)$";
 }

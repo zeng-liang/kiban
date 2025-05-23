@@ -7,14 +7,11 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
-import org.hibernate.validator.constraints.Length;
-
-import javax.validation.constraints.NotBlank;
 
 /**
  * @author ZengL
- * @since: 2023/11/1
- * @description: 用户组VO
+ * @description 用户组VO
+ * @since 2023/11/1
  */
 @EqualsAndHashCode(callSuper = true)
 @Data
@@ -27,14 +24,10 @@ public class GroupVO extends BaseVO {
     @ApiModelProperty("父组id")
     private Long parent;
 
-    @ApiModelProperty(value = "用户组名称", required = true)
-    @NotBlank(message = "用户组名称不能为空")
-    @Length(min = 1, max = 20, message = "用户组名称长度不合法")
+    @ApiModelProperty("用户组名称")
     private String name;
 
-    @ApiModelProperty(value = "用户组代码", required = true)
-    @NotBlank(message = "用户组代码不能为空")
-    @Length(min = 1, max = 20, message = "用户组代码长度不合法")
+    @ApiModelProperty("用户组代码")
     private String code;
 
 }

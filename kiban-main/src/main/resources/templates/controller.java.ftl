@@ -21,17 +21,19 @@ import ${superControllerClassPackage};
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 </#if>
+import ${package.Parent}.dto.${entity}DTO;
+import ${package.Parent}.vo.${entity}VO;
+import ${package.Parent}.converter.${entity}Converter;
 
 import java.util.List;
 import javax.annotation.Resource;
 import javax.validation.Valid;
 
 /**
- * <p>
  * ${table.comment!}前端控制器
- * </p>
  *
  * @author ${author}
+ * @description ${table.comment!}前端控制器
  * @since ${date}
  */
 <#if restControllerStyle>
@@ -51,10 +53,10 @@ public class ${table.controllerName} {
     private ${entity}Converter ${table.entityPath}Converter;
 
     <#if swagger>
-    @ApiOperation("${table.comment!}新增")
+    @ApiOperation("${table.comment!}-新增")
     <#else>
     /**
-     * ${table.comment!}新增
+     * ${table.comment!}-新增
      */
     </#if>
     @PostMapping
@@ -65,10 +67,10 @@ public class ${table.controllerName} {
     }
 
     <#if swagger>
-    @ApiOperation("${table.comment!}修改")
+    @ApiOperation("${table.comment!}-修改")
     <#else>
     /**
-     * ${table.comment!}修改
+     * ${table.comment!}-修改
      */
     </#if>
     @PutMapping
@@ -79,36 +81,23 @@ public class ${table.controllerName} {
     }
 
     <#if swagger>
-    @ApiOperation("${table.comment!}根据id删除")
+    @ApiOperation("${table.comment!}-批量删除")
     <#else>
     /**
-     * ${table.comment!}根据id删除
+     * ${table.comment!}-批量删除
      */
     </#if>
-    @DeleteMapping("{id}")
-    public Result<Void> delete(@PathVariable Long id) {
-        this.${table.entityPath}Service.removeById(id);
-        return Result.build();
-    }
-
-    <#if swagger>
-    @ApiOperation("${table.comment!}根据id批量删除")
-    <#else>
-    /**
-     * ${table.comment!}根据id批量删除
-     */
-    </#if>
-    @PostMapping("del/batch")
+    @PostMapping("del")
     public Result<Void> deleteBatch(@RequestBody List<Long> ids) {
         this.${table.entityPath}Service.removeByIds(ids);
         return Result.build();
     }
 
     <#if swagger>
-    @ApiOperation("${table.comment!}根据id查询单个数据")
+    @ApiOperation("${table.comment!}-查询")
     <#else>
     /**
-     * ${table.comment!}根据id查询单个数据
+     * ${table.comment!}-查询
      */
     </#if>
     @GetMapping("{id}")
@@ -118,23 +107,10 @@ public class ${table.controllerName} {
     }
 
     <#if swagger>
-    @ApiOperation("${table.comment!}查询所有")
+    @ApiOperation("${table.comment!}-分页查询")
     <#else>
     /**
-     * ${table.comment!}查询所有
-     */
-    </#if>
-    @GetMapping
-    public Result<List<${entity}VO>> findAll() {
-        List<${entity}> models = this.${table.entityPath}Service.list();
-        return Result.build(this.${table.entityPath}Converter.toListVO(models));
-    }
-
-    <#if swagger>
-    @ApiOperation("${table.comment!}分页查询")
-    <#else>
-    /**
-     * ${table.comment!}分页查询
+     * ${table.comment!}-分页查询
      */
     </#if>
     @PostMapping("page")

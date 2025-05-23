@@ -36,10 +36,6 @@ public class CodeGeneratorUtil {
                 .globalConfig(builder -> {
                     // 设置作者
                     builder.author(dto.getAuthor());
-                    // 生成文件是否覆盖
-                    if (dto.getFileOverride()) {
-                        builder.fileOverride();
-                    }
                     // 开启 swagger 模式
                     if (dto.getEnableSwagger()) {
                         builder.enableSwagger();

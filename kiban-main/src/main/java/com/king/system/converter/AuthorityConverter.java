@@ -1,6 +1,6 @@
 package com.king.system.converter;
 
-import com.king.common.constants.CommCode;
+import com.king.common.constants.enums.CommCode;
 import com.king.common.exception.KibanException;
 import com.king.common.model.BaseConverter;
 import com.king.system.domain.entity.Authority;
@@ -20,8 +20,8 @@ import java.util.stream.Collectors;
 
 /**
  * @author ZengL
- * @since: 2023/11/1
- * @description: 资源权限转换器
+ * @description 资源权限转换器
+ * @since 2023/11/1
  */
 @Component
 public class AuthorityConverter extends BaseConverter<Authority, AuthorityDTO, AuthorityVO> {
@@ -50,6 +50,12 @@ public class AuthorityConverter extends BaseConverter<Authority, AuthorityDTO, A
         return vo;
     }
 
+    /**
+     * 资源菜单转换
+     *
+     * @param model 资源
+     * @return 菜单
+     */
     public AuthorityMenuVO toAuthorityMenu(Authority model) {
         AuthorityMenuVO vo = new AuthorityMenuVO();
         BeanUtils.copyProperties(model, vo);
@@ -62,11 +68,18 @@ public class AuthorityConverter extends BaseConverter<Authority, AuthorityDTO, A
         return vo;
     }
 
+    /**
+     * 资源菜单列表转换
+     *
+     * @param modelList 资源列表
+     * @return 菜单列表
+     */
     public final List<AuthorityMenuVO> toListAuthorityMenu(final List<Authority> modelList) {
         if (CollectionUtils.isEmpty(modelList)) {
             return Collections.emptyList();
         }
         return modelList.stream().map(this::toAuthorityMenu).collect(Collectors.toList());
     }
+
 
 }

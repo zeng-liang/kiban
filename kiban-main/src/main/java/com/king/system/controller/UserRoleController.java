@@ -1,7 +1,7 @@
 package com.king.system.controller;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.king.common.constants.CommCode;
+import com.king.common.constants.enums.CommCode;
 import com.king.common.exception.KibanException;
 import com.king.common.model.BaseController;
 import com.king.common.response.PageResult;
@@ -22,8 +22,8 @@ import java.util.List;
 
 /**
  * @author ZengL
- * @since: 2023/11/1
- * @description: 用户角色页面
+ * @description 用户角色页面
+ * @since 2023/11/1
  */
 @RestController
 @Api(tags = "用户角色页面")
@@ -35,7 +35,7 @@ public class UserRoleController extends BaseController {
     @Resource
     private IUserRoleService userRoleService;
 
-    @ApiOperation("新增")
+    @ApiOperation("用户角色-新增")
     @PostMapping
     public Result<UserRoleVO> save(@RequestBody UserRoleDTO dto) {
         UserRole model = this.userRoleConverter.toModel(dto);
@@ -43,7 +43,7 @@ public class UserRoleController extends BaseController {
         return Result.build(this.userRoleConverter.toVO(model));
     }
 
-    @ApiOperation("修改")
+    @ApiOperation("用户角色-修改")
     @PutMapping
     public Result<UserRoleVO> update(@RequestBody UserRoleDTO dto) {
         UserRole model = this.userRoleConverter.toModel(dto);
@@ -51,14 +51,14 @@ public class UserRoleController extends BaseController {
         return Result.build(this.userRoleConverter.toVO(model));
     }
 
-    @ApiOperation("删除")
+    @ApiOperation("用户角色-删除")
     @DeleteMapping("{id}")
     public Result<Void> delete(@PathVariable long id) {
         this.userRoleService.removeById(id);
-        return Result.build();
+        return Result.success();
     }
 
-    @ApiOperation("查询")
+    @ApiOperation("用户角色-查询")
     @GetMapping("{id}")
     public Result<UserRoleVO> findById(@PathVariable long id) {
         UserRole model = this.userRoleService.getById(id);
@@ -68,7 +68,7 @@ public class UserRoleController extends BaseController {
         return Result.build(this.userRoleConverter.toVO(model));
     }
 
-    @ApiOperation("分页查询")
+    @ApiOperation("用户角色-分页查询")
     @PostMapping("page")
     public Result<PageResult<UserRoleVO>> findPage(@RequestBody final UserRolePageCondition condition) {
         Page<UserRole> page = this.userRoleService.page(condition);

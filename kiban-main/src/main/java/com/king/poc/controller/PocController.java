@@ -1,7 +1,7 @@
 package com.king.poc.controller;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.king.common.constants.CommCode;
+import com.king.common.constants.enums.CommCode;
 import com.king.common.exception.KibanException;
 import com.king.common.response.PageResult;
 import com.king.common.response.Result;
@@ -25,8 +25,8 @@ import java.util.List;
 
 /**
  * @author ZengL
- * @since: 2022/11/4
- * @description:
+ * @description poc控制器
+ * @since 2022/11/4
  */
 @RestController
 @Api(tags = "poc页面")
@@ -37,14 +37,14 @@ public class PocController {
     @Resource
     private IPocService pocService;
 
-    @ApiOperation("hello")
+    @ApiOperation("poc-hello")
     @GetMapping("hello")
     public Result<String> getHello() {
         System.out.println("logback 访问hello");
         return Result.build("HelleController Success!");
     }
 
-    @ApiOperation("新增")
+    @ApiOperation("poc-新增")
     @PostMapping
     public Result<PocVO> save(@RequestBody PocDTO dto) {
         Poc model = this.pocConverter.toModel(dto);
@@ -52,7 +52,7 @@ public class PocController {
         return Result.build(this.pocConverter.toVO(model));
     }
 
-    @ApiOperation("修改")
+    @ApiOperation("poc-修改")
     @PutMapping
     public Result<PocVO> update(@RequestBody PocDTO dto) {
         Poc model = this.pocConverter.toModel(dto);
@@ -60,14 +60,14 @@ public class PocController {
         return Result.build(this.pocConverter.toVO(model));
     }
 
-    @ApiOperation("删除")
+    @ApiOperation("poc-删除")
     @DeleteMapping("{id}")
     public Result<Void> delete(@PathVariable long id) {
         this.pocService.removeById(id);
-        return Result.build();
+        return Result.success();
     }
 
-    @ApiOperation("查询")
+    @ApiOperation("poc-查询")
     @GetMapping("{id}")
     public Result<PocVO> findById(@PathVariable long id) {
         Poc model = this.pocService.getById(id);
@@ -77,7 +77,7 @@ public class PocController {
         return Result.build(this.pocConverter.toVO(model));
     }
 
-    @ApiOperation("分页查询")
+    @ApiOperation("poc-分页查询")
     @PostMapping("page")
     public Result<PageResult<PocVO>> findPage(@RequestBody @Valid final PocPageCondition condition) {
         Page<Poc> page = this.pocService.page(condition);
@@ -92,4 +92,53 @@ public class PocController {
         LocalDate lastMenstruationDate = LocalDate.parse(lastMenstruation, dateTimeFormatter);
         return Result.build(this.pocService.calculatePregnancy(lastMenstruationDate));
     }
+
+    @ApiOperation("poc-文件解密")
+    @PostMapping("/decrypt")
+    public Result<Void> decrypt(HttpServletResponse response, @RequestParam("file") MultipartFile file, @RequestParam("type") Integer type) throws Exception {
+        String inputFile = "D:\\test\\abc基本信息.txt";
+        if (type.equals(1)) {
+            AESUtil.decryptFile(inputFile, "D:\\test\\abc基本信息111.txt", null);
+        } else if (type.equals(2)) {
+            response.reset();
+            response.addHeader("Access-Control-Expose-Headers", "Content-Disposition");
+            response.setContentType("application/octet-stream");
+            response.setHeader("Content-Disposition", "attachment;fileName=\"" + UriUtils.encode("fileNameabc基本信息", "UTF-8") + "\"");
+            AESUtil.decryptFile(inputFile, response.getOutputStream(), null);
+        } else if (type.equals(3)) {
+            AESUtil.decryptFile(file.getInputStream(), "D:\\test\\abc基本信息333.txt", null);
+        } else if (type.equals(4)) {
+            response.reset();
+            response.addHeader("Access-Control-Expose-Headers", "Content-Disposition");
+            response.setContentType("application/octet-stream");
+            response.setHeader("Content-Disposition", "attachment;fileName=\"" + UriUtils.encode("fileNameabc基本信息", "UTF-8") + "\"");
+            AESUtil.decryptFile(file.getInputStream(), response.getOutputStream(), null);
+        }
+        return Result.success();
+    }
+
+    @ApiOperation("poc-文件加密")
+    @PostMapping("/encrypt")
+    public Result<Void> encrypt(HttpServletResponse response, @RequestParam("file") MultipartFile file, @RequestParam("type") Integer type) throws Exception {
+        String inputFile = "C:\\00_Work\\00_WorkSpace\\基本信息 - 副本.txt";
+        if (type.equals(1)) {
+            AESUtil.encryptFile(inputFile, "D:\\test\\enc基本信息111.txt", null);
+        } else if (type.equals(2)) {
+            response.reset();
+            response.addHeader("Access-Control-Expose-Headers", "Content-Disposition");
+            response.setContentType("application/octet-stream");
+            response.setHeader("Content-Disposition", "attachment;fileName=\"" + UriUtils.encode("fileNameabc基本信息", "UTF-8") + "\"");
+            AESUtil.encryptFile(inputFile, response.getOutputStream(), null);
+        } else if (type.equals(3)) {
+            AESUtil.encryptFile(file.getInputStream(), "D:\\test\\enc基本信息333.txt", null);
+        } else if (type.equals(4)) {
+            response.reset();
+            response.addHeader("Access-Control-Expose-Headers", "Content-Disposition");
+            response.setContentType("application/octet-stream");
+            response.setHeader("Content-Disposition", "attachment;fileName=\"" + UriUtils.encode("fileNameabc基本信息", "UTF-8") + "\"");
+            AESUtil.encryptFile(file.getInputStream(), response.getOutputStream(), null);
+        }
+        return Result.success();
+    }
+
 }

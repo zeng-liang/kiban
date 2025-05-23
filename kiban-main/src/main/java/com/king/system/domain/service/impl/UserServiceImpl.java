@@ -4,8 +4,8 @@ import cn.hutool.core.util.ObjectUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.king.common.constants.RedisConstant;
 import com.king.common.constants.enums.DataStatusEnum;
-import com.king.common.constants.enums.SexEnum;
 import com.king.common.constants.enums.SortEnum;
 import com.king.common.exception.KibanException;
 import com.king.common.model.BasePageCondition;
@@ -17,7 +17,6 @@ import com.king.common.utils.ShiroKitUtil;
 import com.king.system.converter.GroupConverter;
 import com.king.system.converter.RoleConverter;
 import com.king.system.converter.UserConverter;
-import com.king.system.core.auth.jwt.CurrentUser;
 import com.king.system.core.auth.jwt.JwtTokenUtil;
 import com.king.system.domain.entity.*;
 import com.king.system.domain.mapper.UserMapper;
@@ -27,6 +26,7 @@ import com.king.system.dto.RoleDTO;
 import com.king.system.dto.UserRegisterDTO;
 import com.king.system.dto.page.UserPageCondition;
 import com.king.system.vo.GroupVO;
+import com.king.system.vo.LoginUserVO;
 import com.king.system.vo.RoleVO;
 import com.king.system.vo.UserRegisterVO;
 import lombok.extern.slf4j.Slf4j;
@@ -38,13 +38,11 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
+import java.util.stream.Collectors;
 
 import static com.king.common.constants.BizConstant.*;
-import static com.king.common.constants.CommCode.*;
+import static com.king.common.constants.enums.CommCode.*;
 
 /**
  * 用户处理业务层
@@ -70,6 +68,10 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
     private RoleConverter roleConverter;
     @Resource
     private GroupConverter groupConverter;
+    @Resource
+    private IAuthorityService authorityService;
+    @Resource
+    private IRoleAuthorityService roleAuthorityService;
 
     @Override
     public Page<User> page(UserPageCondition condition) {
@@ -81,6 +83,24 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
             queryWrapper.like(User::getName, condition.getUserName());
         }
         return this.baseMapper.selectPage(page, queryWrapper);
+    }
+
+    @Override
+    public List<Authority> authorityMenus(List<String> roles) {
+        List<Authority> authorities = new ArrayList<>();
+        if (CollectionUtils.isNotEmpty(roles)) {
+            if (roles.contains(ALL_PERMISSION_ROLE)) {
+                authorities = this.authorityService.selectMenusByIds(null);
+            } else {
+                List<Long> roleIds = roles.stream().map(Long::parseLong).collect(Collectors.toList());
+                List<RoleAuthority> roleAuthorities = this.roleAuthorityService.selectByRoleIds(roleIds);
+                if (CollectionUtils.isNotEmpty(roleAuthorities)) {
+                    List<Long> authorityIds = roleAuthorities.stream().map(RoleAuthority::getAuthorityId).collect(Collectors.toList());
+                    authorities = this.authorityService.selectMenusByIds(authorityIds);
+                }
+            }
+        }
+        return authorities;
     }
 
     /**
@@ -149,7 +169,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
     }
 
     @Override
-    public void initUser(Long id, String name, Integer age, String pinYin, SexEnum sex, LocalDate birth,
+    public void initUser(Long id, String name, Integer age, String pinYin, String sex, LocalDate birth,
                          String account, String password, String nickName, String email, String mobile, String phone,
                          String photo, String address, String idCard) {
         if (ObjectUtil.isNull(id) || this.getById(id) == null) {
@@ -182,23 +202,53 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
     }
 
     @Override
-    public Page<User> getLoginUsers(BasePageCondition condition) {
+    public Page<LoginUserVO> getLoginUsers(BasePageCondition condition) {
         List<Long> userIds = new ArrayList<>();
-        Set<String> loginKeys = RedisUtil.keys(LOGIN_INFO.substring(0, LOGIN_INFO.indexOf("%s")));
+        Map<String, String> authorizations = new HashMap<>(16);
+        Set<String> loginKeys = RedisUtil.keys(RedisConstant.LOGIN_INFO.substring(0, RedisConstant.LOGIN_INFO.indexOf("%s")));
         for (String loginKey : loginKeys) {
-            String id = JwtTokenUtil.getSubject(loginKey.substring(LOGIN_INFO.indexOf("%s")));
+            String token = loginKey.substring(RedisConstant.LOGIN_INFO.indexOf("%s"));
+            String id = JwtTokenUtil.getSubject(token);
             userIds.add(Long.parseLong(id));
+            authorizations.put(id, token);
         }
         List<User> users = this.listByIds(userIds);
-        return PageUtil.getPages(condition.getPageNum(), condition.getPageSize(), users);
+        List<LoginUserVO> userVOList = this.userConverter.toListLoginUserVO(users);
+        userVOList.forEach(loginUser -> loginUser.setAuthorization(authorizations.get(String.valueOf(loginUser.getId()))));
+        return PageUtil.getPages(condition.getPageNum(), condition.getPageSize(), userVOList);
     }
 
     @Override
-    public void offline(CurrentUser currentUser) {
-        if (ObjectUtil.isNotNull(currentUser.getAuthorization())) {
-            String key = String.format(LOGIN_INFO, currentUser.getAuthorization());
-            RedisUtil.del(key);
+    public void offline(String authorization) {
+        if (StringUtils.isBlank(authorization)) {
+            throw new KibanException(PARAM_IS_BLANK);
         }
+        if (authorization.equals(JwtTokenUtil.getCurrentToken())) {
+            throw new KibanException(CAN_NOT_OFFLINE_YOURSELF);
+        }
+        String key = String.format(RedisConstant.LOGIN_INFO, authorization);
+        RedisUtil.del(key);
+    }
+
+    @Override
+    public User selectByEmail(String email) {
+        LambdaQueryWrapper<User> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+        lambdaQueryWrapper.orderByDesc(User::getUpdateTime);
+        lambdaQueryWrapper.eq(User::getEmail, email);
+        lambdaQueryWrapper.eq(User::getDelFlag, DataStatusEnum.NO_DELETE_FLAG.getValue());
+        lambdaQueryWrapper.last("limit 1");
+        return this.baseMapper.selectOne(lambdaQueryWrapper);
+
+    }
+
+    @Override
+    public User selectByMobile(String mobile) {
+        LambdaQueryWrapper<User> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+        lambdaQueryWrapper.orderByDesc(User::getUpdateTime);
+        lambdaQueryWrapper.eq(User::getMobile, mobile);
+        lambdaQueryWrapper.eq(User::getDelFlag, DataStatusEnum.NO_DELETE_FLAG.getValue());
+        lambdaQueryWrapper.last("limit 1");
+        return this.baseMapper.selectOne(lambdaQueryWrapper);
     }
 
     /**
@@ -241,12 +291,12 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
      * @param user           用户
      */
     private void setGroupUser(UserRegisterDTO dto, UserRegisterVO userRegisterVO, User user) {
-        List<GroupDTO> groupDTOS = dto.getGroupDTOS();
-        if (CollectionUtils.isEmpty(groupDTOS)) {
+        List<GroupDTO> groupDTOList = dto.getGroupDTOS();
+        if (CollectionUtils.isEmpty(groupDTOList)) {
             throw new KibanException(PARAM_IS_BLANK);
         }
-        List<GroupVO> groutVOS = new ArrayList<>();
-        for (GroupDTO groupDTO : groupDTOS) {
+        List<GroupVO> groupVOList = new ArrayList<>();
+        for (GroupDTO groupDTO : groupDTOList) {
             if (groupDTO.isNew()) {
                 throw new KibanException(DATA_NOT_FOUND);
             }
@@ -258,9 +308,9 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
             groupUser.setUserId(user.getId());
             groupUser.setGroupId(REGULAR_USERS_GROUP);
             this.groupUserService.save(groupUser);
-            groutVOS.add(this.groupConverter.toVO(group));
+            groupVOList.add(this.groupConverter.toVO(group));
         }
-        userRegisterVO.setGroupVOS(groutVOS);
+        userRegisterVO.setGroupVOList(groupVOList);
     }
 
     /**
@@ -271,12 +321,12 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
      * @param user           用户
      */
     private void setUserRole(UserRegisterDTO dto, UserRegisterVO userRegisterVO, User user) {
-        List<RoleDTO> roleDTOS = dto.getRoleDTOS();
-        if (CollectionUtils.isEmpty(roleDTOS)) {
+        List<RoleDTO> roleDTOList = dto.getRoleDTOS();
+        if (CollectionUtils.isEmpty(roleDTOList)) {
             throw new KibanException(PARAM_IS_BLANK);
         }
-        List<RoleVO> roleVOS = new ArrayList<>();
-        for (RoleDTO roleDTO : roleDTOS) {
+        List<RoleVO> roleVOList = new ArrayList<>();
+        for (RoleDTO roleDTO : roleDTOList) {
             if (roleDTO.isNew()) {
                 throw new KibanException(DATA_NOT_FOUND);
             }
@@ -288,9 +338,9 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
             userRole.setUserId(user.getId());
             userRole.setRoleId(roleDTO.getId());
             this.userRoleService.save(userRole);
-            roleVOS.add(this.roleConverter.toVO(role));
+            roleVOList.add(this.roleConverter.toVO(role));
         }
-        userRegisterVO.setRoleVOS(roleVOS);
+        userRegisterVO.setRoleVOList(roleVOList);
     }
 
 }

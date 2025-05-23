@@ -9,9 +9,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * @author: ZengL
- * @since: 2023/2/10
- * @description:
+ * @author ZengL
+ * @description 分页工具
+ * @since 2023/2/10
  */
 @Getter
 @Setter
@@ -26,7 +26,6 @@ public class PageUtil<T> implements Serializable {
      * @param pageSize    每一页的数据条数
      * @param list        要进行分页的数据列表
      * @return 当前页要展示的数据
-     * @author pochettino
      */
     public static <T> Page<T> getPages(Integer currentPage, Integer pageSize, List<T> list) {
         Page<T> page = new Page<>();

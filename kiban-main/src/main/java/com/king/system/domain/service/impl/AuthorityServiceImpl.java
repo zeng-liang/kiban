@@ -16,8 +16,11 @@ import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
+
+import static com.king.common.constants.BizConstant.*;
 
 /**
  * 权限service
@@ -44,7 +47,7 @@ public class AuthorityServiceImpl extends ServiceImpl<AuthorityMapper, Authority
     @Override
     public List<Authority> selectMenusByIds(List<Long> ids) {
         LambdaQueryWrapper<Authority> queryWrapper = new LambdaQueryWrapper<>();
-        queryWrapper.isNotNull(Authority::getType);
+        queryWrapper.in(Authority::getType, Arrays.asList(MENU, PAGE, BUTTON));
         if (CollectionUtils.isNotEmpty(ids)) {
             queryWrapper.in(Authority::getId, ids);
         }

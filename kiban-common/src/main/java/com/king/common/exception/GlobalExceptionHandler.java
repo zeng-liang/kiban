@@ -1,6 +1,6 @@
 package com.king.common.exception;
 
-import com.king.common.constants.CommCode;
+import com.king.common.constants.enums.CommCode;
 import com.king.common.response.Result;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -22,7 +22,7 @@ import java.util.stream.Collectors;
 
 /**
  * @author ZengL
- * @description: 自定义异常处理
+ * @description 自定义异常处理
  */
 @Slf4j
 @ControllerAdvice
@@ -36,7 +36,7 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(value = KibanException.class)
     @ResponseBody
-    @ApiOperation("业务异常")
+    @ApiOperation("自定义异常-业务异常")
     public Result<Object> kibanExceptionHandler(KibanException e) {
         log.error("发生业务异常！原因是:", e);
         return Result.build(e.getErrorCode(), e.getErrorName(), e.getErrorMsg());
@@ -50,7 +50,7 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(value = NullPointerException.class)
     @ResponseBody
-    @ApiOperation("空指针异常")
+    @ApiOperation("自定义异常-空指针异常")
     public Result<Object> exceptionHandler(NullPointerException e) {
         log.error("发生空指针异常！原因是:", e);
         return Result.build(CommCode.ERROR);
@@ -65,7 +65,7 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseBody
-    @ApiOperation("校验异常")
+    @ApiOperation("自定义异常-参数校验异常")
     public Result<Object> exceptionHandler(MethodArgumentNotValidException e) {
         log.error("发生MethodArgumentNotValidException校验异常！原因是:", e);
         BindingResult bindingResult = e.getBindingResult();
@@ -81,6 +81,7 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(BindException.class)
     @ResponseBody
+    @ApiOperation("自定义异常-Bind校验异常")
     public Result<Object> bindExceptionHandler(BindException e) {
         log.error("发生BindException校验异常！原因是:", e);
         BindingResult bindingResult = e.getBindingResult();
@@ -96,6 +97,7 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(ConstraintViolationException.class)
     @ResponseBody
+    @ApiOperation("自定义异常-格式错误校验异常")
     public Result<Object> constraintViolationExceptionHandler(ConstraintViolationException e) {
         String message = e.getConstraintViolations().stream().map(ConstraintViolation::getMessage).collect(Collectors.joining());
         log.error("发生ConstraintViolationException校验异常！原因是:", e);
@@ -114,7 +116,7 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(value = Exception.class)
     @ResponseBody
-    @ApiOperation("未知异常")
+    @ApiOperation("自定义异常-未知异常")
     public Result<Object> exceptionHandler(Exception e) {
         log.error("发生未知异常！原因是:", e);
         return Result.build(CommCode.UNKNOWN);

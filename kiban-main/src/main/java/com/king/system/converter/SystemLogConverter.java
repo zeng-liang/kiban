@@ -1,6 +1,6 @@
 package com.king.system.converter;
 
-import com.king.common.constants.CommCode;
+import com.king.common.constants.enums.CommCode;
 import com.king.common.exception.KibanException;
 import com.king.common.model.BaseConverter;
 import com.king.system.domain.entity.SystemLog;
@@ -15,8 +15,8 @@ import javax.annotation.Resource;
 
 /**
  * @author ZengL
- * @since: 2023/11/1
- * @description: 用户角色转换器
+ * @description 用户角色转换器
+ * @since 2023/11/1
  */
 @Component
 public class SystemLogConverter extends BaseConverter<SystemLog, SystemLogDTO, SystemLogVO> {

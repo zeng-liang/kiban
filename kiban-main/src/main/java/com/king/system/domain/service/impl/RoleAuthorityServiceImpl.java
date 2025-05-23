@@ -6,22 +6,35 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.king.common.constants.enums.DataStatusEnum;
 import com.king.common.constants.enums.SortEnum;
 import com.king.common.response.PageUtilPlus;
+import com.king.system.domain.entity.Authority;
+import com.king.system.domain.entity.Role;
 import com.king.system.domain.entity.RoleAuthority;
 import com.king.system.domain.mapper.RoleAuthorityMapper;
+import com.king.system.domain.service.IAuthorityService;
 import com.king.system.domain.service.IRoleAuthorityService;
+import com.king.system.domain.service.IRoleService;
 import com.king.system.dto.page.RoleAuthorityPageCondition;
+import org.apache.commons.collections.CollectionUtils;
 import org.springframework.stereotype.Service;
 
+import javax.annotation.Resource;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * @author ZengL
- * @since: 2024/1/31
- * @description:
+ * @description 角色资源服务实现
+ * @since 2024/1/31
  */
 @Service
 public class RoleAuthorityServiceImpl extends ServiceImpl<RoleAuthorityMapper, RoleAuthority> implements IRoleAuthorityService {
+
+    @Resource
+    private IAuthorityService authorityService;
+    @Resource
+    private IRoleService roleService;
 
     @Override
     public Page<RoleAuthority> page(RoleAuthorityPageCondition condition) {
@@ -70,5 +83,25 @@ public class RoleAuthorityServiceImpl extends ServiceImpl<RoleAuthorityMapper, R
         LambdaQueryWrapper<RoleAuthority> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.in(RoleAuthority::getAuthorityId, authorityIds);
         return this.baseMapper.selectList(queryWrapper);
+    }
+
+    @Override
+    public List<Authority> selectAuthorityByRoles(List<Long> roleIds) {
+        List<RoleAuthority> roleAuthorities = this.selectByRoleIds(roleIds);
+        if (CollectionUtils.isNotEmpty(roleAuthorities)) {
+            List<Long> authorityIds = roleAuthorities.stream().map(RoleAuthority::getAuthorityId).collect(Collectors.toList());
+            return this.authorityService.listByIds(authorityIds);
+        }
+        return new ArrayList<>();
+    }
+
+    @Override
+    public List<Role> selectRolesByAuthorityIds(List<Long> authorityIds) {
+        List<RoleAuthority> roleAuthorities = this.selectByAuthorityIds(authorityIds);
+        if (CollectionUtils.isNotEmpty(roleAuthorities)) {
+            List<Long> roleIds = roleAuthorities.stream().map(RoleAuthority::getRoleId).collect(Collectors.toList());
+            return this.roleService.listByIds(roleIds);
+        }
+        return new ArrayList<>();
     }
 }

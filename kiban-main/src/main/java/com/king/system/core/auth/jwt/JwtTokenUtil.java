@@ -8,8 +8,8 @@ import com.auth0.jwt.exceptions.JWTDecodeException;
 import com.auth0.jwt.exceptions.TokenExpiredException;
 import com.auth0.jwt.interfaces.Claim;
 import com.auth0.jwt.interfaces.DecodedJWT;
-import com.king.common.constants.BizConstant;
-import com.king.common.constants.CommCode;
+import com.king.common.constants.RedisConstant;
+import com.king.common.constants.enums.CommCode;
 import com.king.common.exception.KibanException;
 import com.king.common.utils.Base64Util;
 import com.king.common.utils.RedisUtil;
@@ -71,7 +71,7 @@ public class JwtTokenUtil {
     /**
      * 获取当前用户信息
      *
-     * @return 当前用户心虚
+     * @return 当前用户信息
      */
     public static CurrentUser getCurrentUser() {
         Object principal = SecurityUtils.getSubject().getPrincipal();
@@ -80,6 +80,19 @@ public class JwtTokenUtil {
         }
         String accessToken = principal.toString();
         return getJwtTokenUser(accessToken);
+    }
+
+    /**
+     * 获取当前用户的token
+     *
+     * @return 当前用户token
+     */
+    public static String getCurrentToken() {
+        Object principal = SecurityUtils.getSubject().getPrincipal();
+        if (principal == null) {
+            return null;
+        }
+        return principal.toString();
     }
 
     /**
@@ -142,7 +155,7 @@ public class JwtTokenUtil {
                     .sign(Algorithm.HMAC256(secret));
             if (isNew) {
                 // 设置到redis缓存,key和value均为token,过期时间设置为 过期时间 + 续期时间
-                RedisUtil.set(String.format(BizConstant.LOGIN_INFO, token), token, accessTokenExpireTime + refreshTokenExpireTime);
+                RedisUtil.set(String.format(RedisConstant.LOGIN_INFO, token), token, accessTokenExpireTime + refreshTokenExpireTime);
             }
             return token;
         } catch (UnsupportedEncodingException e) {
@@ -188,7 +201,7 @@ public class JwtTokenUtil {
         // 重新生成token
         String refreshToken = refreshToken(oldToken);
         // 续期原token的过期时间，并更新value为新token
-        RedisUtil.set(String.format(BizConstant.LOGIN_INFO, oldToken), refreshToken, accessTokenExpireTime + refreshTokenExpireTime);
+        RedisUtil.set(String.format(RedisConstant.LOGIN_INFO, oldToken), refreshToken, accessTokenExpireTime + refreshTokenExpireTime);
         return Boolean.TRUE;
     }
 

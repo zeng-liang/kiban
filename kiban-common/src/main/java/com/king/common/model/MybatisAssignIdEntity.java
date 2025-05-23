@@ -17,8 +17,8 @@ import java.util.Date;
 
 /**
  * @author ZengL
- * @since: 2022/7/5
- * @description: 实体类的父类，存放了必须的几个校验字段
+ * @description 实体类的父类，存放了必须的几个校验字段
+ * @since 2022/7/5
  */
 @Data
 public abstract class MybatisAssignIdEntity implements Serializable {
