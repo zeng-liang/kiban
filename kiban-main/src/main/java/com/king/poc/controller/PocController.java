@@ -12,6 +12,7 @@ import com.king.poc.domain.service.IPocService;
 import com.king.poc.dto.PocDTO;
 import com.king.poc.dto.PocPageCondition;
 import com.king.poc.vo.PocVO;
+import com.king.poc.vo.PregnancyVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.apache.commons.lang3.ObjectUtils;
@@ -22,6 +23,8 @@ import org.springframework.web.util.UriUtils;
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletResponse;
 import javax.validation.Valid;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 /**
@@ -134,4 +137,11 @@ public class PocController {
         return Result.success();
     }
 
+    @ApiOperation("poc-孕期预产期计算")
+    @GetMapping("calculate-pregnancy")
+    public Result<PregnancyVO> calculatePregnancy(@RequestParam @Valid final String lastMenstruation) {
+        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        LocalDate lastMenstruationDate = LocalDate.parse(lastMenstruation, dateTimeFormatter);
+        return Result.build(this.pocService.calculatePregnancy(lastMenstruationDate));
+    }
 }

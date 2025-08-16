@@ -10,10 +10,15 @@ import com.king.poc.domain.entity.Poc;
 import com.king.poc.domain.mapper.PocMapper;
 import com.king.poc.domain.service.IPocService;
 import com.king.poc.dto.PocPageCondition;
+import com.king.poc.vo.PregnancyVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 
 /**
@@ -60,5 +65,38 @@ public class PocServiceImpl extends ServiceImpl<PocMapper, Poc> implements IPocS
             model.setName(name);
             this.save(model);
         }
+    }
+
+
+    @Override
+    public PregnancyVO calculatePregnancy(LocalDate lastMenstruation) {
+        PregnancyVO pregnancyVo = new PregnancyVO();
+        pregnancyVo.setLastMenstruation(lastMenstruation);
+
+        LocalDate dueDate = lastMenstruation.plusDays(280);
+        pregnancyVo.setDueDate(dueDate);
+
+        LocalDate now = LocalDate.now();
+        long totalPregnancyDays = ChronoUnit.DAYS.between(lastMenstruation, now);
+        long weeks = totalPregnancyDays / 7;
+        long days = totalPregnancyDays % 7;
+
+        long daysUtilDelivery = ChronoUnit.DAYS.between(now, dueDate);
+
+        List<String> weeksDetail = new ArrayList<>();
+        for (int i = 1; i <= 40; i++) {
+            LocalDate start = lastMenstruation.plusWeeks(i - 1);
+            LocalDate end = lastMenstruation.plusWeeks(i);
+            String week = String.valueOf(i);
+            if (i < 10) {
+                week = i + " ";
+            }
+            weeksDetail.add("第" + week + "周: " + lastMenstruation.plusWeeks(i) + " 周期: " + start + " ~ " + end);
+        }
+        pregnancyVo.setWeeksDetail(weeksDetail);
+        pregnancyVo.setWeeks(weeks + "周+" + days + "天");
+        pregnancyVo.setDays(totalPregnancyDays);
+        pregnancyVo.setDayUtilDelivery(daysUtilDelivery);
+        return pregnancyVo;
     }
 }

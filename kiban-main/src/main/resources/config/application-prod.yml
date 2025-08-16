@@ -80,5 +80,6 @@ auth:
     - /auth/**
 
 #是否启用swagger
-swagger: false
+swagger:
+  enable: false
 

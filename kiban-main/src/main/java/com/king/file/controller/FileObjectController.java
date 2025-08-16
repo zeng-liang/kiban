@@ -87,7 +87,7 @@ public class FileObjectController {
         return Result.build(this.fileObjectConverter.toVO(model));
     }
 
-    @ApiOperation("文件对象-查询")
+    @ApiOperation("文件对象-初始化存储大小")
     @GetMapping("init-desk-size")
     public Result<Long> initDeskSize() {
         return Result.build(this.fileObjectService.initDeskSize());

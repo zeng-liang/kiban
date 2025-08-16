@@ -26,6 +26,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.stereotype.Service;
 import org.springframework.web.util.UriUtils;
@@ -58,7 +59,7 @@ public class FileHandleS3Impl extends IFileStorageHandle {
     private MinioMetricsUtil minioMetricsUtil;
     @Resource
     private S3Properties s3Properties;
-    @Resource
+    @Autowired(required = false)
     private AmazonS3 amazonS3;
 
     @Override

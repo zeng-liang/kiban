@@ -1,5 +1,8 @@
 package com.king.common.config;
 
+import com.king.common.utils.IpUtils;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -15,15 +18,34 @@ import springfox.documentation.swagger2.annotations.EnableSwagger2;
 
 /**
  * @author ZengL
- * @description swagger配置
- * @since 2022/11/4
+ * @since: 2022/11/4
+ * @description: swagger配置
  */
+@Slf4j
 @Configuration
 @EnableSwagger2
-@ConditionalOnProperty(value = "swagger", havingValue = "true")
+@ConditionalOnProperty(value = "swagger.enable", havingValue = "true")
 public class SwaggerConfig {
+    //将swagger的配置文件抽出
+    @Value("${server.port}")
+    private String port;
+    @Value("${swagger.title}")
+    private String title;
+    @Value("${swagger.contact.name}")
+    private String name;
+    @Value("${swagger.contact.url}")
+    private String url;
+    @Value("${swagger.contact.email}")
+    private String email;
+    @Value("${swagger.version}")
+    private String version;
+    @Value("${swagger.description}")
+    private String description;
+
     @Bean
     public Docket createRestApi() {
+        log.error("swagger 请访问：http://" + IpUtils.getHostIp() + ":" + this.port + "/doc.html");
+        log.error("swagger 请访问：http://localhost:" + this.port + "/doc.html");
         return new Docket(DocumentationType.SWAGGER_2)
                 .apiInfo(this.apiInfo())
                 .select()
@@ -42,13 +64,13 @@ public class SwaggerConfig {
     private ApiInfo apiInfo() {
         return new ApiInfoBuilder()
                 //页面标题
-                .title("Spring Boot 集成 Swagger2 测试接口文档")
+                .title(this.title)
                 //创建人
-                .contact(new Contact("zlmrking", "http://zengliang.online", "zlmrking@163.com"))
+                .contact(new Contact(this.name, this.url, this.email))
                 //版本号
-                .version("1.0")
+                .version(this.version)
                 //描述
-                .description("API 描述")
+                .description(this.description)
                 .build();
     }
 }
